@@ -29,9 +29,14 @@ function render() {
         (!active("fav") || saved.has(s.mushaf)) &&
         (/^\d+$/.test(query)
           ? [s.nuzul, s.mushaf].includes(+query)
-          : [s.name, s.arabic, s.meaning, s.notes?.theme || ""].some((v) =>
-              normalize(v).includes(query),
-            )),
+          : [
+              s.name,
+              s.arabic,
+              s.meaning,
+              s.notes?.theme || "",
+              (s.study || studies[s.mushaf]).theme,
+              ...(s.study || studies[s.mushaf]).points.map((p) => p[1]),
+            ].some((v) => normalize(v).includes(query))),
     )
     .sort((a, b) => a[order] - b[order]);
   $("status").textContent =
@@ -61,7 +66,7 @@ function render() {
             "　·　" +
             s.verses +
             " ayat　·　" +
-            (s.notes ? "Kajian" : "Data dasar"),
+            (s.notes ? "Kajian & riwayat" : "Kajian ayat"),
         ),
       );
       card.onclick = () => show(i);
@@ -108,33 +113,119 @@ function show(i) {
     el("p", s.meaning + " · " + s.period + " · " + s.verses + " ayat"),
     save,
   );
-  if (s.notes) {
-    body.append(
+  const study = s.study || studies[s.mushaf];
+  const notes = s.notes || {};
+  const section = (title, value) => {
+    if (!value) return;
+    body.append(el("h3", title), el("p", value));
+  };
+  section("Waktu dan tempat", notes.whenWhere);
+  body.append(el("h3", "Tema surah"));
+  if (notes.themeArabic || study.themeArabic) {
+    const arabic = el("p", notes.themeArabic || study.themeArabic);
+    arabic.lang = "ar";
+    arabic.dir = "rtl";
+    body.append(arabic);
+  }
+  body.append(
+    el("p", notes.theme || study.theme),
+    el("h3", "Kandungan pokok pembahasan"),
+  );
+  const link = (text, url) => {
+    const a = el("a", text);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  const url = "https://quran.com/id/" + s.mushaf;
+  for (const [idx, [refs, label]] of study.points.entries()) {
+    const box = el("details", "", "point");
+    const summary = el("summary", "");
+    summary.append(
+      el("b", idx + 1 + ". " + label),
       el(
-        "p",
-        "Uraian dari berkas asli. Rujukan belum diverifikasi satu per satu.",
+        "small",
+        "QS. " +
+          s.name +
+          " (" +
+          s.mushaf +
+          ") ayat " +
+          refs.replaceAll("-", "–").replaceAll(",", ", "),
       ),
     );
-    for (const [key, title] of Object.entries({
-      whenWhere: "Waktu dan tempat",
-      themeArabic: "Tema",
-      theme: "",
-      asbab: "Asbabun nuzul",
-      connection: "Kaitan antarsurah",
-      hadith: "Riwayat dan rujukan",
-    })) {
-      if (title) body.append(el("h3", title));
-      const p = el("p", s.notes[key]);
-      if (key === "themeArabic") {
-        p.lang = "ar";
-        p.dir = "rtl";
+    box.append(summary);
+    box.open = idx === 0;
+    for (const range of refs.split(",")) {
+      const [start, end = start] = range.split("-").map(Number);
+      for (let i = start; i <= end; i++) {
+        const pair = passages[s.mushaf]?.[i];
+        const verse = el("div", "", "verse");
+        verse.append(
+          link("QS. " + s.name + " " + s.mushaf + ":" + i, url + "/" + i),
+        );
+        if (pair) {
+          const ar = el("p", pair[0]);
+          ar.dir = "rtl";
+          ar.lang = "ar";
+          verse.append(ar, el("p", pair[1]));
+        } else
+          verse.append(
+            el("p", "Ayat belum termuat. Buka tautan ayat di atas."),
+          );
+        box.append(verse);
       }
-      body.append(p);
     }
-  } else
-    body.append(
-      el("p", "Berkas sumber belum memuat kajian khusus untuk surah ini."),
-    );
+    body.append(box);
+  }
+  body.append(
+    el(
+      "small",
+      "Terjemahan Kementerian Agama RI melalui QuranEnc dan quran-json. Buka tiap poin untuk membaca ayatnya.",
+    ),
+    el("h3", "Referensi ayat & catatan pribadi"),
+    link("Baca surah lengkap di Quran.com ↗", url),
+  );
+  const area = el("textarea", ""),
+    status = el("small", "Hanya tersimpan di peramban ini.");
+  area.rows = 3;
+  area.placeholder = "Tuliskan catatan tadabur…";
+  area.setAttribute("aria-label", "Catatan pribadi " + s.name);
+  status.role = "status";
+  const key = "tartib.note.mushaf." + s.mushaf;
+  try {
+    area.value = localStorage.getItem(key) ?? "";
+  } catch {
+    status.textContent = "Penyimpanan tidak tersedia.";
+  }
+  const persist = () => {
+    try {
+      if (area.value) localStorage.setItem(key, area.value);
+      else localStorage.removeItem(key);
+      status.textContent = area.value
+        ? "Tersimpan di peramban ini."
+        : "Catatan dihapus.";
+    } catch {
+      status.textContent = "Gagal menyimpan. Salin catatan sebelum menutup.";
+    }
+  };
+  const saveNote = el("button", "Simpan catatan");
+  area.oninput = saveNote.onclick = persist;
+  body.append(area, saveNote, status, el("h3", "Pembelajaran & ibrah"));
+  const listLessons = el("ul", "");
+  for (const lesson of study.lessons) listLessons.append(el("li", lesson));
+  body.append(listLessons);
+  section("Asbabun nuzul", notes.asbab);
+  section("Kaitan antarsurah", notes.connection);
+  section("Riwayat dan rujukan", notes.hadith);
+  body.append(
+    el(
+      "small",
+      s.notes
+        ? "Uraian lama dipertahankan. Riwayat dan tafsir belum diverifikasi satu per satu."
+        : "Ringkasan tematik berdasarkan ayat pilihan. Pembahasan lengkap dan riwayat khusus memerlukan telaah lebih lanjut.",
+    ),
+  );
   const nav = el("nav", "");
   for (const d of [-1, 1]) {
     const btn = el("button", d < 0 ? "← Sebelumnya" : "Berikutnya →");

@@ -199,6 +199,60 @@
         font-size: 20px;
       }
     }
+
+    .point {
+      border: 1px solid #cde1d9;
+      border-radius: 14px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .point summary {
+      padding: 14px;
+      cursor: pointer;
+      background: #eef7f1;
+    }
+    .point small,
+    article > small {
+      display: block;
+      color: #42675d;
+      margin-top: 6px;
+    }
+    .verse {
+      padding: 14px 16px;
+      border-top: 1px solid #d7e5de;
+    }
+    .verse p {
+      margin: 10px 0;
+      line-height: 1.8;
+    }
+    .verse [lang="ar"] {
+      font:
+        normal 29px/2.15 "Traditional Arabic",
+        "Noto Naskh Arabic",
+        serif;
+      color: #08382e;
+      overflow-wrap: normal;
+    }
+    article a {
+      color: #08604c;
+      text-underline-offset: 3px;
+    }
+    article textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #97b3ab;
+      font: inherit;
+      display: block;
+      margin: 12px 0;
+      resize: vertical;
+    }
+    article h3 {
+      margin: 24px 0 8px;
+    }
+    article li {
+      margin-bottom: 8px;
+    }
   </style>
   <header>
     <strong>۞　Tartib Nuzul</strong><button id="about">Metode & rujukan</button>
@@ -225,7 +279,7 @@
         <option value="nuzul">Urutan nuzul</option>
         <option value="mushaf">Urutan mushaf</option>
       </select>
-      <button id="special" aria-pressed="false">Dengan kajian</button
+      <button id="special" aria-pressed="false">Dengan riwayat</button
       ><button id="fav" aria-pressed="false">☆ Tersimpan</button>
     </nav>
     <div id="status" role="status"></div>
@@ -242,6 +296,22 @@
   </dialog>
   <template id="refs"
     ><h2 id="heading">Metode & rujukan</h2>
+    <p>
+      Setiap poin mengutip ayat lengkap yang dipilih menurut nomor mushaf.
+      Ringkasan dan ibrah merupakan bahan tadabur. Hanya surah dengan uraian
+      terdahulu yang memuat bagian riwayat khusus.
+    </p>
+    <p>
+      Teks Arab dan terjemahan Indonesia Kementerian Agama RI melalui
+      <a href="https://quranenc.com/en/browse/indonesian_affairs">QuranEnc</a>
+      dalam
+      <a href="https://github.com/risan/quran-json">quran-json 3.1.2</a> oleh
+      Risan Bagja Pradana (<a
+        href="https://creativecommons.org/licenses/by-sa/4.0/"
+        >CC BY-SA 4.0</a
+      >). Kumpulan ayat pilihan dibagikan dengan lisensi yang sama. Nomor
+      catatan kaki terjemahan dihilangkan. Teks Arab dipertahankan.
+    </p>
     <p>
       Urutan mengikuti berkas asli. Sebagian surah turun bertahap. Urutan ini
       tidak menetapkan kronologi setiap ayat. Daftar pustaka dan 12 uraian
@@ -289,5 +359,11 @@
   </template>
   <script src="config.js"></script>
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="study.js"></script>
+  <script src="ayat-1.js"></script>
+  <script src="ayat-20.js"></script>
+  <script src="ayat-39.js"></script>
+  <script src="ayat-59.js"></script>
+  <script src="ayat-78.js"></script>
+  <script src="app.js?v=2"></script>
 </html>
