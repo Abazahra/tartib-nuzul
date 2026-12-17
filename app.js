@@ -40,6 +40,8 @@ function render() {
               s.meaning,
               s.notes.theme,
               s.notes.themeArabic,
+              s.notes.nameStudy.origin,
+              ...s.notes.nameStudy.reflection,
               s.notes.asbab,
               s.notes.hadith,
               s.notes.connection,
@@ -137,10 +139,7 @@ function show(i) {
     arabic.dir = "rtl";
     body.append(arabic);
   }
-  body.append(
-    el("p", notes.theme || study.theme),
-    el("h3", "Kandungan pokok pembahasan"),
-  );
+  body.append(el("p", notes.theme || study.theme));
   const link = (text, url) => {
     const a = el("a", text);
     a.href = url;
@@ -149,11 +148,11 @@ function show(i) {
     return a;
   };
   const url = "https://quran.com/id/" + s.mushaf;
-  for (const [idx, [refs, label]] of study.points.entries()) {
+  const verseBox = (refs, label, expanded = false) => {
     const box = el("details", "", "point");
     const summary = el("summary", "");
     summary.append(
-      el("b", idx + 1 + ". " + label),
+      el("b", label),
       el(
         "small",
         "QS. " +
@@ -165,7 +164,7 @@ function show(i) {
       ),
     );
     box.append(summary);
-    box.open = idx === 0;
+    box.open = expanded;
     for (const range of refs.split(",")) {
       const [start, end = start] = range.split("-").map(Number);
       for (let i = start; i <= end; i++) {
@@ -186,7 +185,48 @@ function show(i) {
         box.append(verse);
       }
     }
-    body.append(box);
+    return box;
+  };
+  const reading = notes.nameStudy;
+  const card = el("div", "", "name-study");
+  card.append(
+    el("h3", "Kaitan nama, tema, dan kandungan"),
+    el("p", reading.origin),
+  );
+  card.append(el("small", "Tadabur"));
+  for (const [i, paragraph] of reading.reflection.entries()) {
+    if (s.mushaf === 2 && (i === 0 || i === 2)) {
+      const ar = el("p", i === 0 ? "لَا رَيۡبَۛ فِيهِۛ" : "سَمِعۡنَا وَأَطَعۡنَاۖ", "excerpt");
+      ar.lang = "ar";
+      ar.dir = "rtl";
+      card.append(
+        ar,
+        el(
+          "small",
+          i === 0
+            ? "Petikan ayat 2 · Tidak ada keraguan padanya"
+            : "Petikan ayat 285 · Kami dengar dan kami taat",
+        ),
+      );
+    }
+    card.append(el("p", paragraph));
+  }
+  if (s.mushaf === 2) {
+    const ar = el("p", "لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ", "excerpt");
+    ar.lang = "ar";
+    ar.dir = "rtl";
+    card.append(
+      ar,
+      el(
+        "small",
+        "Petikan ayat 286 · Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+      ),
+    );
+  }
+  card.append(verseBox(reading.refs, "Baca ayat terkait dan terjemahannya"));
+  body.append(card, el("h3", "Kandungan pokok pembahasan"));
+  for (const [idx, [refs, label]] of study.points.entries()) {
+    body.append(verseBox(refs, idx + 1 + ". " + label, idx === 0));
   }
   body.append(
     el(

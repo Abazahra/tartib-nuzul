@@ -31,7 +31,14 @@ for (const [i, s] of catalog.entries()) {
   assert.ok(Number.isInteger(notes.ref.number) && notes.ref.number > 0);
   assert.ok(study.lessons.length + (notes.practice || []).length >= 3, s.name);
   assert.ok(study.points.length >= 2);
-  for (const [refs, label] of study.points) {
+  assert.ok(notes.nameStudy.origin && notes.nameStudy.reflection.length);
+  for (const word of notes.themeArabic.split(/\s+/)) {
+    if (word !== "ﷺ") assert.match(word, /[ًٌٍَُِّْ]/, s.name);
+  }
+  for (const [refs, label] of [
+    ...study.points,
+    [notes.nameStudy.refs, notes.nameStudy.origin],
+  ]) {
     assert.ok(label.trim());
     for (const range of refs.split(",")) {
       const [start, end = start] = range.split("-").map(Number);

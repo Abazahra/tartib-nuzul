@@ -23,3 +23,6 @@ Filter Latar khusus menandai uraian tentang latar ayat atau peristiwa tertentu. 
 Rujukan bernomor merangkum [Sahih al-Bukhari](https://github.com/fawazahmed0/hadith-api/blob/1/editions/eng-bukhari.min.json) dan [Jami’ at-Tirmidzi](https://github.com/fawazahmed0/hadith-api/blob/1/editions/eng-tirmidhi.min.json) dan ditautkan ke Sunnah.com. Harap periksa matan, jalur riwayat dan derajatnya dengan ahli sebelum mengutip ringkasan sebagai dasar pengajaran.
 
 Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan data lokal.
+
+## Nama, tema, dan kandungan
+Setelah tema berharakat, bagian kesembilan yang ditambahkan pada tiap kajian menjelaskan nama surah dan mengajak pembaca menelusuri hubungan tematiknya. notes.nameStudy memuat origin (kaitan nama), reflection (tadabur redaksi), dan refs (ayat terkait menurut nomor mushaf). Tadabur tidak menetapkan satu-satunya alasan penamaan. Sebanyak 1.171 ayat unik disertakan dalam berkas ayat-*.js untuk seluruh pembahasan. Rujukan baru memakai sumber dan lisensi yang sama. Nama dan harakat masih dapat ditinjau oleh ahli bahasa dan tafsir.
