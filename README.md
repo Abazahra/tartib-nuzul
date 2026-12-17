@@ -14,3 +14,12 @@ Gunakan proyek yang telah dipilih pemilik. Cek dahulu bahwa tabel public.tartib_
 Kolom study dan salinan lokal study.js memakai nomor mushaf. Sebanyak 102 entri yang sebelumnya tanpa kajian kini dilengkapi ringkasan tematik dan ibrah. Dua belas uraian lama di kolom notes tetap utuh. Poin dan ibrah dari lampiran kedua dicocokkan dengan isi surah, termasuk Al-Ikhlas yang pada lampiran memiliki indeks berbeda. Ringkasan adalah bahan belajar dan perlu telaah pakar. Catatan pribadi disimpan hanya di localStorage berdasarkan nomor mushaf.
 
 Berkas ayat-*.js berisi 799 ayat unik untuk 350 poin. Rentang ayat dipisah tanda hubung dan kelompok terpisah menggunakan koma. Sumber [quran-json 3.1.2](https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran_id.json) oleh Risan Bagja Pradana, terjemahan Indonesia Kementerian Agama RI melalui QuranEnc. Teks Arab utuh, penanda nomor catatan kaki terjemahan dihilangkan. Kumpulan ayat pilihan ini menggunakan [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Jika mengubah referensi, sertakan ayat yang dirujuk di berkas ayat dan perbarui kedua salinan study.
+
+## Pola kajian untuk semua surah
+Seluruh 114 surah kini memuat delapan bagian yang sama. Pada versi ini, riwayat.js menambahkan rujukan dan materi kajian ke data.js menurut nomor mushaf. Kolom notes di Supabase menyimpan gabungannya. Migrasi riwayat menjaga kunci dari 12 uraian awal. Aplikasi menggabungkan practice dengan lessons sebagai ibrah.
+
+Filter Latar khusus menandai uraian tentang latar ayat atau peristiwa tertentu. Kategori ini bukan penilaian kesahihan. Saat memeriksa sumber, bedakan peristiwa pemicu, suasana turunnya ayat, tafsir sahabat, praktik membaca dan hubungan tematik. Munasabah mengikuti urutan situs. Tema Arab merupakan judul redaksi, bukan ayat.
+
+Rujukan bernomor merangkum [Sahih al-Bukhari](https://github.com/fawazahmed0/hadith-api/blob/1/editions/eng-bukhari.min.json) dan [Jami’ at-Tirmidzi](https://github.com/fawazahmed0/hadith-api/blob/1/editions/eng-tirmidhi.min.json) dan ditautkan ke Sunnah.com. Harap periksa matan, jalur riwayat dan derajatnya dengan ahli sebelum mengutip ringkasan sebagai dasar pengajaran.
+
+Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan data lokal.

@@ -253,6 +253,32 @@
     article li {
       margin-bottom: 8px;
     }
+
+    article .kind,
+    article .sequence {
+      margin: 8px 0 12px;
+      line-height: 1.5;
+      color: #195447;
+      background: #edf5ee;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .citation {
+      padding: 14px 16px;
+      background: #faf6e9;
+      border-left: 3px solid #bf9238;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .citation a {
+      font-weight: 650;
+    }
+    .citation p {
+      margin: 8px 0 0;
+    }
+    .legacy {
+      padding: 12px;
+    }
   </style>
   <header>
     <strong>۞　Tartib Nuzul</strong><button id="about">Metode & rujukan</button>
@@ -279,7 +305,7 @@
         <option value="nuzul">Urutan nuzul</option>
         <option value="mushaf">Urutan mushaf</option>
       </select>
-      <button id="special" aria-pressed="false">Dengan riwayat</button
+      <button id="special" aria-pressed="false">Latar khusus</button
       ><button id="fav" aria-pressed="false">☆ Tersimpan</button>
     </nav>
     <div id="status" role="status"></div>
@@ -298,8 +324,24 @@
     ><h2 id="heading">Metode & rujukan</h2>
     <p>
       Setiap poin mengutip ayat lengkap yang dipilih menurut nomor mushaf.
-      Ringkasan dan ibrah merupakan bahan tadabur. Hanya surah dengan uraian
-      terdahulu yang memuat bagian riwayat khusus.
+      Ringkasan dan ibrah merupakan bahan tadabur. Semua surah memuat riwayat.
+      Filter <b>Latar khusus</b> menampilkan surah yang pembahasannya
+      menyertakan latar tertentu dari naskah atau riwayat. Satu peristiwa bisa
+      menjelaskan hanya sebagian ayat.
+    </p>
+    <p>
+      Kategori Makkiyah dan Madaniyah mengikuti periode sebelum dan sesudah
+      hijrah. Bila lokasi atau tanggal tidak dapat dipastikan, yang dicantumkan
+      hanya periodenya. Munasabah ialah pembacaan tematik redaksi menurut urutan
+      situs, bukan keterangan dari perawi tentang urutan yang pasti.
+    </p>
+    <p>
+      Rujukan bernomor diringkas dari Sahih al-Bukhari dan Jami’ at-Tirmidzi
+      melalui
+      <a href="https://github.com/fawazahmed0/hadith-api">Hadith API</a>. Tautan
+      pada setiap surah membuka Sunnah.com. Riwayat mencakup hadis dan
+      penjelasan sahabat. Tidak semua riwayat memiliki derajat yang sama atau
+      merupakan sebab turun. Materi ini masih memerlukan telaah ahli.
     </p>
     <p>
       Teks Arab dan terjemahan Indonesia Kementerian Agama RI melalui
@@ -365,5 +407,6 @@
   <script src="ayat-39.js"></script>
   <script src="ayat-59.js"></script>
   <script src="ayat-78.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="riwayat.js"></script>
+  <script src="app.js?v=3"></script>
 </html>

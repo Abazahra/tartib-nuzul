@@ -1,5 +1,10 @@
 const $ = (id) => document.getElementById(id);
-let rows = catalog,
+const combine = (data) =>
+  data.map((s, i) => ({
+    ...s,
+    notes: { ...references[s.mushaf], ...catalog[i].notes, ...s.notes },
+  }));
+let rows = combine(catalog),
   list = [],
   saved = new Set();
 try {
@@ -25,7 +30,7 @@ function render() {
     .filter(
       (s) =>
         (!$("period").value || s.period === $("period").value) &&
-        (!active("special") || s.notes) &&
+        (!active("special") || s.notes.specific) &&
         (!active("fav") || saved.has(s.mushaf)) &&
         (/^\d+$/.test(query)
           ? [s.nuzul, s.mushaf].includes(+query)
@@ -33,7 +38,12 @@ function render() {
               s.name,
               s.arabic,
               s.meaning,
-              s.notes?.theme || "",
+              s.notes.theme,
+              s.notes.themeArabic,
+              s.notes.asbab,
+              s.notes.hadith,
+              s.notes.connection,
+              s.notes.extra || "",
               (s.study || studies[s.mushaf]).theme,
               ...(s.study || studies[s.mushaf]).points.map((p) => p[1]),
             ].some((v) => normalize(v).includes(query))),
@@ -66,7 +76,7 @@ function render() {
             "　·　" +
             s.verses +
             " ayat　·　" +
-            (s.notes ? "Kajian & riwayat" : "Kajian ayat"),
+            "Kajian & riwayat",
         ),
       );
       card.onclick = () => show(i);
@@ -119,7 +129,7 @@ function show(i) {
     if (!value) return;
     body.append(el("h3", title), el("p", value));
   };
-  section("Waktu dan tempat", notes.whenWhere);
+  section("Waktu dan tempat turun", notes.whenWhere);
   body.append(el("h3", "Tema surah"));
   if (notes.themeArabic || study.themeArabic) {
     const arabic = el("p", notes.themeArabic || study.themeArabic);
@@ -213,17 +223,57 @@ function show(i) {
   area.oninput = saveNote.onclick = persist;
   body.append(area, saveNote, status, el("h3", "Pembelajaran & ibrah"));
   const listLessons = el("ul", "");
-  for (const lesson of study.lessons) listLessons.append(el("li", lesson));
+  for (const lesson of [...study.lessons, ...(notes.practice || [])])
+    listLessons.append(el("li", lesson));
   body.append(listLessons);
-  section("Asbabun nuzul", notes.asbab);
-  section("Kaitan antarsurah", notes.connection);
-  section("Riwayat dan rujukan", notes.hadith);
+  body.append(el("h3", "Asbabun nuzul & konteks"));
   body.append(
     el(
       "small",
-      s.notes
-        ? "Uraian lama dipertahankan. Riwayat dan tafsir belum diverifikasi satu per satu."
-        : "Ringkasan tematik berdasarkan ayat pilihan. Pembahasan lengkap dan riwayat khusus memerlukan telaah lebih lanjut.",
+      notes.specific
+        ? "Latar khusus · Perhatikan cakupan ayat dalam uraian."
+        : "Konteks ayat · Belum ditetapkan di sini peristiwa khusus yang memicu turunnya wahyu.",
+      "kind",
+    ),
+  );
+  body.append(el("p", notes.asbab));
+  body.append(el("h3", "Munasabah antarsurah"));
+  const prev = catalog[s.nuzul - 2];
+  if (prev)
+    body.append(
+      el(
+        "small",
+        "Kaitan tematik dalam urutan nuzul · " + prev.name + " → " + s.name,
+        "sequence",
+      ),
+    );
+  if (notes.bridge) body.append(el("p", notes.bridge));
+  body.append(el("p", notes.connection));
+  body.append(el("h3", "Riwayat dan rujukan"));
+  const ref = references[s.mushaf].ref;
+  const name =
+    ref.book === "bukhari" ? "Sahih al-Bukhari" : "Jami’ at-Tirmidzi";
+  const cite = el("div", "", "citation");
+  cite.append(
+    link(
+      name + " no. " + ref.number + " ↗",
+      "https://sunnah.com/" + ref.book + ":" + ref.number,
+    ),
+    el("p", notes.extra || notes.hadith),
+  );
+  body.append(cite);
+  if (notes.extra) {
+    const more = el("details", "", "point");
+    more.append(
+      el("summary", "Keterangan tambahan dari naskah awal"),
+      el("p", notes.hadith, "legacy"),
+    );
+    body.append(more);
+  }
+  body.append(
+    el(
+      "small",
+      "Ringkasan redaksi. Riwayat dapat menjelaskan turunnya ayat, tafsir, cara membaca, atau penerapan temanya. Periksa teks dan penilaian riwayat melalui tautan di atas.",
     ),
   );
   const nav = el("nav", "");
@@ -276,7 +326,7 @@ if (config.url && config.key)
         )
       )
         throw Error();
-      rows = data;
+      rows = combine(data);
       if (!$("modal").open) render();
       $("source").textContent = "Katalog Supabase";
     })
