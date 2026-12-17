@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const combine = (data) =>
   data.map((s, i) => ({
     ...s,
-    notes: { ...references[s.mushaf], ...catalog[i].notes, ...s.notes },
+    notes: { ...references[s.mushaf], ...catalog[i].notes, ...s.notes, ...surahThemes[s.mushaf] },
   }));
 let rows = combine(catalog),
   list = [],
@@ -46,7 +46,6 @@ function render() {
               s.notes.hadith,
               s.notes.connection,
               s.notes.extra || "",
-              (s.study || studies[s.mushaf]).theme,
               ...(s.study || studies[s.mushaf]).points.map((p) => p[1]),
             ].some((v) => normalize(v).includes(query))),
     )
@@ -133,13 +132,13 @@ function show(i) {
   };
   section("Waktu dan tempat turun", notes.whenWhere);
   body.append(el("h3", "Tema surah"));
-  if (notes.themeArabic || study.themeArabic) {
-    const arabic = el("p", notes.themeArabic || study.themeArabic);
+  if (notes.themeArabic) {
+    const arabic = el("p", notes.themeArabic);
     arabic.lang = "ar";
     arabic.dir = "rtl";
     body.append(arabic);
   }
-  body.append(el("p", notes.theme || study.theme));
+  body.append(el("p", notes.theme));
   const link = (text, url) => {
     const a = el("a", text);
     a.href = url;
