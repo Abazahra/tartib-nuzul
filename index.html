@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Tartib Nuzul Al-Qur’an</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      background: #f7f6ef;
+      color: #123f38;
+      font: 16px/1.6 system-ui;
+    }
+    main,
+    header {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 20px 0;
+    }
+    strong {
+      font: bold 23px Georgia;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      padding: 10px 15px;
+      border: 1px solid #d6ded6;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:hover,
+    select:hover {
+      border-color: #14846e;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    button[aria-pressed="true"],
+    #save {
+      background: #126050;
+      color: white;
+    }
+    section {
+      background: #08493e;
+      color: #fff;
+      padding: clamp(24px, 5vw, 58px);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    section:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 45%;
+      z-index: -1;
+      background: url("pattern.svg") right center;
+      mask-image: linear-gradient(90deg, transparent, #0009);
+    }
+    small {
+      font-size: 13px;
+    }
+    section small {
+      color: #f3d395;
+      letter-spacing: 3px;
+    }
+    h1,
+    h2 {
+      font: normal clamp(32px, 5vw, 58px)/1.15 Georgia;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 32px;
+    }
+    section p {
+      margin: 0;
+      color: #deeee7;
+    }
+    nav {
+      margin-top: 24px;
+    }
+    input {
+      flex: 1;
+      min-width: 200px;
+      cursor: text;
+    }
+    #status,
+    footer {
+      color: #506b62;
+      font-size: 14px;
+      margin: 18px 0;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: 14px;
+    }
+    .card {
+      text-align: left;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-radius: 18px;
+    }
+    .card:hover {
+      box-shadow: 0 6px 20px #15382910;
+    }
+    .card small {
+      grid-column: span 2;
+    }
+    .card b {
+      font: bold 22px Georgia;
+    }
+    .card em {
+      font: 28px serif;
+    }
+    .card span {
+      font-size: 14px;
+      color: #536a61;
+    }
+    .tag {
+      color: #096451;
+      background: #e6f4eb;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .blue {
+      background: #e9f1fd;
+      color: #315582;
+    }
+    dialog {
+      padding: 0;
+      border: none;
+      border-radius: 20px;
+      width: min(650px, 94%);
+      color: inherit;
+      max-height: 90dvh;
+    }
+    dialog::backdrop {
+      background: #072d28aa;
+    }
+    article {
+      padding: 0 24px 24px;
+      overflow-wrap: anywhere;
+    }
+    dialog .row {
+      position: sticky;
+      top: 0;
+      padding: 14px 20px;
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+    h3 {
+      margin-bottom: 0;
+    }
+    article p {
+      margin-top: 6px;
+    }
+    [lang="ar"] {
+      font-size: 27px;
+    }
+    body:has(dialog[open]) {
+      overflow: hidden;
+    }
+    @media (max-width: 650px) {
+      nav > * {
+        flex: auto;
+      }
+      input {
+        flex-basis: 100%;
+      }
+      button,
+      select {
+        font-size: 14px;
+        padding: 10px;
+      }
+      strong {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <header>
+    <strong>۞　Tartib Nuzul</strong><button id="about">Metode & rujukan</button>
+  </header>
+  <main>
+    <section>
+      <small>KAJIAN AL-QUR’AN</small>
+      <h1>Urutan turunnya wahyu</h1>
+      <p>114 surah　·　86 Makkiyah　·　28 Madaniyah</p>
+    </section>
+    <nav>
+      <input
+        id="q"
+        type="search"
+        aria-label="Cari surah"
+        placeholder="Cari nama, arti, tema, atau nomor"
+      />
+      <select id="period" aria-label="Periode">
+        <option value="">Semua periode</option>
+        <option>Makkiyah</option>
+        <option>Madaniyah</option>
+      </select>
+      <select id="sort" aria-label="Urutan">
+        <option value="nuzul">Urutan nuzul</option>
+        <option value="mushaf">Urutan mushaf</option>
+      </select>
+      <button id="special" aria-pressed="false">Dengan kajian</button
+      ><button id="fav" aria-pressed="false">☆ Tersimpan</button>
+    </nav>
+    <div id="status" role="status"></div>
+    <div id="grid"></div>
+    <footer>
+      <span id="source">Katalog lokal</span>Penanda tersimpan di perangkat ini.
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="row">
+      <span id="meta"></span><button id="close">Tutup ×</button>
+    </div>
+    <article id="content"></article>
+  </dialog>
+  <template id="refs"
+    ><h2 id="heading">Metode & rujukan</h2>
+    <p>
+      Urutan mengikuti berkas asli. Sebagian surah turun bertahap. Urutan ini
+      tidak menetapkan kronologi setiap ayat. Daftar pustaka dan 12 uraian
+      khusus berasal dari berkas tersebut dan belum diverifikasi satu per satu.
+    </p>
+    <p>
+      <strong>Tartib Nuzul</strong> adalah susunan surah-surah Al-Qur'an
+      berdasarkan urutan waktu turunnya wahyu kepada Nabi Muhammad ﷺ. Berbeda
+      dengan <strong>Tartib Mushaf (Utsmani)</strong> yang bersifat
+      <em>tauqifi</em> (berdasarkan ketetapan Nabi), Tartib Nuzul disusun oleh
+      para ulama berdasarkan <em>ijtihad</em> dan riwayat para sahabat.
+    </p>
+    <h4 class="font-bold text-emerald-900">Rujukan Utama dalam Kajian Ini:</h4>
+    <ul class="list-disc pl-5 space-y-1.5">
+      <li>
+        <strong>Riwayat Ibnu Abbas r.a.</strong> dan muridnya
+        <strong>Jabir bin Zaid</strong> sebagaimana dikutip dalam
+        <em>Al-Itqan fi Ulumil Qur'an</em> karya Imam Jalaluddin As-Suyuthi.
+      </li>
+      <li>
+        <strong>Kitab Sahih Al-Bukhari & Sahih Muslim</strong> terkait
+        hadits-hadits permulaan wahyu dan Asbabun Nuzul.
+      </li>
+      <li>
+        <strong>Tarikh Al-Ya'qubi</strong> & <strong>Al-Fihrist</strong> karya
+        Ibnu Nadim.
+      </li>
+      <li>
+        <strong>Lubabun Nuqul fi Asbabin Nuzul</strong> karya Imam As-Suyuthi.
+      </li>
+      <li>
+        <strong>Ma'arijut Tafakkur wa Daqa'iqut Tadabbur</strong> karya Syaikh
+        Abdurrahman Hasan Habannakah (pendekatan tafsir tematik berdasarkan
+        urutan nuzul).
+      </li>
+    </ul>
+    <div
+      class="bg-amber-50 border border-amber-200 p-3.5 rounded-xl text-amber-900 text-xs"
+    >
+      <strong>Perbedaan Pendapat:</strong> Di kalangan ulama terdapat sedikit
+      perbedaan urutan, misalnya apakah Surah Al-Muddatsir turun sebelum
+      Al-Muzzammil atau sebaliknya. Aplikasi ini menyajikan pendapat yang paling
+      masyhur beserta catatan riwayatnya.
+    </div>
+  </template>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</html>
