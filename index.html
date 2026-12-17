@@ -5,6 +5,11 @@
     content="width=device-width,initial-scale=1"
   />
   <title>Tartib Nuzul Al-Qur’an</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" />
+  <meta name="theme-color" content="#08493e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <style>
     * {
       box-sizing: border-box;
@@ -324,6 +329,10 @@
     .legacy {
       padding: 12px;
     }
+    #setup { margin-top: 14px; }
+    #install { background: #08493e; color: white; margin-right: 10px; }
+    #guide { padding: 4px 16px; background: white; border-radius: 14px; margin-top: 10px; }
+    @media (display-mode: standalone) { #install, #guide { display: none; } }
   </style>
   <header>
     <strong>۞　Tartib Nuzul</strong><button id="about">Metode & rujukan</button>
@@ -335,9 +344,18 @@
       <p>114 surah　·　86 Makkiyah　·　28 Madaniyah</p>
       <div class="credits">
         <span>Created by : <b>Q-Yuz</b> Tahun 2026</span>
-        <span>Versi 7</span>
+        <span>Versi 8</span>
       </div>
     </section>
+    <div id="setup">
+      <button id="install" aria-controls="guide" aria-expanded="false">Instal aplikasi</button>
+      <small id="offline" role="status"></small>
+      <div id="guide" hidden>
+        <p><b>Android atau laptop</b> — Buka di Chrome atau Edge. Pilih menu ⋮ atau … lalu pilih Instal aplikasi atau Instal halaman sebagai aplikasi.</p>
+        <p><b>iPhone dan iPad</b> — Di Safari, ketuk Bagikan → Tambahkan ke Layar Utama → Tambah.</p>
+        <p><b>Mac</b> — Di Safari terbaru, pilih File → Tambahkan ke Dock.</p>
+      </div>
+    </div>
     <nav>
       <input
         id="q"
@@ -454,6 +472,7 @@
       masyhur beserta catatan riwayatnya.
     </div>
   </template>
+  <script src="install.js"></script>
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script src="study.js"></script>
