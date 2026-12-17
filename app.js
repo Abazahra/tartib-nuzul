@@ -233,35 +233,8 @@ function show(i) {
       "small",
       "Terjemahan Kementerian Agama RI melalui QuranEnc dan quran-json. Buka tiap poin untuk membaca ayatnya.",
     ),
-    el("h3", "Referensi ayat & catatan pribadi"),
-    link("Baca surah lengkap di Quran.com ↗", url),
   );
-  const area = el("textarea", ""),
-    status = el("small", "Hanya tersimpan di peramban ini.");
-  area.rows = 3;
-  area.placeholder = "Tuliskan catatan tadabur…";
-  area.setAttribute("aria-label", "Catatan pribadi " + s.name);
-  status.role = "status";
-  const key = "tartib.note.mushaf." + s.mushaf;
-  try {
-    area.value = localStorage.getItem(key) ?? "";
-  } catch {
-    status.textContent = "Penyimpanan tidak tersedia.";
-  }
-  const persist = () => {
-    try {
-      if (area.value) localStorage.setItem(key, area.value);
-      else localStorage.removeItem(key);
-      status.textContent = area.value
-        ? "Tersimpan di peramban ini."
-        : "Catatan dihapus.";
-    } catch {
-      status.textContent = "Gagal menyimpan. Salin catatan sebelum menutup.";
-    }
-  };
-  const saveNote = el("button", "Simpan catatan");
-  area.oninput = saveNote.onclick = persist;
-  body.append(area, saveNote, status, el("h3", "Pembelajaran & ibrah"));
+  body.append(el("h3", "Pembelajaran & ibrah"));
   const listLessons = el("ul", "");
   for (const lesson of [...study.lessons, ...(notes.practice || [])])
     listLessons.append(el("li", lesson));
@@ -316,6 +289,36 @@ function show(i) {
       "Ringkasan redaksi. Riwayat dapat menjelaskan turunnya ayat, tafsir, cara membaca, atau penerapan temanya. Periksa teks dan penilaian riwayat melalui tautan di atas.",
     ),
   );
+  body.append(
+    el("h3", "Referensi ayat & catatan pribadi"),
+    link("Baca surah lengkap di Quran.com ↗", url),
+  );
+  const area = el("textarea", ""),
+    status = el("small", "Hanya tersimpan di peramban ini.");
+  area.rows = 3;
+  area.placeholder = "Tuliskan catatan tadabur…";
+  area.setAttribute("aria-label", "Catatan pribadi " + s.name);
+  status.role = "status";
+  const key = "tartib.note.mushaf." + s.mushaf;
+  try {
+    area.value = localStorage.getItem(key) ?? "";
+  } catch {
+    status.textContent = "Penyimpanan tidak tersedia.";
+  }
+  const persist = () => {
+    try {
+      if (area.value) localStorage.setItem(key, area.value);
+      else localStorage.removeItem(key);
+      status.textContent = area.value
+        ? "Tersimpan di peramban ini."
+        : "Catatan dihapus.";
+    } catch {
+      status.textContent = "Gagal menyimpan. Salin catatan sebelum menutup.";
+    }
+  };
+  const saveNote = el("button", "Simpan catatan");
+  area.oninput = saveNote.onclick = persist;
+  body.append(area, saveNote, status);
   const nav = el("nav", "");
   for (const d of [-1, 1]) {
     const btn = el("button", d < 0 ? "← Sebelumnya" : "Berikutnya →");
