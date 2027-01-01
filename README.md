@@ -154,3 +154,19 @@ dan service worker di browser nyata.
   meliputi pembaruan V9 dan V10.9 ke V10.10, termasuk saat jendela lama
   masih terbuka, penanda, catatan, pengecekan ulang dan pembacaan offline.
   Materi kajian masih memerlukan telaah ahli.
+
+## V10.11 — At-Tin dan kesinambungan keadilan hingga Fath
+
+- Pendalaman 8 ayat dalam lima kelompok: kesinambungan risalah, martabat
+  penciptaan, ikhtilaf asfala safilin, iman dan amal saleh, serta hisab dan
+  keadilan. Penafsiran usia renta tidak menjadi penilaian kualitas iman.
+- Bukhari 767 (bacaan Isya ketika safar), Muslim 2564c (hati dan amal),
+  Bukhari 2996 (pahala amal ketika berhalangan), QS 4:135 dan Bukhari 4304
+  (keadilan tanpa standar ganda pada Fathu Makkah) menjadi jembatan
+  pendidikan, bukan penetapan sebab turun. Rujukan baru 14, berbahasa
+  Indonesia atau dengan ringkasan makna dalam bahasa Indonesia.
+- Total 28 kajian mendalam (489 ayat), 29 jembatan tema termasuk Quraisy
+  sebagai kajian berikutnya, 6 fase, 39 tonggak, 209 ringkasan rujukan.
+- Versi lama dipertahankan dalam cadangan. Uji regresi mencakup 114 surah,
+  catatan/penanda, mode offline, dan jalur pembaruan dari V9, V10.9, V10.10.
+  Kajian tetap berupa draf untuk telaah ahli.

@@ -2422,3 +2422,128 @@ historyStudies[85]={
   next:{mushaf:95,title:"At-Tin",explanation:"Al-Buruj (85:8–11) mengecam kezaliman terhadap manusia karena iman dan menegaskan ganjaran iman serta amal saleh. At-Tin (95:4–8) memperdalam kemuliaan penciptaan manusia, tanggung jawab amal dan keadilan Allah. Ini hubungan tematik dalam urutan nuzul yang dipakai katalog, bukan bukti dua surah turun pada peristiwa yang sama."},
   sources:["burujInfo","burujQuran","buruj1","buruj11","buruj10Id","burujHadith","burujKhabbab","burujCoercion","burujBrotherhood","burujJustice","burujJusticeId","burujPrayer","hijrah","shams11","filFath"],
 };
+
+// V10.11 · At-Tin: martabat manusia, amal saleh, ibadah dan keadilan hingga Fath.
+Object.assign(historySources,{
+  tinInfo:["Pengantar At-Tin · Adaptasi Tafsir Ibn ‘Asyur","https://quran.com/at-tin/info"],
+  tinQuran:["Al-Qur’an, At-Tin 1–8 · Terjemahan Indonesia","https://quran.com/id/buah-tin/translation/quran.id"],
+  tinTafsir:["Tafsir Ibn Katsir (ringkas) · At-Tin 1–8","https://quran.com/at-tin/5/tafsirs/en-tafisr-ibn-kathir"],
+  tin4Id:["Qur’an NU Online · At-Tin ayat 4, tafsir Indonesia","https://quran.nu.or.id/at-tin/4"],
+  tin5Id:["Qur’an NU Online · At-Tin ayat 5, tafsir Indonesia","https://quran.nu.or.id/at-tin/5"],
+  tin8Id:["Qur’an NU Online · At-Tin ayat 8, tafsir Indonesia","https://quran.nu.or.id/at-tin/8"],
+  tinPrayer:["Shahih al-Bukhari 767 · Bacaan At-Tin dalam salat Isya saat safar","https://sunnah.com/bukhari:767"],
+  tinHeart:["Shahih Muslim 2564c · Hati dan amal sebagai ukuran","https://sunnah.com/muslim:2564c"],
+  tinHeartId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia Muslim 2564","https://hadeethenc.com/id/browse/hadith/4555"],
+  tinReward:["Shahih al-Bukhari 2996 · Pahala amal ketika sakit atau bepergian","https://sunnah.com/bukhari:2996"],
+  tinDignity:["Qur’an NU Online · Al-Isra’ ayat 70, tafsir Indonesia","https://quran.nu.or.id/al-isra/70"],
+  tinJustice:["Qur’an NU Online · An-Nisa’ ayat 135, tafsir Indonesia","https://quran.nu.or.id/an-nisa/135"],
+  tinFath:["Shahih al-Bukhari 4304 · Keadilan tanpa privilese pada Fathu Makkah","https://sunnah.com/bukhari:4304"],
+  quraisyInfo:["Pengantar Quraisy · Adaptasi Tafsir Ibn ‘Asyur","https://quran.com/quraysh/info"],
+});
+Object.assign(historySourceId,{
+  tinInfo:"Pengantar menempatkan At-Tin pada dakwah Makkah menurut mayoritas, urutan ke-28 antara Al-Buruj dan Quraisy; tema penciptaan, fitrah, iman, amal dan kepastian pembalasan.",
+  tinQuran:"Teks Arab delapan ayat At-Tin disertai terjemahan Kementerian Agama RI.",
+  tinTafsir:"Ragam tafsir tin dan zaitun, negeri Makkah, kesempurnaan penciptaan, ikhtilaf mengenai neraka atau usia renta pada ayat 5, ganjaran iman dan amal, serta keadilan Allah.",
+  tin4Id:"Penjelasan Indonesia tentang karunia bentuk penciptaan, kemampuan berpikir dan amanah yang menyertainya.",
+  tin5Id:"Penjelasan Indonesia yang memahami tempat terendah sebagai neraka bagi yang durhaka; kelebihan jasmani dan akal tidak menggantikan tanggung jawab iman.",
+  tin8Id:"Penjelasan Indonesia tentang keadilan putusan Allah dalam memberi balasan atas perbuatan manusia.",
+  tinPrayer:"Al-Bara’ bin ‘Azib meriwayatkan bahwa Rasulullah membaca At-Tin pada salah satu dari dua rakaat awal salat Isya ketika bepergian. Tujuan perjalanan dan tanggal tidak disebut.",
+  tinHeart:"Abu Hurairah meriwayatkan bahwa penilaian Allah tertuju kepada hati dan amal, bukan rupa atau kekayaan manusia.",
+  tinHeartId:"Terjemahan dan uraian bahasa Indonesia atas hadis sahih Muslim 2564 tentang ketulusan hati dan kebaikan amal, bukan rupa atau kekayaan.",
+  tinReward:"Abu Musa meriwayatkan kabar tentang pahala amal yang biasa dikerjakan saat sehat dan menetap, apabila hamba sakit atau bepergian.",
+  tinDignity:"Al-Isra’ 17:70 mengingatkan karunia kemuliaan kepada anak cucu Adam; rujukan lintas surah mengenai penghargaan kepada manusia.",
+  tinJustice:"An-Nisa’ 4:135 menyeru orang beriman agar jujur dan berpegang pada keadilan walaupun merugikan kepentingan dirinya, kerabatnya, orang kaya atau miskin.",
+  tinFath:"Riwayat pada masa Fathu Makkah tentang penolakan Nabi terhadap perlakuan istimewa akibat status keluarga dalam perkara hukum. Riwayat juga memuat tobat perempuan yang terlibat dan bantuan Aisyah menyampaikan kebutuhannya setelah itu.",
+  quraisyInfo:"Pengantar surah berikutnya, urutan ke-29 menurut daftar yang digunakan; karunia rezeki dan keamanan mengarahkan Quraisy untuk mengabdi kepada Rabb Ka‘bah.",
+});
+
+historyPhases[3].events.push({
+  title:"At-Tin dibaca dalam salat Isya ketika safar",
+  kind:"Riwayat sahih · Praktik ibadah; tempat dan tanggal tidak disebut, bukan sebab turun At-Tin",
+  refs:[[95,"1-8"]],
+  account:"Al-Bara’ bin ‘Azib meriwayatkan dalam Bukhari 767 bahwa Nabi membaca At-Tin dalam salah satu dari dua rakaat awal salat Isya ketika bepergian. Hadis tidak menentukan jenis perjalanan, tanggal maupun tempat. Ditampilkan pada fase pembinaan ibadah sebagai hubungan tematik, bukan sebab turun At-Tin.",
+  lesson:"Kesadaran tentang karunia penciptaan, tanggung jawab amal dan keadilan Allah dibawa dalam ibadah ketika bermukim maupun bepergian. Ibadah bukan kegiatan yang terpisah dari ikhtiar kehidupan; pembacaan ini merupakan contoh, bukan kewajiban khusus membaca At-Tin pada setiap Isya.",
+  sources:["tinPrayer","tinQuran"],
+});
+const tinFathIndex=historyPhases[5].events.findIndex(e=>e.title==="Fathu Makkah");
+historyPhases[5].events.splice(tinFathIndex+1,0,{
+  title:"Fathu Makkah: keadilan tidak tunduk pada privilese",
+  kind:"Riwayat sahih · Konteks Fathu Makkah, bukan sebab turun At-Tin",
+  refs:[[95,"7-8"],[4,"135"]],
+  account:"Bukhari 4304 menempatkan perkara seorang perempuan pada masa Fathu Makkah. Nabi menolak usaha memberikan pengecualian karena kedekatan keluarga dan status sosial, serta mengingatkan bahaya standar ganda antara golongan kuat dan lemah. Aisyah kemudian tetap membantu menyampaikan kebutuhan perempuan itu setelah ia bertobat. Ini teladan keadilan dan pemulihan pada fase Fath, bukan sebab turun At-Tin.",
+  lesson:"Kemenangan melahirkan ujian amanah: keadilan tidak boleh dibeli dengan pengaruh, kekayaan, atau kedekatan kepada pemimpin. Pertanggungjawaban tidak memberikan izin main hakim sendiri; setelah kesalahan diperbaiki, martabat dan akses terhadap bantuan tetap dijaga.",
+  sources:["tinFath","tinJustice","tin8Id"],
+});
+
+Object.assign(historyFlow.find(step=>step.mushaf===95),{
+  synthesis:"At-Tin menumbuhkan kesadaran penciptaan dan tanggung jawab manusia. Iman dan amal saleh menjadi ukuran ganjaran, bukan penampilan, status atau kekayaan. Ibadah menjaga orientasi itu saat mukim dan safar; keadilan Madinah dan teladan pada Fathu Makkah memperlihatkan bahwa pengaruh tidak memberi hak atas perlakuan istimewa.",
+  bridge:"Quraisy (106:1–4) melanjutkan amanah manusia dengan karunia penghidupan dan keamanan Makkah yang diarahkan kepada ibadah kepada Rabb Ka‘bah. Dari kemuliaan individu, tarbiyah bergerak kepada tanggung jawab sosial dan ekonomi; hubungan tematik, bukan kepastian tanggal.",
+});
+historyFlow.push({
+  mushaf:106,refs:"1-4",title:"Quraisy — rezeki, keamanan dan penghambaan",
+  synthesis:"Karunia penghidupan dan rasa aman menjadi alasan bersyukur dan beribadah kepada Allah, bukan sumber kesombongan atau hak istimewa kelompok.",
+  bridge:"Al-Qari‘ah memperluas ukuran keberhasilan dari keamanan dan manfaat dunia kepada pertanggungjawaban serta timbangan amal di akhirat (101:1–11). Kajian sejarah mendalam Quraisy belum disusun.",
+});
+
+historyStudies[95]={
+  status:"Draf kajian mendalam · Sumber digital diperiksa",
+  whenWhere:"Makkiyah menurut mayoritas dalam pengantar Ibn ‘Asyur; delapan ayat, urutan nuzul ke-28 menurut katalog yang digunakan, setelah Al-Buruj dan sebelum Quraisy. Surah mengarahkan dakwah awal kepada hakikat penciptaan, iman, pilihan amal dan kepastian pembalasan. Belum ditemukan riwayat sahih yang menetapkan satu kejadian tertentu sebagai sebab turun seluruh surah ini dalam bahan yang diperiksa. Penyebutan Sinai dan Makkah tidak menetapkan tempat turunnya setiap ayat secara terpisah.",
+  contextSummary:"Kandungan At-Tin mempertemukan karunia penciptaan dengan tanggung jawab manusia. Ibn Katsir mencatat ragam penafsiran tin dan zaitun serta makna asfala safilin pada ayat 5: neraka atau usia renta. Al-Bara’ meriwayatkan bacaan At-Tin dalam salat Isya saat safar (Bukhari 767), bukan penetapan waktu nuzul. Abu Hurairah meriwayatkan ukuran hati dan amal (Muslim 2564c); Abu Musa meriwayatkan keberlanjutan pahala kebiasaan amal ketika sakit atau bepergian (Bukhari 2996). Perintah keadilan pada QS 4:135 dan penolakan Nabi terhadap privilese hukum saat Fathu Makkah (Bukhari 4304) menjadi hubungan pendidikan lintas fase, bukan sebab turun At-Tin.",
+  socialContext:"Di Makkah, ukuran kemuliaan yang bertumpu kepada keturunan, kekayaan atau kekuatan dikoreksi melalui pendidikan tauhid dan amal. At-Tin dapat dibaca bersama perlindungan korban dalam Al-Buruj dan kepedulian terhadap pencari petunjuk dalam ‘Abasa. Pada Madinah, QS 4:135 menuntut keadilan meskipun bertentangan dengan kepentingan sendiri. Ketika Fath terwujud, Bukhari 4304 memperlihatkan penerapan prinsip tersebut: relasi dengan pemimpin tidak meniadakan pertanggungjawaban, dan ruang pemulihan tetap terbuka. Ini pembacaan lintas fase berdasarkan ayat dan riwayat, bukan keterangan bahwa setiap ayat At-Tin turun bertepatan dengan peristiwa itu.",
+  connection:"Al-Buruj mengecam perendahan manusia melalui kezaliman serta menjanjikan al-fawz al-kabir bagi iman dan amal saleh. At-Tin membawa pembinaan kepada kedudukan manusia sebagai ciptaan Allah dan penggunaan karunia itu dalam amal. Asy-Syams mengajarkan tazkiyah menuju falah; At-Tin meneguhkan bahwa penampilan, kedudukan dan kekayaan tidak menggantikan nilai hati dan amal. Quraisy kemudian membawa kesadaran itu kepada amanah rezeki, keamanan dan penghambaan bersama.",
+  units:[
+    {
+      refs:"1-3",title:"Tin, zaitun, Sinai dan Makkah: kesinambungan risalah",
+      kind:"Kandungan ayat · Sumpah dan pembacaan ruang sejarah kenabian",
+      account:"Sumpah pembuka menyebut tin, zaitun, Gunung Sinai dan negeri yang aman, Makkah. Petunjuk terdahulu yang diasosiasikan dengan tempat-tempat tersebut memperluas pemahaman bahwa risalah Muhammad ﷺ bukan pemujaan suku tertentu. Di tengah tekanan Makkah yang telah dibahas pada Al-Buruj, penyebutan keamanan mendorong renungan tentang amanah menjaga negeri dan penduduknya.",
+      tafsir:"Ibn Katsir menukil beberapa pendapat tentang tin dan zaitun: buah yang dikenal atau isyarat kepada tempat tertentu, termasuk Baitul Maqdis untuk zaitun. Gunung Sinai dikaitkan dengan Musa dan negeri aman dengan Makkah. Sebagian penafsir membaca rangkaian ini sebagai isyarat negeri para nabi; ini salah satu penafsiran, bukan satu-satunya pengertian kedua buah itu.",
+      language:"وَالتِّينِ وَالزَّيْتُونِ dan وَطُورِ سِينِينَ merupakan rangkaian sumpah; وَهَٰذَا الْبَلَدِ الْأَمِينِ menunjuk negeri yang dikenal melalui kata tunjuk هَٰذَا. Isi sumpah ditegaskan pada awal ayat 4 dengan لَقَدْ.",
+      integration:"Tarbiyah: menumbuhkan kesadaran tentang kesinambungan petunjuk Allah dan merendahkan kesombongan golongan. Ibadah: syukur atas petunjuk dan ruang ibadah yang aman. Perjuangan: menjaga kehidupan dan rasa aman, membangun hubungan sosial yang adil dan menghindari pengkhususan martabat berdasarkan asal-usul.",
+      caution:"Ragam penafsiran perlu dipertahankan. Tidak menetapkan lokasi geografis setiap simbol atau tanggal nuzul hanya dari sumpah ini. Sebutan negeri aman tidak berarti tidak pernah ada penindasan atau bahaya di Makkah, dan bukan pembenaran permusuhan terhadap kelompok masa kini.",
+      sources:["tinInfo","tinQuran","tinTafsir","burujKhabbab"],
+    },
+    {
+      refs:"4",title:"Ahsani taqwim: karunia penciptaan dan martabat manusia",
+      kind:"Kandungan ayat · Penciptaan dan nilai manusia",
+      account:"Kehidupan manusia dimulai dengan karunia penciptaan dari Allah. Ayat ini dihubungkan secara tematik dengan Al-Isra’ 17:70 tentang kemuliaan anak cucu Adam. Muslim 2564c, dari Abu Hurairah, mengarahkan penilaian kepada hati dan amal, bukan rupa atau kekayaan. Dengan demikian, pendidikan Makkah membangun penghargaan kepada manusia dan tanggung jawab penggunaan kemampuan yang dikaruniakan.",
+      tafsir:"Ibn Katsir menekankan bentuk penciptaan manusia yang baik. Tafsir Indonesia pada ayat 4 turut menjelaskan karunia akal dan kemampuan serta amanah yang mengikutinya. Kesimpulan pendidikan tentang martabat semua manusia diperkuat oleh QS 17:70 dan hadis hati serta amal; bukan klaim bahwa semua kemampuan manusia sama.",
+      language:"لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ adalah jawaban sumpah dengan lam dan qad yang menegaskan pernyataan; أَحْسَنِ merupakan bentuk perbandingan keutamaan, dan تَقْوِيمٍ menunjuk pembentukan atau susunan yang baik.",
+      integration:"Tarbiyah: mengenali amanah kemampuan tanpa membanggakan rupa, status atau kekayaan. Ibadah: syukur, keikhlasan niat, dan perbaikan hati serta amal. Perjuangan: membuka akses belajar dan layanan bagi setiap manusia, menghormati perempuan, anak, lansia, penyandang disabilitas, dan mereka yang tersisih.",
+      caution:"Ahsani taqwim tidak dijadikan ukuran standar kecantikan, kesehatan, kemampuan fisik atau kecerdasan. Tidak merendahkan orang karena disabilitas, sakit, kemiskinan ataupun usia. Hadis Muslim 2564c menjelaskan prinsip penilaian, bukan sebab turun ayat 4.",
+      sources:["tinQuran","tinTafsir","tin4Id","tinDignity","tinHeart","tinHeartId"],
+    },
+    {
+      refs:"5",title:"Asfala safilin: ikhtilaf tafsir dan tanggung jawab moral",
+      kind:"Kandungan ayat · Ragam tafsir, bukan penilaian fisik seseorang",
+      account:"Manusia diingatkan bahwa karunia penciptaan tidak menghapus pertanggungjawaban. Al-Buruj telah mengecam kezaliman; At-Tin mengajak pembaca tidak menyalahgunakan karunia hingga jatuh dalam kedurhakaan. Selain penafsiran tentang akibat di akhirat, tradisi tafsir mencatat kelemahan pada usia lanjut.",
+      tafsir:"Dalam tafsir ringkas Ibn Katsir, Mujahid dan lainnya memahami asfala safilin sebagai neraka, sedangkan riwayat dari Ibn Abbas dan ‘Ikrimah menafsirkannya sebagai usia renta; Ibn Jarir memilih pendapat usia renta. Ibn Katsir mengutamakan penafsiran pertama dengan mempertimbangkan pengecualian orang beriman pada ayat 6. Ia juga mengingatkan bahwa orang beriman dapat mengalami kelemahan usia lanjut. Tafsir Indonesia pada ayat 5 mengikuti makna neraka.",
+      language:"ثُمَّ رَدَدْنَاهُ أَسْفَلَ سَافِلِينَ memakai ثُمَّ untuk peralihan, kata kerja رَدَدْنَاهُ untuk pengembalian, dan susunan أَسْفَلَ سَافِلِينَ yang menegaskan kedudukan terendah. Makna rinci dipahami bersama ayat sebelum dan sesudahnya.",
+      integration:"Tarbiyah: mengevaluasi pilihan moral, tidak tertipu oleh prestise atau kekuatan. Ibadah: istigfar, bertobat, memperbaiki amal dan mendoakan orang yang lemah. Perjuangan: mencegah penyalahgunaan wewenang dan merawat mereka yang kehilangan kemampuan karena usia atau sakit.",
+      caution:"Ikhtilaf tidak disederhanakan menjadi satu pendapat tanpa penjelasan. Usia renta, demensia, sakit atau disabilitas bukan tanda rendahnya iman, dan manusia tidak berwenang menetapkan nasib akhir orang lain.",
+      sources:["tinQuran","tinTafsir","tin5Id","tinHeartId"],
+    },
+    {
+      refs:"6",title:"Iman, amal saleh dan keberlanjutan ibadah",
+      kind:"Kandungan ayat · Ganjaran dan praktik ibadah Nabi",
+      account:"Ayat 6 menghubungkan iman dengan amal saleh serta ganjaran yang tidak terputus. Al-Bara’ meriwayatkan bacaan At-Tin dalam salah satu dari dua rakaat awal Isya ketika Nabi sedang bepergian (Bukhari 767). Abu Musa meriwayatkan keberlanjutan pahala amal yang biasa dilakukan saat sehat dan menetap ketika seseorang sakit atau bepergian (Bukhari 2996). Riwayat persaudaraan Madinah (Bukhari 3780) memperlihatkan bahwa amal mencakup bantuan sosial dan ikhtiar penghidupan.",
+      tafsir:"Ibn Katsir menautkan pengecualian orang beriman dan beramal saleh dengan susunan Al-‘Ashr; ia menjelaskan ganjaran yang tidak berakhir. Ayat ini tidak mengukur kebaikan dari hasil duniawi semata. Hadis bacaan safar dan pahala saat berhalangan menunjukkan kesinambungan pendidikan melalui ibadah dan kebiasaan amal, bukan penjelasan bahwa hadis tersebut turun bersama ayat.",
+      language:"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ menggunakan pengecualian yang disambungkan dengan iman dan amal. فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ menyatakan ganjaran yang tidak terputus; frasa ini tidak menjanjikan hasil ekonomi tertentu di dunia.",
+      integration:"Tarbiyah: membangun istiqamah dan kebiasaan baik sesuai kemampuan; menghargai amal yang sering tidak terlihat. Ibadah: salat, pembacaan wahyu saat hidup berubah, serta memanfaatkan keringanan yang dibenarkan syariat. Perjuangan: mengubah iman menjadi pertolongan, pendidikan, pelayanan dan penghidupan yang bermartabat; tidak membebani orang sakit atau bepergian melampaui kemampuannya.",
+      caution:"Bukhari 767 tidak menentukan tujuan atau tanggal safar, tidak mewajibkan At-Tin pada setiap Isya, dan bukan sebab turun. Bukhari 2996 tidak menjadi alasan sengaja meninggalkan kewajiban atau menghakimi niat orang. Pahala akhirat berada dalam ketentuan Allah.",
+      sources:["tinQuran","tinTafsir","tinPrayer","tinReward","burujBrotherhood"],
+    },
+    {
+      refs:"7-8",title:"Ahkamil hakimin: dari hisab menuju keadilan dalam Fath",
+      kind:"Kandungan ayat · Kepastian pembalasan dan teladan keadilan lintas fase",
+      account:"At-Tin ditutup dengan pertanyaan tentang penolakan terhadap pembalasan dan penegasan keadilan Allah. Di Madinah, An-Nisa’ 4:135 memerintahkan kesaksian adil walau bertentangan dengan kepentingan pribadi atau kerabat. Bukhari 4304 mencatat pada masa Fathu Makkah, Nabi menolak pemberian perlakuan hukum istimewa kepada golongan terpandang; setelah perempuan tersebut bertobat, Aisyah tetap menyampaikan kebutuhannya kepada Nabi. Hubungan ini menunjukkan keadilan dan ruang pemulihan sesudah kemenangan.",
+      tafsir:"Ibn Katsir menjelaskan ad-din dalam ayat 7 sebagai pembalasan akhirat; kekuasaan menciptakan menjadi dasar mengakui kebangkitan. Ayat 8 menegaskan Allah tidak berbuat zalim dan akan mengadili dengan benar. Prinsip kehidupan masyarakat ditautkan pada An-Nisa’ 4:135 dan riwayat peristiwa Fath, tanpa menyamakan kewenangan manusia dengan putusan Allah.",
+      language:"فَمَا يُكَذِّبُكَ بَعْدُ بِالدِّينِ berbentuk pertanyaan yang menantang penolakan terhadap pembalasan. أَلَيْسَ اللَّهُ بِأَحْكَمِ الْحَاكِمِينَ merupakan pertanyaan penegasan: Allah sebaik-baik pemberi putusan. Struktur penutup mengembalikan tanggung jawab manusia kepada pengadilan Allah.",
+      integration:"Tarbiyah: membangun integritas walaupun kesalahan ada pada diri atau kelompok sendiri. Ibadah: muhasabah, ikhlas, takut berbuat zalim dan berharap keadilan Allah. Perjuangan: menegakkan aturan dengan adil, menjaga hak, menghindari konflik kepentingan dan mempertahankan akses pemulihan. Fath adalah amanah, sedangkan falah dan fawz tidak dipisahkan dari iman, amal saleh, serta pertanggungjawaban akhirat.",
+      caution:"Tidak menetapkan sebab turun At-Tin berdasarkan peristiwa Madinah atau Fathu Makkah. Kajian hadis tersebut menyoroti prinsip anti-diskriminasi dan pemulihan, bukan petunjuk hukuman atau izin bagi individu main hakim sendiri. Putusan Allah tidak sama dengan putusan manusia yang dapat keliru.",
+      sources:["tinQuran","tinTafsir","tin8Id","tinJustice","tinFath","burujJusticeId"],
+    },
+  ],
+  synthesis:"Dari Asy-Syams, jiwa disucikan; melalui Al-Buruj, iman diteguhkan di tengah penindasan; At-Tin membangun penghargaan terhadap penciptaan manusia dan pertanggungjawaban atas penggunaan karunianya. Bacaan At-Tin dalam Isya saat safar memperlihatkan bahwa ibadah mengiringi ikhtiar kehidupan. Pada fase Madinah, iman dikembangkan menjadi persaudaraan dan keadilan; saat Fath, kesetaraan dalam pertanggungjawaban tetap berlaku bagi yang dekat maupun jauh dari kekuasaan. Keberhasilan risalah bukan kebanggaan golongan, melainkan kesetiaan kepada Allah melalui pembinaan diri, ibadah, amal saleh dan pelayanan yang adil. Kemenangan lahiriah tidak menggantikan falah dan fawz akhirat.",
+  next:{mushaf:106,title:"Quraisy",explanation:"At-Tin 95:3 menyebut Makkah sebagai negeri yang aman, dan ayat 4–8 mengingatkan martabat, amal serta pembalasan. Quraisy 106:1–4 memperdalam karunia rezeki dan keamanan yang harus mengarah kepada penghambaan kepada Rabb Ka‘bah. Ini jembatan tematik urutan nuzul, bukan klaim kedua surah turun pada peristiwa yang sama."},
+  sources:["tinInfo","tinQuran","tinTafsir","tin4Id","tin5Id","tin8Id","tinPrayer","tinHeart","tinHeartId","tinReward","tinDignity","tinJustice","tinFath","quraisyInfo","burujKhabbab","burujBrotherhood","burujJusticeId"],
+};
