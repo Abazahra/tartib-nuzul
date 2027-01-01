@@ -1,0 +1,74 @@
+// Lightweight deterministic DOM contract test; not a real browser or layout test.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+class Element {
+  constructor(tag, doc) {
+    this.doc = doc; this.tagName = tag; this.children = []; this._text = "";
+    this.value = ""; this.ariaPressed = "false"; this.open = false; this.disabled = false;
+    this.className = ""; this.attributes = {};
+  }
+  set textContent(v) { this._text = String(v); this.children = []; }
+  get textContent() { return this._text + this.children.map(x=>typeof x === "string" ? x : x.textContent).join(""); }
+  append(...items) { this.children.push(...items); }
+  replaceChildren(...items) { this._text = ""; this.children = [...items]; }
+  setAttribute(k,v) { this.attributes[k] = v; }
+  showModal() { this.open = true; }
+  close() { this.open = false; this.onclose?.(); }
+  focus() { this.doc.activeElement = this; }
+  click() { if (!this.disabled) this.onclick?.(); }
+}
+function find(root, predicate) {
+  for (const c of root.children) {
+    if (typeof c === "string") continue;
+    if (predicate(c)) return c;
+    const sub = find(c, predicate);
+    if (sub) return sub;
+  }
+}
+const doc = {createElement(tag){return new Element(tag,this);},getElementById(id){return nodes[id];},activeElement:null};
+const nodes = Object.fromEntries(["q","sort","period","special","fav","status","grid","content","meta","modal","close","about","history","source"].map(id=>[id,doc.createElement("div")]));
+nodes.sort.value = "nuzul"; nodes.modal.open = false;
+const storage = new Map();
+const context = {document:doc, localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},console,config:{url:"",key:""}};
+const code = ["data.js", "study.js", ...fs.readdirSync(".").filter(n=>/^ayat-\d+\.js$/.test(n)), "riwayat.js", "themes.js", "history.js", "history-ui.js", "app.js"].map(p=>fs.readFileSync(p,"utf8")).join("\n");
+vm.runInNewContext(code, context);
+function clickByText(root,text){const btn=find(root,e=>e.tagName==="button"&&e.textContent===text);assert.ok(btn, "Tombol tidak ditemukan: "+text);btn.click();}
+const body=nodes.content;
+assert.equal(nodes.grid.children.length,114);
+nodes.period.value="Madaniyah"; nodes.period.oninput();
+assert.equal(nodes.grid.children.length,28);
+nodes.history.click();
+assert.ok(nodes.modal.open);
+assert.match(body.textContent,/1 dari 114/);
+assert.match(body.textContent,/Al-Muzzammil/);
+clickByText(body,"Buka kajian surah");
+assert.match(nodes.meta.textContent,/Mushaf #96/);
+assert.match(body.textContent,/Tahapan kandungan/);
+assert.match(body.textContent,/keraguan perawi/);
+assert.ok(!body.textContent.includes("dukungan tidak tersedia"));
+assert.match(body.textContent,/Ayat 15–19/);
+assert.match(body.textContent,/Shahih Muslim 2797/);
+clickByText(body,"☆ Simpan surah");
+assert.deepEqual(JSON.parse(storage.get("tartib.saved")),[96]);
+const area=find(body,e=>e.tagName==="textarea"); area.value="Uji catatan";area.oninput();
+assert.equal(storage.get("tartib.note.mushaf.96"),"Uji catatan");
+clickByText(body,"Lanjut ke Al-Qalam");
+assert.match(nodes.meta.textContent,/Mushaf #68/);
+assert.match(body.textContent,/kajian sejarah mendalam surah ini belum tersedia/);
+clickByText(body,"Jejak Wahyu · Alur tema");
+clickByText(body,"Perjalanan Makkah–Madinah");
+assert.match(body.textContent,/Ayat retrospektif/);
+assert.match(body.textContent,/Fathu Makkah/);
+assert.match(body.textContent,/Bukan sebab turun/);
+nodes.close.click();
+assert.equal(nodes.period.value,"Madaniyah");
+assert.equal(nodes.grid.children.length,28);
+nodes.period.value=""; nodes.period.oninput(); nodes.fav.click();
+assert.equal(nodes.grid.children.length,1);
+nodes.grid.children[0].click();
+assert.equal(find(body,e=>e.tagName==="textarea").value,"Uji catatan");
+assert.match(body.textContent,/Hapus penanda/);
+nodes.close.click();nodes.fav.click();nodes.special.click();
+assert.ok(nodes.grid.children.length>0&&nodes.grid.children.length<114);
+console.log("Lulus: render katalog 114, filter Madaniyah, alur 6 surah, kajian Al-Alaq, navigasi Al-Qalam, timeline, penanda, catatan, dan filter lama (simulasi DOM).");
