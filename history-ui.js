@@ -22,12 +22,13 @@ function historyAyatLink(mushaf, refs) {
 
 function historySourceList(keys) {
   const details = el("details", "", "history-sources");
-  details.append(el("summary", "Rujukan (" + keys.length + ")"));
+  details.append(el("summary", "Rujukan · Bahasa Indonesia (" + keys.length + ")"));
+  details.append(el("p", "Ringkasan makna dalam bahasa Indonesia, bukan terjemahan lengkap. Tautan menuju sumber asli atau edisi Indonesia yang tersedia.", "history-source-note"));
   const list = el("ul", "");
   for (const key of keys) {
     const [title, url] = historySources[key];
     const li = el("li", "");
-    li.append(historyLink(title, url));
+    li.append(historyLink(title, url), el("p", historySourceId[key], "history-source-id"));
     list.append(li);
   }
   details.append(list);

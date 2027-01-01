@@ -55,8 +55,8 @@ async function test() {
       assert.equal(await page.locator("#grid .card").count(), 28);
       await page.locator("#history").click();
       await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
-      assert.equal(await page.locator(".history-flow > li").count(), 26);
-      assert.match(await page.locator("#content").innerText(), /25 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 27);
+      assert.match(await page.locator("#content").innerText(), /26 dari 114/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
       await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
@@ -240,11 +240,21 @@ async function test() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.getByRole("button", {name:"Lanjut ke Asy-Syams"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #91/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 5);
+      const shamsTazkiyah = page.locator(".history-panel .history-event").nth(2);
+      await shamsTazkiyah.locator(":scope > summary").click();
+      await shamsTazkiyah.locator(".history-sources > summary").click();
+      assert.match(await shamsTazkiyah.locator(".history-sources").innerText(), /ketakwaan serta penyucian jiwa/);
+      assert.equal(await shamsTazkiyah.locator('a[href="https://sunnah.com/muslim:2722"]').isVisible(), true);
+      assert.equal(await shamsTazkiyah.locator('a[href="https://hadeethenc.com/id/browse/hadith/5878"]').isVisible(), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.getByRole("button", {name:"Lanjut ke Al-Buruj"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #85/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
       await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
       await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
       assert.equal(await page.locator(".history-flow > li").count(), 6);
-      assert.equal(await page.locator(".history-event").count(), 33);
+      assert.equal(await page.locator(".history-event").count(), 35);
       for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
         const event = page.locator(".history-event").filter({hasText:title});
         await event.locator(":scope > summary").click();
@@ -287,8 +297,8 @@ async function test() {
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
       await page.locator("#history").click();
-      assert.equal(await page.locator(".history-flow > li").count(), 26);
-      assert.match(await page.locator("#content").innerText(), /25 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 27);
+      assert.match(await page.locator("#content").innerText(), /26 dari 114/);
       await page.locator(".history-flow > li").nth(24).getByRole("button", {name:"Buka kajian surah"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #97/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 3);
@@ -327,11 +337,11 @@ async function test() {
       await ctx.setOffline(false);
       await fresh.waitForFunction(()=>navigator.onLine);
       await fresh.getByRole("button",{name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.8.1 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.9 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.8\.1/);
-      await fresh.waitForFunction(async()=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.8.1") && !(await caches.keys()).includes("tartib-nuzul-9"));
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.9/);
+      await fresh.waitForFunction(async()=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.9") && !(await caches.keys()).includes("tartib-nuzul-9"));
       assert.match(await old.locator(".credits").innerText(),/Versi 9/);
       assert.equal(await old.locator("textarea").inputValue(),"Catatan dari V9");
       await old.close();
@@ -344,17 +354,17 @@ async function test() {
       // Checking an already updated device is idempotent.
       await fresh.locator("#update-app").click();
       await fresh.getByRole("button", {name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.8.1 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.9 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
       await ctx.setOffline(true);
       await fresh.reload();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.8/);
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.9/);
       await fresh.locator("#history").click();
-      assert.match(await fresh.locator("#content").innerText(),/25 dari 114/);
+      assert.match(await fresh.locator("#content").innerText(),/26 dari 114/);
       await ctx.close();
-      console.log("Lulus: pembaruan manual V9 → V10.8.1 dengan jendela V9 terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
+      console.log("Lulus: pembaruan manual V9 → V10.9 dengan jendela V9 terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
     }
     assert.deepEqual(errors, []);
   } finally {
