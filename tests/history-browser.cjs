@@ -95,8 +95,13 @@ async function test() {
       assert.match(await page.locator("#meta").innerText(), /Mushaf #93/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 4);
       assert.equal(await page.locator(".history-panel .history-event").first().evaluate(e => e.open), true);
-      assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4950/);
-      assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4951/);
+      const dhuhaUnit = page.locator(".history-panel .history-event").first();
+      await dhuhaUnit.locator(".history-sources > summary").click();
+      for (const number of ["4950", "4951"]) {
+        const link = dhuhaUnit.getByRole("link", {name: new RegExp("Shahih al-Bukhari " + number)});
+        assert.equal(await link.isVisible(), true);
+        assert.equal(await link.getAttribute("href"), "https://sunnah.com/bukhari:" + number);
+      }
       await page.getByRole("button", {name:"Lanjut ke Asy-Syarh"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #94/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 4);
@@ -105,7 +110,11 @@ async function test() {
       assert.equal(await page.locator(".history-panel .history-event").count(), 3);
       await page.locator(".history-panel .history-event").last().locator(":scope > summary").click();
       assert.match(await page.locator(".history-panel .history-event").last().innerText(), /timbal balik/);
-      assert.match(await page.locator(".history-panel .history-event").last().innerText(), /1968/);
+      const ashrUnit = page.locator(".history-panel .history-event").last();
+      await ashrUnit.locator(".history-sources > summary").click();
+      const ashrLink = ashrUnit.getByRole("link", {name:/Shahih al-Bukhari 1968/});
+      assert.equal(await ashrLink.isVisible(), true);
+      assert.equal(await ashrLink.getAttribute("href"), "https://sunnah.com/bukhari:1968");
       await page.getByRole("button", {name:"Lanjut ke Al-‘Adiyat"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #100/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
@@ -116,7 +125,10 @@ async function test() {
       for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
         const event = page.locator(".history-event").filter({hasText:title});
         await event.locator(":scope > summary").click();
-        assert.ok((await event.innerText()).includes(number));
+        await event.locator(".history-sources > summary").click();
+        const link = event.getByRole("link", {name: new RegExp("Shahih al-Bukhari " + number)});
+        assert.equal(await link.isVisible(), true);
+        assert.equal(await link.getAttribute("href"), "https://sunnah.com/bukhari:" + number);
         assert.match(await event.innerText(), /bukan sebab turun/);
         await event.locator(":scope > summary").click();
       }
