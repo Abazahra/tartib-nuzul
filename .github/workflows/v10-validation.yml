@@ -33,4 +33,5 @@ jobs:
           V1010_REF: 022f75aa3c08bc756747b522ee07153207594dc0
           V1011_REF: b3f6ad578192ae0baa62d584fb8ffa934682c6c9
           V1012_REF: 5fb4f760fa4b1b438acc70585623432f7f6e088a
+          V1013_REF: a3fd2a7cc1847f91180eff7ff114e23cc834f563
         run: node tests/history-browser.cjs
