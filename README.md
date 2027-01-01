@@ -26,3 +26,66 @@ Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan
 
 ## Nama, tema, dan kandungan
 Setelah tema berharakat, bagian kesembilan yang ditambahkan pada tiap kajian menjelaskan nama surah dan mengajak pembaca menelusuri hubungan tematiknya. notes.nameStudy memuat origin (kaitan nama), reflection (tadabur redaksi), dan refs (ayat terkait menurut nomor mushaf). Tadabur tidak menetapkan satu-satunya alasan penamaan. Sebanyak 1.171 ayat unik disertakan dalam berkas ayat-*.js untuk seluruh pembahasan. Rujukan baru memakai sumber dan lisensi yang sama. Nama dan harakat masih dapat ditinjau oleh ahli bahasa dan tafsir.
+
+## V10 (cabang pengembangan) — Jejak Wahyu
+
+Arah studi: tarbiyah (iman, ilmu, akhlak), ibadah (penghambaan, zikir, salat,
+tawakal), dan perjuangan (keteguhan, tanggung jawab, keadilan, rahmat dan
+perdamaian) bukan tiga bab terpisah. Setiap kajian menghubungkan ketiganya
+melalui kandungan ayat dan jembatan menuju tema berikutnya. Fath tidak
+direduksi menjadi penguasaan wilayah; falah tidak baru muncul setelah Fathu
+Makkah (lihat 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertahap.
+
+- `history.js` menyimpan lapisan lokal menurut nomor mushaf: enam fase,
+  14 tonggak berbukti ayat/riwayat; enam jembatan tematik awal sesuai urutan
+  katalog; dan satu draf kajian mendalam Al-‘Alaq (96:1–19).
+- `history-ui.js` menyediakan peta perjalanan dan alur tema yang terhubung
+  ke kajian surah. Enam fase merupakan kerangka editorial, bukan urutan
+  penanggalan mutlak. Tombol sejarah tidak mengubah pilihan filter pengguna.
+- Untuk Al-‘Alaq, lapisan baru menggantikan tampilan keterangan waktu, sebab
+  turun, dan hubungan tematik yang terlalu umum; data asal tetap utuh.
+  Tidak ada migrasi database; materi sejarah sama pada mode Supabase dan lokal.
+- Bagian kajian mendalam mencakup semua ayat secara kelompok, dengan rujukan
+  langsung ke sumber digital dan tautan bacaan lengkap. Teks ayat yang telah
+  ada dalam katalog tetap tersedia offline; tautan sumber eksternal perlu internet.
+- Status: draf redaksi dengan pengecekan sumber digital, bukan pengesahan ahli.
+  Al-Qalam dan lima jembatan lainnya belum memiliki kajian sejarah mendalam.
+  Belum dilakukan pemeriksaan silang edisi cetak, halaman kitab, seluruh jalur
+  periwayatan, maupun kronologi 113 surah sisanya.
+
+### Standar untuk setiap kajian berikutnya
+
+1. Pisahkan nomor tartib nuzul surah dari kronologi kelompok ayat. Bila tanggal
+   atau lokasi tidak terbukti, nyatakan terbuka. Catat ikhtilaf tanpa memaksakan
+   satu kronologi.
+2. Kaitkan situasi Rasulullah, sahabat, dan masyarakat hanya sejauh yang
+   didukung sumber. Pisahkan sebab turun khusus, suasana, tafsir sahabat,
+   peristiwa yang diceritakan kembali, praktik pembacaan, dan munasabah redaksi.
+3. Kelompokkan seluruh ayat, jelaskan konteks, tafsir, bahasa, tarbiyah–ibadah–
+   perjuangan dalam satu alur, dan keterbatasan kesimpulan. Tunjukkan tema
+   sebelumnya dan berikutnya dengan rujukan, tanpa menyamakan kaitan tematik
+   dengan kronologi pasti.
+4. Rujukan dicatat dengan judul, bab/ayat atau nomor hadis, tautan, dan catatan
+   kekuatan bukti. Untuk sumber kitab lengkap tambahkan edisi/jilid/halaman
+   setelah diverifikasi langsung; jangan mengarang informasi bibliografis.
+5. Telaah ahli sebelum dianggap edisi ilmiah final. Jangan mengisi kekosongan
+   sejarah dengan narasi otomatis atau spekulasi.
+6. Kembangkan fase awal berikutnya: Al-Qalam, Al-Muzzammil, Al-Muddatsir,
+   Al-Fatihah, Al-Masad; kemudian lanjut per kelompok surah dan fase sejarah.
+
+### Pengujian
+
+Jalankan dari akar repositori:
+```sh
+node tests/catalog.cjs
+node tests/history.cjs
+node tests/history-ui.cjs
+```
+
+Uji tambahan pada Chromium dengan Playwright (jika browser tersedia):
+```sh
+CHROMIUM_PATH=/path/to/chromium node tests/history-browser.cjs
+```
+Uji browser memakai server lokal dan menyimulasikan respons Supabase; tidak
+menyentuh basis data asli. Uji simulasi DOM bukan pengganti uji tata letak
+dan service worker di browser nyata.
