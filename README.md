@@ -27,32 +27,36 @@ Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan
 ## Nama, tema, dan kandungan
 Setelah tema berharakat, bagian kesembilan yang ditambahkan pada tiap kajian menjelaskan nama surah dan mengajak pembaca menelusuri hubungan tematiknya. notes.nameStudy memuat origin (kaitan nama), reflection (tadabur redaksi), dan refs (ayat terkait menurut nomor mushaf). Tadabur tidak menetapkan satu-satunya alasan penamaan. Sebanyak 1.171 ayat unik disertakan dalam berkas ayat-*.js untuk seluruh pembahasan. Rujukan baru memakai sumber dan lisensi yang sama. Nama dan harakat masih dapat ditinjau oleh ahli bahasa dan tafsir.
 
-## V10.2 (cabang pengembangan) — Jejak Wahyu
+## V10.3 (cabang pengembangan) — Jejak Wahyu
 
 Arah studi: tarbiyah (iman, ilmu, akhlak), ibadah (penghambaan, zikir, salat,
 tawakal), dan perjuangan (keteguhan, tanggung jawab, keadilan, rahmat dan
 perdamaian) bukan tiga bab terpisah. Setiap kajian menghubungkan ketiganya
 melalui kandungan ayat dan jembatan menuju tema berikutnya. Fath tidak
 direduksi menjadi penguasaan wilayah; falah tidak baru muncul setelah Fathu
-Makkah (lihat 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertahap.
+Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertahap.
 
 - `history.js` menyimpan lapisan lokal menurut nomor mushaf: enam fase,
-  14 tonggak berbukti ayat/riwayat; delapan jembatan tematik awal sesuai urutan
-  katalog; dan tujuh draf kajian mendalam, mencakup 188 ayat: Al-‘Alaq
+  18 tonggak berbukti ayat/riwayat; sebelas jembatan tematik awal sesuai urutan
+  katalog; dan sepuluh draf kajian mendalam, mencakup 258 ayat: Al-‘Alaq
   (96:1–19), Al-Qalam (68:1–52), Al-Muzzammil (73:1–20), Al-Muddatsir
-  (74:1–56), Al-Fatihah (1:1–7), Al-Masad (111:1–5) dan At-Takwir (81:1–29).
+  (74:1–56), Al-Fatihah (1:1–7), Al-Masad (111:1–5), At-Takwir (81:1–29),
+  Al-A‘la (87:1–19), Al-Lail (92:1–21) dan Al-Fajr (89:1–30).
+  Tonggak baru menghubungkan contoh amal Abu Bakar, pengajaran Al-A‘la
+  sebelum kedatangan Nabi di Madinah, dan penggunaan Al-A‘la serta Al-Lail
+  dalam pembinaan Madinah; semuanya dibedakan dari sebab turun.
 - `history-ui.js` menyediakan peta perjalanan dan alur tema yang terhubung
   ke kajian surah. Enam fase merupakan kerangka editorial, bukan urutan
   penanggalan mutlak. Tombol sejarah tidak mengubah pilihan filter pengguna.
-- Untuk tujuh surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
+- Untuk sepuluh surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
   turun, dan hubungan tematik yang terlalu umum; data asal tetap utuh.
   Tidak ada migrasi database; materi sejarah sama pada mode Supabase dan lokal.
 - Bagian kajian mendalam mencakup semua ayat secara kelompok, dengan rujukan
   langsung ke sumber digital dan tautan bacaan lengkap. Teks ayat yang telah
   ada dalam katalog tetap tersedia offline; tautan sumber eksternal perlu internet.
 - Status: draf redaksi dengan pengecekan sumber digital, bukan pengesahan ahli.
-  Al-A‘la masih berupa jembatan tema; 107 surah secara keseluruhan
-  belum memiliki kajian sejarah mendalam V10.2.
+  Adh-Dhuha masih berupa jembatan tema; 104 surah secara keseluruhan
+  belum memiliki kajian sejarah mendalam V10.3.
   Belum dilakukan pemeriksaan silang edisi cetak, halaman kitab, seluruh jalur
   periwayatan, maupun kronologi seluruh kelompok ayat.
 
@@ -73,7 +77,7 @@ Makkah (lihat 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertah
    setelah diverifikasi langsung; jangan mengarang informasi bibliografis.
 5. Telaah ahli sebelum dianggap edisi ilmiah final. Jangan mengisi kekosongan
    sejarah dengan narasi otomatis atau spekulasi.
-6. Kembangkan fase awal berikutnya: Al-A‘la, Al-Lail, Al-Fajr;
+6. Kembangkan fase awal berikutnya: Adh-Dhuha, Asy-Syarh, Al-‘Ashr;
    kemudian lanjut per kelompok surah dan fase sejarah.
 
 ### Pengujian
