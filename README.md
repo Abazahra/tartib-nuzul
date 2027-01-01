@@ -204,3 +204,9 @@ dan service worker di browser nyata.
 - Cadangan V10.12, katalog 114 surah, pembaruan dari V9, V10.9,
   V10.10, V10.11, V10.12, catatan/penanda dan mode offline.
   Draf kajian masih memerlukan telaah ahli.
+
+### V10.14 — Al-Qiyamah (nuzul ke-31)
+- Pendalaman seluruh 40 ayat dalam tujuh kelompok: muhasabah, pertanggungjawaban, menyimak wahyu, prioritas akhirat, keterbatasan hidup, salat, dan tujuan penciptaan; 31 dari 114 surah, 544 ayat.
+- Bukhari 5, 4929 dan Muslim 448a adalah riwayat konteks khusus QS 75:16–19; bukan asbabun nuzul seluruh surah. Murajaah Ramadan, kejujuran Ka‘b bin Malik, dan penjagaan wahyu hingga akhir hayat dijelaskan sebagai kesinambungan tematik, bukan sebab turun.
+- 286 rujukan dengan ringkasan Indonesia (36 baru); 46 tonggak dalam enam fase, 32 jembatan tematik hingga Al-Humazah. Sumber digital baru diperiksa; belum ditelaah ahli. Ringkasan bukan terjemahan lengkap.
+- Katalog, catatan dan penanda dipertahankan. Cache rilis 10.14; validasi browser mencakup peralihan dari V9, V10.9–V10.13 termasuk offline dan jendela lama yang masih terbuka. Cadangan: `backup/v10.13-sebelum-v10.14`.
