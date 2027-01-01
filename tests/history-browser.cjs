@@ -1,0 +1,97 @@
+// Run: node tests/history-browser.cjs (requires Playwright and Chromium).
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const mime = {
+  ".js": "text/javascript; charset=utf-8", ".html": "text/html; charset=utf-8",
+  ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png",
+};
+const server = http.createServer((req, res) => {
+  const file = path.resolve(root, "." + new URL(req.url, "http://localhost").pathname.replace(/\/$/, "/index.html"));
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
+    res.writeHead(404); res.end(); return;
+  }
+  res.writeHead(200, {"Content-Type": mime[path.extname(file)] || "text/plain; charset=utf-8", "Cache-Control": "no-store"});
+  fs.createReadStream(file).pipe(res);
+});
+async function test() {
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const url = "http://127.0.0.1:" + server.address().port + "/";
+  const browser = await chromium.launch({
+    ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}),
+    headless: true, args: ["--no-sandbox"],
+  });
+  try {
+    const errors = [];
+    const catalog = vm.runInNewContext(fs.readFileSync(path.join(root, "data.js"), "utf8") + "\n;catalog");
+    for (const [viewport, mode] of [[{width: 360, height: 780}, "fallback"], [{width: 1280, height: 900}, "mock-cloud"]]) {
+      const ctx = await browser.newContext({viewport});
+      // Never request the real database. Either simulate failure or valid catalog response.
+      await ctx.route("**/rest/v1/tartib_surah?**", route => mode === "fallback" ? route.abort() : route.fulfill({json: catalog}));
+      const page = await ctx.newPage();
+      page.on("pageerror", e => errors.push(e.message));
+      await page.goto(url);
+      await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
+      await page.waitForFunction(mode => document.getElementById("source").textContent.includes(mode === "fallback" ? "Supabase tidak tersedia" : "Katalog Supabase"), mode);
+      await page.locator("#period").selectOption("Madaniyah");
+      assert.equal(await page.locator("#grid .card").count(), 28);
+      await page.locator("#history").click();
+      await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
+      assert.equal(await page.locator(".history-flow > li").count(), 6);
+      assert.match(await page.locator("#content").innerText(), /1 dari 114/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
+      await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #96/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 4);
+      assert.match(await page.locator(".history-panel").innerText(), /Tarbiyah.*Ibadah|Tarbiyah.*ibadah/s);
+      await page.locator(".history-panel .history-event").last().locator("summary").click();
+      assert.match(await page.locator(".history-panel .history-event").last().innerText(), /Batas kesimpulan/);
+      await page.locator("#save").click();
+      await page.locator("textarea").fill("Catatan pengujian");
+      assert.equal(await page.evaluate(() => localStorage.getItem("tartib.note.mushaf.96")), "Catatan pengujian");
+      if (process.env.HISTORY_SHOTS) {
+        await page.locator("#modal").evaluate(m=>m.scrollTop=0);
+        await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-alaq.png")});
+      }
+      await page.getByRole("button", {name:"Lanjut ke Al-Qalam"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #68/);
+      assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
+      await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
+      await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
+      assert.equal(await page.locator(".history-flow > li").count(), 6);
+      assert.equal(await page.locator(".history-event").count(), 14);
+      await page.getByText("Hijrah Rasulullah ke Madinah", {exact: true}).click();
+      assert.match(await page.locator(".history-event[open]").innerText(), /Ayat retrospektif/);
+      await page.locator("#close").click();
+      assert.equal(await page.locator("#period").inputValue(), "Madaniyah");
+      assert.equal(await page.locator("#grid .card").count(), 28);
+      await page.locator("#period").selectOption("");
+      await page.locator("#fav").click();
+      assert.equal(await page.locator("#grid .card").count(), 1);
+      await page.locator("#grid .card").first().click();
+      assert.equal(await page.locator("textarea").inputValue(), "Catatan pengujian");
+      await page.locator("#close").click();
+      await page.locator("#fav").click();
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await ctx.setOffline(true);
+      await page.reload();
+      await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
+      await page.locator("#history").click();
+      assert.equal(await page.locator(".history-flow > li").count(), 6);
+      assert.match(await page.locator("#content").innerText(), /1 dari 114/);
+      await ctx.close();
+      console.log("Lulus:", mode, viewport.width + "px", "filter lama, alur tema, navigasi, catatan, penanda, dan offline.");
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+test().catch(e => { console.error(e); server.close(); process.exitCode = 1; });
