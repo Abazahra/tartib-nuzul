@@ -314,9 +314,9 @@ async function test() {
       assert.deepEqual(await old.evaluate(()=>JSON.parse(localStorage.getItem("tartib.saved"))),[96]);
       // Simulate rollout with V9 still open (including installed PWA windows).
       serveV9 = false;
-      await old.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(); await reg.update();});
-      await old.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
-      assert.deepEqual((await old.evaluate(()=>caches.keys())).sort(),["tartib-nuzul-10.8.1","tartib-nuzul-9"]);
+      // Let the update page itself request the fresh worker; do not prime the
+      // update with internal browser APIs. The previous cache must be present.
+      assert.ok((await old.evaluate(()=>caches.keys())).includes("tartib-nuzul-9"));
       const fresh = await ctx.newPage();
       fresh.on("pageerror",e=>errors.push(e.message));
       await fresh.goto(url+"perbarui.html");
