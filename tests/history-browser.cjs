@@ -42,8 +42,8 @@ async function test() {
       assert.equal(await page.locator("#grid .card").count(), 28);
       await page.locator("#history").click();
       await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
-      assert.equal(await page.locator(".history-flow > li").count(), 20);
-      assert.match(await page.locator("#content").innerText(), /19 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 23);
+      assert.match(await page.locator("#content").innerText(), /22 dari 114/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
       await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
@@ -172,11 +172,40 @@ async function test() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.getByRole("button", {name:"Lanjut ke Al-Falaq"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #113/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 3);
+      const falaqUnit = page.locator(".history-panel .history-event").first();
+      await falaqUnit.locator(".history-sources > summary").click();
+      assert.equal(await falaqUnit.locator('a[href="https://sunnah.com/muslim:814a"]').isVisible(), true);
+      const falaqSecond = page.locator(".history-panel .history-event").nth(1);
+      await falaqSecond.locator(":scope > summary").click();
+      assert.match(await falaqSecond.innerText(), /tidak membenarkan tuduhan/);
+      await page.getByRole("button", {name:"Lanjut ke An-Nas"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #114/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 3);
+      const nasSecond = page.locator(".history-panel .history-event").nth(1);
+      await nasSecond.locator(":scope > summary").click();
+      assert.match(await nasSecond.innerText(), /tidak otomatis/);
+      await nasSecond.locator(".history-sources > summary").click();
+      assert.equal(await nasSecond.locator('a[href="https://sunnah.com/bukhari:5017"]').isVisible(), true);
+      await page.getByRole("button", {name:"Lanjut ke Al-Ikhlas"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #112/);
+      assert.match(await page.locator("#content").innerText(), /keduanya daif/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 3);
+      const ikhlasFirst = page.locator(".history-panel .history-event").first();
+      await ikhlasFirst.locator(".history-sources > summary").click();
+      assert.equal(await ikhlasFirst.locator('a[href="https://sunnah.com/tirmidhi:3365"]').isVisible(), true);
+      const ikhlasSecond = page.locator(".history-panel .history-event").nth(1);
+      await ikhlasSecond.locator(":scope > summary").click();
+      await ikhlasSecond.locator(".history-sources > summary").click();
+      assert.equal(await ikhlasSecond.locator('a[href="https://sunnah.com/tirmidhi:2901"]').isVisible(), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.getByRole("button", {name:"Lanjut ke An-Najm"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #53/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
       await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
       await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
       assert.equal(await page.locator(".history-flow > li").count(), 6);
-      assert.equal(await page.locator(".history-event").count(), 26);
+      assert.equal(await page.locator(".history-event").count(), 29);
       for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
         const event = page.locator(".history-event").filter({hasText:title});
         await event.locator(":scope > summary").click();
@@ -187,7 +216,7 @@ async function test() {
         assert.match(await event.innerText(), /bukan sebab turun/);
         await event.locator(":scope > summary").click();
       }
-      for (const [title, book, number] of [["Abu Talha menyedekahkan kebun", "bukhari", "1461"], ["Ibadah kurban dan pertolongan", "bukhari", "5569"], ["Jamuan keluarga Ansar", "muslim", "2038a"], ["Pesan awal Madinah: salam", "tirmidhi", "2485"], ["Asma menjaga hubungan dengan ibu", "bukhari", "3183"], ["Khutbah Fathu Makkah: kemenangan", "muslim", "1355a"]]) {
+      for (const [title, book, number] of [["Abu Talha menyedekahkan kebun", "bukhari", "1461"], ["Ibadah kurban dan pertolongan", "bukhari", "5569"], ["Jamuan keluarga Ansar", "muslim", "2038a"], ["Pesan awal Madinah: salam", "tirmidhi", "2485"], ["Asma menjaga hubungan dengan ibu", "bukhari", "3183"], ["Khutbah Fathu Makkah: kemenangan", "muslim", "1355a"], ["Imam Masjid Quba dan kecintaan", "tirmidhi", "2901"], ["Tiga surah perlindungan dalam kehidupan keluarga Nabi", "bukhari", "5017"], ["Doa perlindungan hingga sakit terakhir Rasulullah", "bukhari", "4439"]]) {
         const actual = page.locator(".history-event").filter({hasText:title});
         assert.equal(await actual.count(), 1);
         await actual.locator(":scope > summary").click();
@@ -219,10 +248,10 @@ async function test() {
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
       await page.locator("#history").click();
-      assert.equal(await page.locator(".history-flow > li").count(), 20);
-      assert.match(await page.locator("#content").innerText(), /19 dari 114/);
-      await page.locator(".history-flow > li").nth(18).getByRole("button", {name:"Buka kajian surah"}).click();
-      assert.match(await page.locator("#meta").innerText(), /Mushaf #105/);
+      assert.equal(await page.locator(".history-flow > li").count(), 23);
+      assert.match(await page.locator("#content").innerText(), /22 dari 114/);
+      await page.locator(".history-flow > li").nth(21).getByRole("button", {name:"Buka kajian surah"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #112/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 3);
       await ctx.close();
       console.log("Lulus:", mode, viewport.width + "px", "filter lama, alur tema, navigasi, catatan, penanda, dan offline.");

@@ -43,9 +43,9 @@ for (const phase of historyPhases) {
     sources(event.sources);
   }
 }
-assert.equal(milestoneCount, 26);
-assert.equal(historyFlow.length, 20);
-assert.deepEqual(Object.keys(historyStudies).map(Number).sort((a,b)=>a-b), [1,68,73,74,81,87,89,92,93,94,96,100,102,103,105,107,108,109,111]);
+assert.equal(milestoneCount, 29);
+assert.equal(historyFlow.length, 23);
+assert.deepEqual(Object.keys(historyStudies).map(Number).sort((a,b)=>a-b), [1,68,73,74,81,87,89,92,93,94,96,100,102,103,105,107,108,109,111,112,113,114]);
 historyFlow.forEach((step, i) => {
   assert.equal(step.mushaf, catalog[i].mushaf);
   textFields(step, ["title", "synthesis", "bridge"]);
@@ -78,9 +78,20 @@ assert.ok(historyStudies[1].units[0].caution.includes("penomoran"));
 assert.ok(historyStudies[111].whenWhere.includes("26:214"));
 assert.ok(historyStudies[81].contextSummary.includes("hasan"));
 assert.ok(historyStudies[81].units[1].caution.includes("bukan data prevalensi"));
-assert.equal(Object.entries(historyStudies).reduce((n,[m,s])=>n+s.units.reduce((total,u)=>total+verseNumbers(m,u.refs).length,0),0),320);
-assert.ok(historyFlow.every((step,i)=>i >= 19 || Object.hasOwn(historyStudies,step.mushaf)));
-assert.ok(!Object.hasOwn(historyStudies,113), "Al-Falaq belum dikaji mendalam");
+assert.equal(Object.entries(historyStudies).reduce((n,[m,s])=>n+s.units.reduce((total,u)=>total+verseNumbers(m,u.refs).length,0),0),335);
+assert.ok(historyFlow.every((step,i)=>i >= 22 || Object.hasOwn(historyStudies,step.mushaf)));
+assert.ok(!Object.hasOwn(historyStudies,53), "An-Najm belum dikaji mendalam");
+assert.equal(historyFlow.at(-1).mushaf, 53);
+assert.match(historyStudies[113].whenWhere, /Makkiyah–Madaniyah diperselisihkan/);
+assert.match(historyStudies[113].contextSummary, /Muslim 814a/);
+assert.match(historyStudies[113].units[1].caution, /tidak membenarkan tuduhan/);
+assert.match(historyStudies[114].whenWhere, /Ikhtilaf Makkiyah–Madaniyah/);
+assert.match(historyStudies[114].units[1].caution, /tidak otomatis/);
+assert.match(historyStudies[112].whenWhere, /Makkiyah–Madaniyah diperselisihkan/);
+assert.match(historyStudies[112].contextSummary, /mursal/);
+assert.match(historyStudies[112].contextSummary, /keduanya daif/);
+assert.match(historyStudies[112].units[1].account, /Masjid Quba/);
+assert.match(historyStudies[112].units[2].caution, /tidak dijadikan alasan meninggalkan/);
 assert.match(historyStudies[107].whenWhere, /Makkiyah–Madaniyah diperselisihkan/);
 assert.match(historyStudies[107].contextSummary, /bukan sebab turun Al-Ma‘un/);
 assert.match(historyStudies[107].units[1].language, /kelalaian terhadap salat/);
@@ -107,16 +118,16 @@ assert.ok(historyStudies[92].contextSummary.includes("3754"));
 assert.ok(historyStudies[92].contextSummary.includes("4945"));
 assert.ok(historyStudies[89].units[0].caution.includes("bukan bukti tanggal turunnya"));
 assert.ok(historyStudies[89].units[2].caution.includes("bukan bukti penerimaan"));
-for (const id of ["alaMedina","alaPrayer","lailIkhtiar","bilal","adhanMadinah","salmanBalance","talhaGarden","kurbanSolidarity","foodBlessing","salamMadina","asmaMother","filFath","filHudaybiyyah"]) {
+for (const id of ["alaMedina","alaPrayer","lailIkhtiar","bilal","adhanMadinah","salmanBalance","talhaGarden","kurbanSolidarity","foodBlessing","salamMadina","asmaMother","filFath","filHudaybiyyah","ikhlasQuba","threeSurahsSleep","muawwidhIllness"]) {
   const milestone = historyPhases.flatMap(p=>p.events).find(e=>e.sources.includes(id));
   assert.ok(milestone, "Tonggak baru belum terhubung: "+id);
   assert.ok(!milestone.kind.startsWith("Asbabun nuzul"));
 }
 const html = fs.readFileSync("index.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
-for (const script of ["history.js?v=10.6", "history-ui.js?v=10", "app.js?v=10"]) {
+for (const script of ["history.js?v=10.7", "history-ui.js?v=10", "app.js?v=10"]) {
   assert.ok(html.includes(script) && sw.includes(script), "Versi cache berbeda: " + script);
 }
-assert.ok(html.indexOf("history.js?v=10.6") < html.indexOf("history-ui.js?v=10"));
+assert.ok(html.indexOf("history.js?v=10.7") < html.indexOf("history-ui.js?v=10"));
 assert.ok(html.indexOf("history-ui.js?v=10") < html.indexOf("app.js?v=10"));
 console.log("Lulus:", historyPhases.length, "fase,", milestoneCount, "tonggak,", historyFlow.length, "jembatan tema,", Object.keys(historyStudies).length, "surah mendalam. Seluruh rujukan ayat valid secara struktur.");
