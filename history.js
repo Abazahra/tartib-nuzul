@@ -2547,3 +2547,130 @@ historyStudies[95]={
   next:{mushaf:106,title:"Quraisy",explanation:"At-Tin 95:3 menyebut Makkah sebagai negeri yang aman, dan ayat 4–8 mengingatkan martabat, amal serta pembalasan. Quraisy 106:1–4 memperdalam karunia rezeki dan keamanan yang harus mengarah kepada penghambaan kepada Rabb Ka‘bah. Ini jembatan tematik urutan nuzul, bukan klaim kedua surah turun pada peristiwa yang sama."},
   sources:["tinInfo","tinQuran","tinTafsir","tin4Id","tin5Id","tin8Id","tinPrayer","tinHeart","tinHeartId","tinReward","tinDignity","tinJustice","tinFath","quraisyInfo","burujKhabbab","burujBrotherhood","burujJusticeId"],
 };
+
+// V10.12 · Quraisy: tauhid, amanah ekonomi, pemenuhan kebutuhan dasar, dan keamanan.
+Object.assign(historySources,{
+  quraisyQuran:["Al-Qur’an, Quraisy 1–4 · Terjemahan Indonesia","https://quran.com/id/quraysh/translation/quran.id"],
+  quraisyTafsir:["Tafsir Ibn Katsir (ringkas) · Quraisy 1–4","https://quran.com/quraysh/1/tafsirs/en-tafisr-ibn-kathir"],
+  quraisy1Id:["Qur’an NU Online · Quraisy ayat 1, tafsir Indonesia","https://quran.nu.or.id/quraisy/1"],
+  quraisy2Id:["Qur’an NU Online · Quraisy ayat 2, tafsir Indonesia","https://quran.nu.or.id/quraisy/2"],
+  quraisy3Id:["Qur’an NU Online · Quraisy ayat 3, tafsir Indonesia","https://quran.nu.or.id/quraisy/3"],
+  quraisy4Id:["Qur’an NU Online · Quraisy ayat 4, tafsir Indonesia","https://quran.nu.or.id/quraisy/4"],
+  quraisyIbrahim:["Qur’an NU Online · Al-Baqarah ayat 126, tafsir Indonesia","https://quran.nu.or.id/al-baqarah/126"],
+  quraisyTrade:["Shahih al-Bukhari 2079 · Kejujuran dan keterbukaan jual beli","https://sunnah.com/bukhari:2079"],
+  quraisyMarket:["Shahih al-Bukhari 3937 · Persaudaraan dan ikhtiar di pasar Madinah","https://sunnah.com/bukhari:3937"],
+  quraisyFraud:["Shahih Muslim 102 · Larangan menipu dalam penjualan makanan","https://sunnah.com/muslim:102"],
+  quraisyMadinah:["Shahih al-Bukhari 1889 · Doa untuk kesehatan dan keberkahan Madinah","https://sunnah.com/bukhari:1889"],
+  quraisyFeed:["Shahih al-Bukhari 12 · Memberi makan dan menebar salam","https://sunnah.com/bukhari:12"],
+  quraisyFeedId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia Bukhari 12","https://hadeethenc.com/id/browse/hadith/5808"],
+  quraisyHealth:["Jami‘ at-Tirmidzi 2346 · Nikmat kesehatan, keamanan dan pangan (hasan gharib)","https://sunnah.com/tirmidhi:2346"],
+  quraisyHealthId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia hadis kesehatan, keamanan dan pangan (hasan; Ibnu Majah 4141)","https://hadeethenc.com/id/browse/hadith/5840"],
+  quraisyHashr:["Qur’an NU Online · Al-Hasyr ayat 9, tafsir Indonesia","https://quran.nu.or.id/al-hasyr/9"],
+  quraisyFath:["Shahih al-Bukhari 4287 · Pemurnian ibadah Ka‘bah pada Fathu Makkah","https://sunnah.com/bukhari:4287"],
+  quraisyDuaSleep:["Ensiklopedia Hadis Nabi · Doa syukur sebelum tidur (HR. Muslim, sahih)","https://hadeethenc.com/id/browse/hadith/5882"],
+});
+Object.assign(historySourceId,{
+  quraisyQuran:"Teks Arab empat ayat Quraisy beserta terjemahan Kementerian Agama RI menurut penomoran mushaf yang dipakai katalog.",
+  quraisyTafsir:"Hubungan dengan Al-Fil, penafsiran ilaf dan huruf lam, kebiasaan perjalanan, serta tuntunan mentauhidkan Pemilik Ka‘bah sebagai pemberi rezeki dan keamanan.",
+  quraisy1Id:"Tafsir berbahasa Indonesia mengenai kebiasaan Quraisy serta kedudukannya dalam kehidupan sosial Arab pada masa tersebut.",
+  quraisy2Id:"Tafsir Indonesia menjelaskan perjalanan niaga musiman ke Yaman dan Syam, penghidupan Makkah, dan pelayanan kepada peziarah.",
+  quraisy3Id:"Tafsir Indonesia menjelaskan penghambaan kepada Allah, Pemilik Ka‘bah, sebagai syukur atas karunia yang diterima.",
+  quraisy4Id:"Tafsir Indonesia mengaitkan terpenuhinya kebutuhan pangan dan rasa aman dengan kesejahteraan kehidupan masyarakat.",
+  quraisyIbrahim:"Doa Ibrahim untuk keamanan Makkah dan rezeki bagi penduduknya. Jawaban Allah menunjukkan bahwa karunia dunia dapat dinikmati pula oleh yang tidak beriman.",
+  quraisyTrade:"Hakim bin Hizam meriwayatkan bahwa keberkahan jual beli terkait kejujuran dan keterbukaan tentang keadaan barang; dusta dan penyembunyian menghilangkan keberkahan.",
+  quraisyMarket:"Anas meriwayatkan persaudaraan yang dibangun Nabi antara ‘Abdurrahman bin ‘Auf dan Sa‘d bin Ar-Rabi‘ setelah hijrah. ‘Abdurrahman meminta ditunjukkan pasar dan memenuhi penghidupannya lewat usaha.",
+  quraisyFraud:"Abu Hurairah meriwayatkan teguran Rasulullah terhadap penjual yang tidak memperlihatkan keadaan makanan yang basah kepada pembeli. Praktik itu meneguhkan larangan kecurangan.",
+  quraisyMadinah:"Aisyah mengisahkan sakitnya Abu Bakar dan Bilal ketika sampai di Madinah. Rasulullah berdoa bagi kecintaan kepada Madinah, kesehatan, serta keberkahan ukuran pangan setempat.",
+  quraisyFeed:"Abdullah bin ‘Amr meriwayatkan jawaban Rasulullah tentang amalan Islam yang baik: memberi makan dan menyampaikan salam melampaui lingkaran kenalan.",
+  quraisyFeedId:"Terjemahan dan uraian Indonesia hadis sahih tentang memberi makan dan menyampaikan salam, termasuk kepada orang yang belum dikenal.",
+  quraisyHealth:"‘Ubaidullah bin Mihshan meriwayatkan bahwa kesehatan, keamanan dan kecukupan pangan sehari merupakan nikmat yang sangat besar. Tirmidzi menilainya hasan gharib; Darussalam menilai hasan.",
+  quraisyHealthId:"Terjemahan dan penjelasan berbahasa Indonesia atas hadis senada yang dirujuk ke Ibnu Majah 4141, dinilai hasan.",
+  quraisyHashr:"Al-Hasyr 59:9 menggambarkan penerimaan kaum Ansar, solidaritas kepada Muhajirin dan falah bagi mereka yang terjaga dari kekikiran.",
+  quraisyFath:"Riwayat Abdullah bin Mas‘ud tentang pemurnian ibadah Ka‘bah dari berhala pada Fathu Makkah. Ini peristiwa kemudian, bukan sebab turun Quraisy.",
+  quraisyDuaSleep:"Terjemahan Indonesia doa Nabi menjelang tidur yang mensyukuri makanan, minuman, kecukupan dan tempat berlindung sekaligus mengingat mereka yang kekurangan.",
+});
+
+const quraisyBrotherhood=historyPhases[3].events.find(e=>e.title==="Persaudaraan Muhajirin dan Ansar");
+quraisyBrotherhood.refs.push([106,"1-4"]);
+quraisyBrotherhood.account+=" Bukhari 3937 secara jelas menyebut ‘Abdurrahman meminta ditunjukkan pasar dan menjalankan usaha. Al-Hasyr 59:9 menegaskan kemurahan Ansar serta falah bagi yang terpelihara dari kekikiran.";
+quraisyBrotherhood.lesson+=" Ini jembatan Quraisy: solidaritas dan akses ekonomi membantu orang yang berpindah membangun kembali kehidupannya tanpa menjadikan mereka objek ketergantungan atau kehilangan martabat.";
+quraisyBrotherhood.sources.push("quraisyMarket","quraisyHashr");
+historyPhases[3].events.push({
+  title:"Doa Nabi untuk kesehatan dan rezeki Madinah",
+  kind:"Riwayat sahih · Awal kehidupan setelah hijrah, bukan sebab turun Quraisy",
+  refs:[[106,"4"],[2,"126"]],
+  account:"Aisyah meriwayatkan dalam Bukhari 1889 bahwa Abu Bakar dan Bilal sakit setelah sampai di Madinah. Nabi memohon agar Madinah dicintai, memperoleh kesehatan dan keberkahan pada sa‘ dan mudd (ukuran yang dipakai untuk pangan). Doa menghubungkan penghambaan dengan kebutuhan nyata masyarakat yang sedang membangun kehidupan di tempat baru; bukan sebab turun Quraisy.",
+  lesson:"Keamanan tidak hanya berarti tidak adanya permusuhan. Kesejahteraan mencakup kesehatan, kecukupan pangan, tempat tinggal dan rasa memiliki. Doa dan tawakal menyertai upaya pelayanan, pertolongan dan perbaikan kondisi hidup.",
+  sources:["quraisyMadinah","quraisyIbrahim","quraisyHealth","quraisyHealthId"],
+});
+const quraisyFathIndex=historyPhases[5].events.findIndex(e=>e.title==="Fathu Makkah");
+historyPhases[5].events.splice(quraisyFathIndex+1,0,{
+  title:"Fathu Makkah: penghambaan kepada Rabb Ka‘bah diteguhkan",
+  kind:"Riwayat sahih · Konteks Fathu Makkah, bukan sebab turun Quraisy",
+  refs:[[106,"3-4"],[17,"81"]],
+  account:"Bukhari 4287 mencatat pemurnian Ka‘bah dari berhala pada Fathu Makkah. Riwayat ini memperlihatkan kesinambungan seruan Quraisy ayat 3 untuk mengabdi kepada Allah, Pemilik Ka‘bah. Muslim 1355a mencatat penegasan Nabi terhadap kesucian tanah haram dan batas-batas yang dijaga pada masa Fath. Kedua riwayat adalah peristiwa kemudian, bukan sebab turun Quraisy.",
+  lesson:"Fath diarahkan kepada tauhid dan penjagaan kehormatan tempat suci, bukan kesempatan menjadikan kekuatan, keuntungan atau pengaruh sebagai sesembahan. Peristiwa khusus ini bukan izin merusak tempat ibadah agama lain atau melakukan kekerasan atas nama tauhid.",
+  sources:["quraisyFath","quraisy3Id","filFath","quraisy4Id"],
+});
+Object.assign(historyFlow.find(step=>step.mushaf===106),{
+  synthesis:"Quraisy mengarahkan kebiasaan niaga, rezeki dan keamanan kepada tauhid. Kejujuran transaksi, solidaritas dan kemandirian Muhajirin–Ansar, doa bagi kesejahteraan Madinah, serta pemurnian ibadah pada Fath membentuk kesinambungan syukur, pelayanan, dan amanah.",
+  bridge:"Al-Qari’ah (101:1–11) membawa kesadaran bahwa keberhasilan tidak berhenti pada ukuran keamanan dan kelimpahan duniawi. Pertanggungjawaban dan timbangan amal di akhirat mengarahkan pemanfaatan rezeki kepada falah yang sejati; hubungan tematik, bukan kepastian waktu nuzul.",
+});
+historyFlow.push({
+  mushaf:101,refs:"1-11",title:"Al-Qari'ah — hari akhir dan timbangan amal",
+  synthesis:"Kepastian kiamat dan timbangan amal mengoreksi ukuran keberhasilan yang hanya bersifat duniawi.",
+  bridge:"Al-Qiyamah (75:1–40) akan memperluas pendidikan tentang kebangkitan, kesadaran diri, dan pertanggungjawaban manusia. Kajian sejarah mendalam Al-Qari'ah belum disusun.",
+});
+
+historyStudies[106]={
+  status:"Draf kajian mendalam · Sumber digital diperiksa",
+  whenWhere:"Makkiyah menurut pengantar Ibn ‘Asyur; urutan nuzul ke-29 dalam katalog, di antara At-Tin dan Al-Qari’ah. Empat ayat menurut penomoran mushaf yang digunakan; pengantar juga mencatat tradisi hitungan lima ayat. Surah mengingatkan Quraisy atas karunia penghidupan dan keamanan melalui kedudukan Makkah, sekaligus mengarahkan penghambaan kepada Allah. Dalam bahan yang diperiksa belum ditemukan riwayat sahih penentu satu peristiwa khusus sebagai sebab turun seluruh surah atau tanggalnya.",
+  contextSummary:"Kehidupan Quraisy terkait dengan kebiasaan perjalanan dagang musiman dan kehormatan tanah haram. Ibn Katsir menjelaskan hubungan tematik dengan Al-Fil, penafsiran ilaf, dan perintah mengesakan Rabb Ka‘bah. Kejujuran jual beli (Bukhari 2079) dan larangan kecurangan makanan (Muslim 102) memperlihatkan prinsip ekonomi yang diajarkan Nabi. Sesudah hijrah, persaudaraan dan usaha ‘Abdurrahman di Madinah (Bukhari 3937), doa bagi kesehatan serta keberkahan pangan (Bukhari 1889), dan pesan memberi makan menjadi contoh pendidikan sosial. Bukhari 4287 mencatat pemurnian Ka‘bah pada Fathu Makkah. Semua praktik kemudian dibedakan dari sebab turun Quraisy.",
+  socialContext:"Quraisy mendapat manfaat dari kedudukan Makkah dalam masyarakat Arab dan kebiasaan niaga. Wahyu tidak membenarkan kebanggaan golongan atau penumpukan keuntungan sebagai tujuan hidup, melainkan mengarahkan seluruh nikmat kepada syukur dan tauhid. Keamanan tersebut tidak berarti tiap penduduk selalu aman; Al-Buruj telah mengingatkan penindasan. Setelah hijrah, kebutuhan kesehatan dan penghidupan menjadi nyata: doa Nabi untuk Madinah, persaudaraan Ansar–Muhajirin serta usaha di pasar memperlihatkan iman yang diwujudkan melalui kepedulian dan kemandirian. Pada fase Fath, tauhid dan keadilan tetap menjadi amanah ketika kekuatan berubah. Ini sintesis tarbiyah lintas fase, bukan rekonstruksi waktu turunnya setiap ayat.",
+  connection:"At-Tin menyebut Makkah sebagai negeri yang aman dan meneguhkan martabat manusia, iman, amal serta keadilan Allah. Quraisy meneruskan pelajaran tersebut kepada rezeki, kegiatan ekonomi, kesehatan dan keamanan sebagai karunia dan amanah. Al-Fil membantu menjelaskan hubungan dengan perlindungan tanah haram dalam urutan mushaf, tetapi Quraisy tetap surah tersendiri. Al-Hasyr 59:9 kemudian menggambarkan falah melalui kemurahan hati dan solidaritas, dan Al-Qari’ah mengingatkan bahwa nilai amal akan ditimbang pada hari akhir.",
+  units:[
+    {
+      refs:"1",title:"Ilaf Quraisy: hubungan sosial, karunia keamanan dan amanah",
+      kind:"Kandungan ayat · Konteks sosial Makkah dan hubungan tafsir dengan Al-Fil",
+      account:"Quraisy diingatkan atas ilaf, kebiasaan atau keterikatan yang menopang kehidupan mereka. Di Makkah, kehormatan Ka‘bah berkaitan dengan kedudukan penduduk dalam hubungan antarkabilah dan penghidupan. At-Tin 95:3 sebelumnya meneguhkan pentingnya negeri yang aman. Dalam urutan mushaf, Al-Fil mengingatkan perlindungan Allah terhadap tanah haram; kedua surah memiliki hubungan makna.",
+      tafsir:"Ibn Katsir menukil penjelasan yang mengaitkan pembuka Quraisy dengan kisah Al-Fil, dan penjelasan lain yang menyoroti kebiasaan perjalanan serta keteraturan kehidupan Quraisy. Ibn Jarir memilih lam sebagai ungkapan keheranan atas karunia Allah karena Al-Fil dan Quraisy merupakan dua surah tersendiri. Pengantar Ibn ‘Asyur mencatat tradisi hitungan ayat yang berbeda. Katalog mengikuti empat ayat mushaf yang dipakai.",
+      language:"لِإِيلَافِ قُرَيْشٍ terdiri atas lam, masdar إِيلَافِ (keterbiasaan atau keakraban yang mendukung hubungan) dan nama Quraisy dalam konstruksi idhafah. Keterkaitan lam dengan susunan sebelumnya atau pemaknaan keheranan merupakan ranah penafsiran; tidak ditetapkan satu analisis sebagai satu-satunya.",
+      integration:"Tarbiyah: menyadari ketergantungan kepada karunia Allah dan hubungan timbal balik antarmanusia. Ibadah: mengawali syukur dengan mengakui Rabb yang memberi nikmat. Perjuangan: membangun kepercayaan, menepati kesepakatan, menjaga ruang hidup dan menolak penggunaan status sosial untuk merendahkan pihak lain.",
+      caution:"Tidak menetapkan bahwa Al-Fil dan Quraisy turun bersamaan atau menggabungkannya menjadi satu surah. Tidak menganggap kehormatan kabilah sebagai jaminan keselamatan individu atau hak istimewa di atas orang lain, dan tidak menyimpulkan bahwa setiap orang di Makkah bebas dari penindasan.",
+      sources:["quraisyInfo","quraisyQuran","quraisyTafsir","quraisy1Id","filTafsir","tinQuran"],
+    },
+    {
+      refs:"2",title:"Rihlah: penghidupan, kemandirian dan kejujuran ekonomi",
+      kind:"Kandungan ayat · Niaga Quraisy dan teladan muamalah Nabi",
+      account:"Ayat 2 menjelaskan ilaf melalui kebiasaan perjalanan musim dingin dan musim panas. Tafsir umumnya menghubungkannya dengan perdagangan ke Yaman dan Syam. Sesudah hijrah, Bukhari 3937 meriwayatkan bagaimana Nabi mempersaudarakan ‘Abdurrahman bin ‘Auf dengan Sa‘d bin Ar-Rabi‘. ‘Abdurrahman meminta ditunjukkan pasar dan berusaha memenuhi kebutuhan. Bukhari 2079 menegaskan keberkahan transaksi jujur, dan Muslim 102 meriwayatkan teguran Nabi karena keadaan makanan yang dijual tidak diperlihatkan dengan semestinya.",
+      tafsir:"Ibn Katsir menempatkan perjalanan musiman dalam karunia keamanan dan kelangsungan hidup Quraisy. Tafsir Indonesia menghubungkannya dengan kebutuhan penduduk dan pelayanan peziarah. Rute umum berasal dari tafsir, sedangkan ayat sendiri menyebut dua musim. Hubungan terhadap Madinah adalah teladan muamalah dan solidaritas, bukan klaim ayat ini mendirikan suatu sistem ekonomi secara terperinci.",
+      language:"إِيلَافِهِمْ mengulangi ilaf dengan kata ganti yang kembali kepada Quraisy; رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ menjelaskan kebiasaan perjalanan pada dua musim. Pengulangan tersebut menghubungkan nikmat hubungan sosial dengan penghidupan yang nyata.",
+      integration:"Tarbiyah: bekerja dengan disiplin, amanah dan tidak menggantungkan harga diri pada kekayaan. Ibadah: meniatkan usaha halal untuk memenuhi tanggung jawab, menyediakan nafkah dan berbagi. Perjuangan: memperluas akses usaha dan kerja, memastikan keterbukaan kondisi barang, melindungi pembeli, membantu yang kehilangan penghidupan, dan menolak penipuan.",
+      caution:"Tidak menetapkan tanggal perjalanan tertentu, bahwa semua Quraisy kaya, atau bahwa setiap transaksi diberkahi dengan laba besar. Hadis perdagangan tidak menetapkan lokasi atau tanggal nuzul ayat ini; persaudaraan Madinah bukan sebab turun Quraisy. Prinsip ini bukan dalih menilai rendah orang yang terbatas kemampuan bekerja.",
+      sources:["quraisyQuran","quraisyTafsir","quraisy2Id","quraisyMarket","quraisyTrade","quraisyFraud","burujBrotherhood"],
+    },
+    {
+      refs:"3",title:"Falya‘budu Rabb: tauhid sebagai arah ekonomi dan Fath",
+      kind:"Kandungan ayat · Penghambaan dan teladan sejarah kemudian",
+      account:"Quraisy menerima perintah beribadah kepada Rabb Ka‘bah. Surah membalik orientasi dari kebanggaan atas tempat, jaringan dagang dan kedudukan kepada penghambaan kepada Allah. Pada Fathu Makkah, Bukhari 4287 mencatat pemurnian Ka‘bah dari berhala; Muslim 1355a menegaskan kesucian tanah haram dan batas perlakuan yang harus dijaga. Peristiwa kemudian ini memperlihatkan terjaganya orientasi tauhid yang diajarkan pada masa Makkah.",
+      tafsir:"Ibn Katsir menjelaskan bahwa penerima karunia hendaknya mengesakan Pemberi nikmat dalam ibadah, bukan mengangkat benda atau perantara menjadi sesembahan. Tafsir Indonesia pada ayat 3 mengaitkan nikmat niaga yang aman dengan pengabdian kepada Allah. Fath dibaca sebagai teladan penghambaan dan amanah, bukan alasan mengidentikkan kemenangan dengan kekayaan atau kekuasaan.",
+      language:"فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ menggunakan fa yang menghubungkan arahan dengan karunia sebelumnya dan lam perintah pada لْيَعْبُدُوا. رَبَّ هَٰذَا الْبَيْتِ menunjuk Allah sebagai Rabb rumah suci, bukan rumah sebagai sesembahan.",
+      integration:"Tarbiyah: meninggalkan ketergantungan mutlak kepada prestise, pengaruh dan harta. Ibadah: menjaga tauhid, salat, doa dan syukur, serta memastikan pekerjaan tidak melalaikan kewajiban. Perjuangan: menjaga kesucian ibadah, amanah dan keadilan dalam kehidupan bersama; menghindari penyalahgunaan kekuasaan setelah keberhasilan.",
+      caution:"Fathu Makkah bukan sebab turun Quraisy. Peristiwa khusus terkait Ka‘bah tidak menjadi izin pemaksaan agama, perusakan tempat ibadah lain, tindakan main hakim sendiri atau kekerasan. Harta yang diperoleh tetap karunia yang dipertanggungjawabkan, bukan bukti otomatis keridaan Allah.",
+      sources:["quraisyQuran","quraisyTafsir","quraisy3Id","quraisyFath","filFath","tinFath"],
+    },
+    {
+      refs:"4",title:"Pangan dan rasa aman: dari syukur pribadi menuju falah bersama",
+      kind:"Kandungan ayat · Doa Ibrahim, kesejahteraan Madinah dan adab harian",
+      account:"Ayat terakhir menyebut Pemberi makanan dan keamanan. Doa Ibrahim dalam Al-Baqarah 2:126 memohon keamanan Makkah serta rezeki. Setelah hijrah, Bukhari 1889 mencatat doa Rasulullah bagi kesehatan dan keberkahan pangan Madinah ketika Abu Bakar dan Bilal sakit. Bukhari 12 menyebut memberi makan dan salam sebagai amalan baik; hadis Tirmidzi 2346 (hasan gharib) menyandingkan kesehatan, rasa aman, dan pangan harian. Al-Hasyr 59:9 memperlihatkan solidaritas Ansar sebagai jalan falah. Doa Nabi sebelum tidur yang diriwayatkan Muslim mengingat rezeki dan perlindungan sambil mengingat keadaan orang yang kekurangan.",
+      tafsir:"Ibn Katsir menerangkan ayat sebagai nikmat Allah yang mengundang tauhid. Tafsir Indonesia menekankan pentingnya pangan dan keamanan bagi kesejahteraan. Penerapan sosial ditarik bersama riwayat Nabi dan ayat lain, tanpa menjadikan Quraisy satu-satunya nash yang menentukan kebijakan modern. QS 2:126 juga menegaskan bahwa rezeki dunia tidak terbatas pada orang beriman.",
+      language:"الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ menjelaskan Rabb pada ayat sebelumnya. Dua kata kerja أَطْعَمَ (memberi makan) dan آمَنَ (memberi rasa aman) mengarahkan perhatian pada hilangnya lapar dan takut berkat karunia Allah.",
+      integration:"Tarbiyah: qanaah, syukur dan kepekaan terhadap orang lapar, takut, sakit atau terlantar. Ibadah: berdoa, memberi makan, berinfak, dan menjaga kebiasaan syukur. Perjuangan: memastikan akses pangan, perlindungan, kesehatan, penghidupan dan bantuan yang bermartabat bagi masyarakat; memadukan ikhtiar pribadi dan gotong royong, tanpa membeda-bedakan bantuan darurat berdasarkan status atau keyakinan.",
+      caution:"Tidak menyalahkan kemiskinan, sakit, kelaparan atau ketidakamanan sebagai bukti lemahnya iman. Tidak menjanjikan bahwa setiap orang beriman akan langsung kaya, sehat atau bebas ujian. Riwayat Madinah, hadis nikmat harian, dan doa menjelang tidur merupakan teladan penerapan, bukan sebab turun Quraisy. Keterpenuhan kebutuhan dasar tidak dapat dijadikan alasan memaksa ibadah atau keyakinan.",
+      sources:["quraisyQuran","quraisyTafsir","quraisy4Id","quraisyIbrahim","quraisyMadinah","quraisyFeed","quraisyFeedId","quraisyHealth","quraisyHealthId","quraisyHashr","quraisyDuaSleep","salamMadina"],
+    },
+  ],
+  synthesis:"At-Tin membina martabat manusia serta kewajiban beriman dan beramal. Quraisy memperluasnya kepada sumber penghidupan dan rasa aman sebagai amanah Allah: ekonomi bukan tujuan akhir, melainkan ruang amal yang harus dijiwai tauhid. Fase dakwah Makkah menanamkan syukur; hijrah memperlihatkan kebutuhan riil membangun kesejahteraan, persaudaraan, kemandirian, serta kesehatan. Fathu Makkah meneguhkan orientasi penghambaan dan tanggung jawab setelah kemenangan. Al-Hasyr 59:9 mengaitkan kepedulian dan pengendalian kekikiran dengan falah; Al-Qari’ah mengingatkan bahwa keberhasilan sejati dinilai melalui pertanggungjawaban amal. Perjuangan holistik merangkai ibadah, akhlak, penghidupan dan keselamatan bersama, bukan semata pengaruh politik atau kelimpahan ekonomi.",
+  next:{mushaf:101,title:"Al-Qari'ah",explanation:"Quraisy mengingatkan nikmat pangan, keamanan dan penghambaan. Al-Qari’ah (101:1–11) mengembalikan seluruh karunia itu kepada pertanggungjawaban pada hari akhir dan timbangan amal. Ini hubungan tematik dalam urutan nuzul yang dipakai, bukan pernyataan bahwa keduanya turun bersamaan."},
+  sources:["quraisyInfo","quraisyQuran","quraisyTafsir","quraisy1Id","quraisy2Id","quraisy3Id","quraisy4Id","quraisyIbrahim","quraisyTrade","quraisyMarket","quraisyFraud","quraisyMadinah","quraisyFeed","quraisyFeedId","quraisyHealth","quraisyHealthId","quraisyHashr","quraisyFath","quraisyDuaSleep","filTafsir","tinQuran","burujBrotherhood","filFath","tinFath","salamMadina"],
+};
