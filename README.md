@@ -27,7 +27,7 @@ Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan
 ## Nama, tema, dan kandungan
 Setelah tema berharakat, bagian kesembilan yang ditambahkan pada tiap kajian menjelaskan nama surah dan mengajak pembaca menelusuri hubungan tematiknya. notes.nameStudy memuat origin (kaitan nama), reflection (tadabur redaksi), dan refs (ayat terkait menurut nomor mushaf). Tadabur tidak menetapkan satu-satunya alasan penamaan. Sebanyak 1.171 ayat unik disertakan dalam berkas ayat-*.js untuk seluruh pembahasan. Rujukan baru memakai sumber dan lisensi yang sama. Nama dan harakat masih dapat ditinjau oleh ahli bahasa dan tafsir.
 
-## V10.7 (cabang pengembangan) — Jejak Wahyu
+## V10.8 (edisi kajian untuk peninjauan pengguna) — Jejak Wahyu
 
 Arah studi: tarbiyah (iman, ilmu, akhlak), ibadah (penghambaan, zikir, salat,
 tawakal), dan perjuangan (keteguhan, tanggung jawab, keadilan, rahmat dan
@@ -37,15 +37,16 @@ direduksi menjadi penguasaan wilayah; falah tidak baru muncul setelah Fathu
 Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertahap.
 
 - `history.js` menyimpan lapisan lokal menurut nomor mushaf: enam fase,
-  29 tonggak berbukti ayat/riwayat; dua puluh tiga jembatan tematik awal sesuai urutan
-  katalog; dan dua puluh dua draf kajian mendalam, mencakup 335 ayat: Al-‘Alaq
+  33 tonggak berbukti ayat/riwayat; dua puluh enam jembatan tematik awal sesuai urutan
+  katalog; dan dua puluh lima draf kajian mendalam, mencakup 444 ayat: Al-‘Alaq
   (96:1–19), Al-Qalam (68:1–52), Al-Muzzammil (73:1–20), Al-Muddatsir
   (74:1–56), Al-Fatihah (1:1–7), Al-Masad (111:1–5), At-Takwir (81:1–29),
   Al-A‘la (87:1–19), Al-Lail (92:1–21), Al-Fajr (89:1–30),
   Adh-Dhuha (93:1–11), Asy-Syarh (94:1–8), Al-‘Ashr (103:1–3),
   Al-‘Adiyat (100:1–11), Al-Kautsar (108:1–3), At-Takatsur (102:1–8),
   Al-Ma‘un (107:1–7), Al-Kafirun (109:1–6), Al-Fil (105:1–5),
-  Al-Falaq (113:1–5), An-Nas (114:1–6), dan Al-Ikhlas (112:1–4).
+  Al-Falaq (113:1–5), An-Nas (114:1–6), Al-Ikhlas (112:1–4),
+  An-Najm (53:1–62), ‘Abasa (80:1–42), dan Al-Qadr (97:1–5).
   Tonggak baru menghubungkan contoh amal Abu Bakar, pengajaran Al-A‘la
   sebelum kedatangan Nabi di Madinah, dan penggunaan Al-A‘la serta Al-Lail
   dalam pembinaan Madinah; semuanya dibedakan dari sebab turun.
@@ -67,18 +68,24 @@ Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan 
   pertanyaan nasab Rabb dibahas sebagai riwayat daif menurut Darussalam,
   dengan catatan at-Tirmidzi mengunggulkan jalur mursal. Praktik ibadah tidak
   dianggap sebagai sebab turun; tidak ada dasar menuduh orang melakukan sihir.
+  V10.8 menerangkan amanah wahyu dan sujud An-Najm (Bukhari 4862–4863, 1072;
+  Muslim 177a), koreksi prioritas dakwah dan peran Ibn Ummi Maktum
+  (at-Tirmidzi 3331, Bukhari 3925, 617), serta qiyam dan i‘tikaf hingga akhir
+  hayat (Bukhari 1901, 2017, 2020, 2026). Ikhtilaf periode Al-Qadr dicatat,
+  dibedakan malam turunnya Al-Qur’an dari waktu turunnya surah itu sendiri.
+  Publikasi ini untuk peninjauan pengguna, bukan pengesahan akademik.
 - `history-ui.js` menyediakan peta perjalanan dan alur tema yang terhubung
   ke kajian surah. Enam fase merupakan kerangka editorial, bukan urutan
   penanggalan mutlak. Tombol sejarah tidak mengubah pilihan filter pengguna.
-- Untuk dua puluh dua surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
+- Untuk dua puluh lima surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
   turun, dan hubungan tematik yang terlalu umum; data asal tetap utuh.
   Tidak ada migrasi database; materi sejarah sama pada mode Supabase dan lokal.
 - Bagian kajian mendalam mencakup semua ayat secara kelompok, dengan rujukan
   langsung ke sumber digital dan tautan bacaan lengkap. Teks ayat yang telah
   ada dalam katalog tetap tersedia offline; tautan sumber eksternal perlu internet.
 - Status: draf redaksi dengan pengecekan sumber digital, bukan pengesahan ahli.
-  An-Najm masih berupa jembatan tema; 92 surah secara keseluruhan
-  belum memiliki kajian sejarah mendalam V10.7.
+  Asy-Syams masih berupa jembatan tema; 89 surah secara keseluruhan
+  belum memiliki kajian sejarah mendalam V10.8.
   Belum dilakukan pemeriksaan silang edisi cetak, halaman kitab, seluruh jalur
   periwayatan, maupun kronologi seluruh kelompok ayat.
 
@@ -99,8 +106,17 @@ Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan 
    setelah diverifikasi langsung; jangan mengarang informasi bibliografis.
 5. Telaah ahli sebelum dianggap edisi ilmiah final. Jangan mengisi kekosongan
    sejarah dengan narasi otomatis atau spekulasi.
-6. Kembangkan fase awal berikutnya: An-Najm, ‘Abasa, Al-Qadr;
+6. Kembangkan fase awal berikutnya: Asy-Syams, Al-Buruj, At-Tin;
    kemudian lanjut per kelompok surah dan fase sejarah.
+
+### Memperbarui perangkat yang masih V9
+
+Buka aplikasi saat online supaya service worker memuat cache V10.8. Tutup semua
+tab atau jendela Tartib Nuzul, lalu buka kembali alamat yang sama. Jangan
+menghapus data situs: penanda dan catatan pribadi tersimpan di localStorage,
+terpisah dari cache aset. Jika versi lama masih tampil, ulangi tutup-buka setelah
+proses pembaruan selesai. Versi ini hanya memperbarui katalog lokal antarmuka
+kajian; database Supabase tidak dimigrasikan.
 
 ### Pengujian
 
