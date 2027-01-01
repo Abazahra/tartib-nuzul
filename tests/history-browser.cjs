@@ -14,9 +14,12 @@ const mime = {
 };
 // V9 upgrade uses its exact versioned shell/app/worker from git, with unchanged assets.
 const oldFiles = new Map();
-if (process.env.V9_REF) {
-  for (const file of ["index.html","app.js","sw.js"]) {
-    oldFiles.set(path.join(root,file),execFileSync("git",["show",process.env.V9_REF+":"+file],{cwd:root}));
+if (process.env.V9_REF || process.env.V9_FIXTURE_DIR) {
+  for (const file of ["index.html","app.js","sw.js","install.js"]) {
+    const contents = process.env.V9_FIXTURE_DIR
+      ? fs.readFileSync(path.join(process.env.V9_FIXTURE_DIR,file))
+      : execFileSync("git",["show",process.env.V9_REF+":"+file],{cwd:root});
+    oldFiles.set(path.join(root,file),contents);
   }
 }
 let serveV9 = false;
@@ -309,30 +312,41 @@ async function test() {
       await old.locator("textarea").fill("Catatan dari V9");
       assert.equal(await old.evaluate(()=>localStorage.getItem("tartib.note.mushaf.96")), "Catatan dari V9");
       assert.deepEqual(await old.evaluate(()=>JSON.parse(localStorage.getItem("tartib.saved"))),[96]);
-      // Simulate atomic hosting rollout; new worker waits until V9 pages are closed.
+      // Simulate rollout with V9 still open (including installed PWA windows).
       serveV9 = false;
-      await old.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration(); await reg.update();});
-      await old.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.waiting));
-      assert.deepEqual((await old.evaluate(()=>caches.keys())).sort(),["tartib-nuzul-10.8","tartib-nuzul-9"]);
+      // Let the update page itself request the fresh worker; do not prime the
+      // update with internal browser APIs. The previous cache must be present.
+      assert.ok((await old.evaluate(()=>caches.keys())).includes("tartib-nuzul-9"));
+      const fresh = await ctx.newPage();
+      fresh.on("pageerror",e=>errors.push(e.message));
+      await fresh.goto(url+"perbarui.html");
+      await ctx.setOffline(true);
+      await fresh.waitForFunction(()=>!navigator.onLine);
+      await fresh.getByRole("button",{name:"Perbarui sekarang"}).click();
+      assert.match(await fresh.locator("#status").innerText(),/offline/);
+      await ctx.setOffline(false);
+      await fresh.waitForFunction(()=>navigator.onLine);
+      await fresh.getByRole("button",{name:"Perbarui sekarang"}).click();
+      await fresh.getByText("Berhasil — versi 10.8.1 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
+      await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.8\.1/);
+      await fresh.waitForFunction(async()=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.8.1") && !(await caches.keys()).includes("tartib-nuzul-9"));
+      assert.match(await old.locator(".credits").innerText(),/Versi 9/);
+      assert.equal(await old.locator("textarea").inputValue(),"Catatan dari V9");
       await old.close();
-      let fresh;
-      // Reopen without clearing site data. Allow the activation lifecycle to finish.
-      for (let attempt = 0; attempt < 3; attempt++) {
-        fresh=await ctx.newPage();
-        fresh.on("pageerror",e=>errors.push(e.message));
-        await fresh.goto(url);
-        await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-        if ((await fresh.locator(".credits").innerText()).includes("Versi 10.8")) break;
-        await fresh.close(); fresh=null;
-      }
-      assert.ok(fresh,"V10.8 belum aktif setelah menutup V9");
-      await fresh.waitForFunction(async()=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.8") && !(await caches.keys()).includes("tartib-nuzul-9"));
       await fresh.locator("#fav").click();
       assert.equal(await fresh.locator("#grid .card").count(),1);
       await fresh.locator("#grid .card").first().click();
       assert.equal(await fresh.locator("textarea").inputValue(),"Catatan dari V9");
       assert.match(await fresh.locator("#save").innerText(),/Hapus penanda/);
       await fresh.locator("#close").click();
+      // Checking an already updated device is idempotent.
+      await fresh.locator("#update-app").click();
+      await fresh.getByRole("button", {name:"Perbarui sekarang"}).click();
+      await fresh.getByText("Berhasil — versi 10.8.1 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
+      await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
       await ctx.setOffline(true);
       await fresh.reload();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
@@ -340,7 +354,7 @@ async function test() {
       await fresh.locator("#history").click();
       assert.match(await fresh.locator("#content").innerText(),/25 dari 114/);
       await ctx.close();
-      console.log("Lulus: migrasi V9 → V10.8, data pribadi utuh, cache lama diganti, dan akses offline.");
+      console.log("Lulus: pembaruan manual V9 → V10.8.1 dengan jendela V9 terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
     }
     assert.deepEqual(errors, []);
   } finally {

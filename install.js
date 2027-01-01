@@ -25,7 +25,16 @@
   });
   if (!("serviceWorker" in navigator)) return;
   status.textContent = "Menyiapkan akses offline…";
-  navigator.serviceWorker.register("./sw.js").then(reg => {
+  let registration;
+  const updateStatus = () => {
+    if (registration?.waiting) status.textContent = "Pembaruan tersedia. Pilih Perbarui aplikasi.";
+    else status.textContent = "114 surah siap dibaca offline";
+  };
+  navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(reg => {
+    registration = reg;
+    reg.addEventListener("updatefound", () => {
+      reg.installing?.addEventListener("statechange", updateStatus);
+    });
     const worker = reg.installing;
     worker?.addEventListener("statechange", () => {
       if (worker.state === "redundant" && !reg.active)
@@ -33,7 +42,7 @@
     });
     return navigator.serviceWorker.ready;
   }).then(() => {
-    status.textContent = "114 surah siap dibaca offline";
+    updateStatus();
   }).catch(() => {
     status.textContent = "Akses offline tidak tersedia";
   });

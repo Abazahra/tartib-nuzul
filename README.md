@@ -111,12 +111,14 @@ Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan 
 
 ### Memperbarui perangkat yang masih V9
 
-Buka aplikasi saat online supaya service worker memuat cache V10.8. Tutup semua
-tab atau jendela Tartib Nuzul, lalu buka kembali alamat yang sama. Jangan
-menghapus data situs: penanda dan catatan pribadi tersimpan di localStorage,
-terpisah dari cache aset. Jika versi lama masih tampil, ulangi tutup-buka setelah
-proses pembaruan selesai. Versi ini hanya memperbarui katalog lokal antarmuka
-kajian; database Supabase tidak dimigrasikan.
+V10.8.1 adalah revisi teknis pembaruan PWA; kajian V10.8 tidak berubah. Jika
+masih melihat V9, buka `perbarui.html` pada alamat aplikasi yang sama saat
+online, lalu pilih **Perbarui sekarang**. Halaman pembaruan sengaja tidak
+disimpan dalam cache sehingga dapat dijangkau dari versi lama. Service worker
+baru menyelesaikan pengunduhan aset sebelum menerima perintah aktivasi. Setelah
+status berhasil, pilih **Buka Tartib Nuzul**. Jika tidak berhasil, jangan hapus
+data situs: penanda dan catatan pribadi tersimpan di localStorage, bukan cache
+aset. Database Supabase dan isi kajian tidak diubah.
 
 ### Pengujian
 
