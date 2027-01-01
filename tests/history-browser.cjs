@@ -94,7 +94,7 @@ async function test() {
       await page.getByRole("button", {name:"Lanjut ke Adh-Dhuha"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #93/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 4);
-      await page.locator(".history-panel .history-event").first().locator(":scope > summary").click();
+      assert.equal(await page.locator(".history-panel .history-event").first().evaluate(e => e.open), true);
       assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4950/);
       assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4951/);
       await page.getByRole("button", {name:"Lanjut ke Asy-Syarh"}).click();
