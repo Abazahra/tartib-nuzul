@@ -44,6 +44,7 @@ for (const phase of historyPhases) {
   }
 }
 assert.equal(historyFlow.length, 6);
+assert.deepEqual(Object.keys(historyStudies).map(Number).sort((a,b)=>a-b), [68,73,74,96]);
 historyFlow.forEach((step, i) => {
   assert.equal(step.mushaf, catalog[i].mushaf);
   textFields(step, ["title", "synthesis", "bridge"]);
@@ -61,16 +62,23 @@ for (const [m, study] of Object.entries(historyStudies)) {
   assert.equal(covered.length, byMushaf.get(Number(m)).verses);
   assert.deepEqual(covered, Array.from({length: covered.length}, (_, i) => i + 1));
   assert.ok(byMushaf.has(study.next.mushaf));
+  const next = catalog[catalog.findIndex(s=>s.mushaf===Number(m))+1];
+  assert.equal(study.next.mushaf, next.mushaf);
+  assert.ok(study.units.every(u=>u.sources.every(id=>study.sources.includes(id))));
   textFields(study.next, ["title", "explanation"]);
   sources(study.sources);
 }
 assert.deepEqual(historyStudies[96].units.map(u=>u.refs).join(";"), "1-5;6-8;9-14;15-19");
 assert.ok(historyStudies[96].contextSummary.includes("keraguan perawi"));
+assert.ok(historyStudies[68].contextSummary.includes("bukan bukti sebab turunnya"));
+assert.ok(historyStudies[73].whenWhere.includes("diperselisihkan"));
+assert.ok(historyStudies[74].units[0].caution.includes("ayat 1–5"));
+assert.equal(Object.values(historyStudies).reduce((n,s)=>n+s.units.reduce((total,u)=>total+verseNumbers(Object.keys(historyStudies).find(k=>historyStudies[k]===s),u.refs).length,0),0),147);
 const html = fs.readFileSync("index.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
-for (const script of ["history.js?v=10", "history-ui.js?v=10", "app.js?v=10"]) {
+for (const script of ["history.js?v=10.1", "history-ui.js?v=10", "app.js?v=10"]) {
   assert.ok(html.includes(script) && sw.includes(script), "Versi cache berbeda: " + script);
 }
-assert.ok(html.indexOf("history.js?v=10") < html.indexOf("history-ui.js?v=10"));
+assert.ok(html.indexOf("history.js?v=10.1") < html.indexOf("history-ui.js?v=10"));
 assert.ok(html.indexOf("history-ui.js?v=10") < html.indexOf("app.js?v=10"));
 console.log("Lulus:", historyPhases.length, "fase,", milestoneCount, "tonggak,", historyFlow.length, "jembatan tema,", Object.keys(historyStudies).length, "surah mendalam. Seluruh rujukan ayat valid secara struktur.");
