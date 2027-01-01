@@ -31,4 +31,5 @@ jobs:
           V9_REF: f9171aae84f0f4de1d9341f54a2fd18344c7dd1c
           V109_REF: 57506b296a70ad17b2359f3cc0a924c350a5def1
           V1010_REF: 022f75aa3c08bc756747b522ee07153207594dc0
+          V1011_REF: b3f6ad578192ae0baa62d584fb8ffa934682c6c9
         run: node tests/history-browser.cjs

@@ -170,3 +170,19 @@ dan service worker di browser nyata.
 - Versi lama dipertahankan dalam cadangan. Uji regresi mencakup 114 surah,
   catatan/penanda, mode offline, dan jalur pembaruan dari V9, V10.9, V10.10.
   Kajian tetap berupa draf untuk telaah ahli.
+
+## V10.12 — Quraisy: tauhid, penghidupan, keamanan dan falah
+
+- Pendalaman seluruh empat ayat: ilaf dan hubungan sosial, perjalanan niaga
+  dan amanah, penghambaan kepada Rabb Ka‘bah, serta pangan dan rasa aman.
+- Tafsir dan hadis dibedakan dari sebab turun; 18 rujukan baru dengan
+  ringkasan Indonesia atau terjemahan yang ditautkan. Peristiwa Madinah
+  dan Fath adalah jembatan penerapan, bukan asbabun nuzul surah.
+- Memperluas tonggak persaudaraan Muhajirin–Ansar dengan ikhtiar ekonomi;
+  menambah dua tonggak tentang doa kesejahteraan Madinah dan tauhid saat
+  Fathu Makkah. Al-Hasyr 59:9 menghubungkan solidaritas dengan falah.
+- Total 29 kajian mendalam (493 ayat), 30 jembatan tema termasuk
+  Al-Qari’ah sebagai calon kajian berikutnya, 6 fase, 41 tonggak dan
+  227 ringkasan rujukan. Katalog 114 surah tetap utuh.
+- Cadangan V10.11; regresi pembaruan V9, V10.9, V10.10, V10.11,
+  catatan, penanda, mode offline. Materi masih memerlukan telaah ahli.
