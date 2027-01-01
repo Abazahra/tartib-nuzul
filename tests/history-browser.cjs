@@ -265,7 +265,7 @@ async function test() {
       const burujJustice = page.locator(".history-panel .history-event").nth(2);
       await burujJustice.locator(":scope > summary").click();
       await burujJustice.locator(".history-sources > summary").click();
-      assert.match(await burujJustice.locator(".history-sources").innerText(), /mencegah saudara|mencegahnya dari perbuatan|mencegahnya dari tindakannya/);
+      assert.match(await burujJustice.locator(".history-sources").innerText(), /menolong orang yang dizalimi dan menghentikan orang yang berbuat zalim dari tindakannya/);
       assert.equal(await burujJustice.locator('a[href="https://hadeethenc.com/id/browse/hadith/4236"]').isVisible(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       const burujLast = page.locator(".history-panel .history-event").last();
