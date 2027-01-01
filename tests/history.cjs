@@ -134,11 +134,11 @@ for (const id of ["alaMedina","alaPrayer","lailIkhtiar","bilal","adhanMadinah","
 }
 const html = fs.readFileSync("index.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
-for (const script of ["history.js?v=10.8", "history-ui.js?v=10", "app.js?v=10"]) {
+for (const script of ["install.js?v=10.8.1", "history.js?v=10.8", "history-ui.js?v=10", "app.js?v=10"]) {
   assert.ok(html.includes(script) && sw.includes(script), "Versi cache berbeda: " + script);
 }
 assert.ok(html.indexOf("history.js?v=10.8") < html.indexOf("history-ui.js?v=10"));
 assert.ok(html.indexOf("history-ui.js?v=10") < html.indexOf("app.js?v=10"));
-assert.ok(html.includes("Versi 10.8") && sw.includes('prefix + "10.8"'));
+assert.ok(html.includes("Versi 10.8.1") && sw.includes('prefix + "10.8.1"'));
 assert.ok(historyPhases[1].events.some(e=>e.kind.startsWith("Asbabun nuzul") && e.sources.includes("abasaNuzul")));
 console.log("Lulus:", historyPhases.length, "fase,", milestoneCount, "tonggak,", historyFlow.length, "jembatan tema,", Object.keys(historyStudies).length, "surah mendalam. Seluruh rujukan ayat valid secara struktur.");

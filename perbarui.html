@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08493e">
+<title>Perbarui Tartib Nuzul</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f7f6ef;color:#18352e}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+main{width:min(100%,420px);box-sizing:border-box;padding:24px;background:white;border:1px solid #d6ded6;border-radius:16px;box-shadow:0 8px 28px #08493e0d}
+h1{font-size:1.5rem;margin:0 0 10px} p{line-height:1.55}small{color:#526b61}
+button,a{box-sizing:border-box;display:block;text-decoration:none;text-align:center;font:inherit;font-weight:650;width:100%;border:0;border-radius:9px;background:#08493e;color:white;padding:13px 15px;margin:12px 0;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}a[hidden],button[hidden]{display:none}#status{padding:14px;border-radius:9px;background:#eef4ef;overflow-wrap:break-word}#back{background:transparent;color:#08493e;border:1px solid #d6ded6}button:focus-visible,a:focus-visible{outline:3px solid #bf9238;outline-offset:3px}
+</style>
+</head>
+<body><main>
+  <small>TARTIB NUZUL AL-QUR’AN</small>
+  <h1>Perbarui aplikasi</h1>
+  <p>Versi 10.8.1 menyertakan kajian V10.8 dan perbaikan cara pembaruan. Catatan dan penanda tidak dihapus.</p>
+  <p>Pastikan internet aktif. Tunggu sampai pembaruan selesai.</p>
+  <p id="status" role="status" aria-live="polite">Siap memeriksa pembaruan.</p>
+  <button id="update">Perbarui sekarang</button>
+  <a id="open" href="./" hidden>Buka Tartib Nuzul</a>
+  <a id="back" href="./">Kembali tanpa memperbarui</a>
+  <noscript><p>Aktifkan JavaScript untuk memperbarui aplikasi.</p></noscript>
+</main>
+<script>
+(() => {
+  const release = "10.8.1";
+  const status = document.getElementById("status");
+  const update = document.getElementById("update");
+  const open = document.getElementById("open");
+  const back = document.getElementById("back");
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const versionOf = worker => {
+    if (!worker) return Promise.resolve("");
+    return new Promise(resolve => {
+      const channel = new MessageChannel();
+      const finish = value => { clearTimeout(timer); channel.port1.close(); resolve(value); };
+      const timer = setTimeout(() => finish(""), 400);
+      channel.port1.onmessage = event => finish(typeof event.data?.version === "string" ? event.data.version : "");
+      try { worker.postMessage({type:"TARTIB_VERSION"}, [channel.port2]); }
+      catch { finish(""); }
+    });
+  };
+  function isSupportedVersion(value) {
+    if (!/^tartib-nuzul-\d+(?:\.\d+){0,2}$/.test(value)) return false;
+    const actual = value.replace("tartib-nuzul-", "").split(".").map(Number);
+    const minimum = release.split(".").map(Number);
+    for (let i=0; i<3; i++) {
+      if ((actual[i] || 0) !== (minimum[i] || 0)) return (actual[i] || 0) > (minimum[i] || 0);
+    }
+    return true;
+  }
+  update.addEventListener("click", async () => {
+    if (!navigator.onLine) { status.textContent = "Perangkat sedang offline. Hubungkan internet, lalu coba lagi."; return; }
+    if (!("serviceWorker" in navigator)) { status.textContent = "Browser ini tidak mendukung pembaruan offline. Buka di Chrome atau browser yang mendukung PWA."; return; }
+    update.disabled = true;
+    status.textContent = "Memeriksa versi terbaru dan mengunduh aset…";
+    const deadline = Date.now() + 60000;
+    let requested;
+    let finished = false;
+    function withDeadline(promise) {
+      return Promise.race([promise, wait(Math.max(0, deadline-Date.now())).then(() => { throw new Error("timeout"); })]);
+    }
+    try {
+      const reg = await withDeadline(navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}));
+      await withDeadline(reg.update());
+      while (Date.now() < deadline) {
+        const waiting = reg.waiting;
+        if (waiting && waiting !== requested && isSupportedVersion(await versionOf(waiting))) {
+          requested = waiting;
+          status.textContent = "Unduhan lengkap. Mengaktifkan pembaruan…";
+          waiting.postMessage({type:"TARTIB_ACTIVATE_UPDATE"});
+        }
+        const activeVersion = await versionOf(navigator.serviceWorker.controller);
+        if (isSupportedVersion(activeVersion) && navigator.serviceWorker.controller?.state === "activated" && !reg.installing && !reg.waiting) {
+          status.textContent = "Berhasil — versi " + activeVersion.replace("tartib-nuzul-", "") + " aktif. Silakan buka aplikasi.";
+          update.hidden = true; back.hidden = true; open.hidden = false; finished = true; return;
+        }
+        await wait(350);
+      }
+      throw new Error("timeout");
+    } catch {
+      status.textContent = "Pembaruan belum berhasil. Catatan dan penanda tidak dihapus. Pastikan internet aktif, lalu coba lagi.";
+    } finally {
+      if (!finished) update.disabled = false;
+    }
+  });
+})();
+</script>
+</body></html>
