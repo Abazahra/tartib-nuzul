@@ -94,8 +94,8 @@ function render() {
     $("grid").append(reset);
   }
 }
-function show(i) {
-  const s = list[i],
+function show(i, sourceList = list) {
+  const s = sourceList[i],
     body = $("content");
   $("meta").textContent = "Nuzul #" + s.nuzul + " · Mushaf #" + s.mushaf;
   const heading = el("h2", s.name + "　" + s.arabic);
@@ -130,7 +130,8 @@ function show(i) {
     if (!value) return;
     body.append(el("h3", title), el("p", value));
   };
-  section("Waktu dan tempat turun", notes.whenWhere);
+  const history = historyStudies[s.mushaf];
+  section("Waktu dan tempat turun", history?.whenWhere || notes.whenWhere);
   body.append(el("h3", "Tema surah"));
   if (notes.themeArabic) {
     const arabic = el("p", notes.themeArabic);
@@ -138,7 +139,7 @@ function show(i) {
     arabic.dir = "rtl";
     body.append(arabic);
   }
-  body.append(el("p", notes.theme));
+  body.append(el("p", notes.theme), renderHistoryStudy(s));
   const link = (text, url) => {
     const a = el("a", text);
     a.href = url;
@@ -248,7 +249,7 @@ function show(i) {
       "kind",
     ),
   );
-  body.append(el("p", notes.asbab));
+  body.append(el("p", history?.contextSummary || notes.asbab));
   body.append(el("h3", "Munasabah antarsurah"));
   const prev = catalog[s.nuzul - 2];
   if (prev)
@@ -260,7 +261,7 @@ function show(i) {
       ),
     );
   if (notes.bridge) body.append(el("p", notes.bridge));
-  body.append(el("p", notes.connection));
+  body.append(el("p", history?.connection || notes.connection));
   body.append(el("h3", "Riwayat dan rujukan"));
   const ref = references[s.mushaf].ref;
   const name =
@@ -321,8 +322,8 @@ function show(i) {
   const nav = el("nav", "");
   for (const d of [-1, 1]) {
     const btn = el("button", d < 0 ? "← Sebelumnya" : "Berikutnya →");
-    btn.disabled = !list[i + d];
-    btn.onclick = () => show(i + d);
+    btn.disabled = !sourceList[i + d];
+    btn.onclick = () => show(i + d, sourceList);
     nav.append(btn);
   }
   body.append(nav);
@@ -330,6 +331,7 @@ function show(i) {
   $("modal").scrollTop = 0;
   $("close").focus();
 }
+$("history").onclick = () => showHistory();
 $("close").onclick = () => $("modal").close();
 $("modal").onclose = () => {
   const i = [...$("grid").children].indexOf(document.activeElement);

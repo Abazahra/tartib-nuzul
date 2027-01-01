@@ -1,0 +1,32 @@
+name: V10 - validasi kajian dan browser
+on:
+  push:
+    branches: [feat/v10-jejak-wahyu, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Uji katalog dan data sejarah
+        run: |
+          node tests/catalog.cjs
+          node tests/history.cjs
+          node tests/history-ui.cjs
+      - name: Siapkan browser pengujian
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Uji browser, penanda, filter, dan mode offline
+        env:
+          V9_REF: f9171aae84f0f4de1d9341f54a2fd18344c7dd1c
+        run: node tests/history-browser.cjs
