@@ -1352,3 +1352,198 @@ Object.assign(historyStudies, {
     sources: ["takatsurInfo", "takatsurTafsir", "takatsur3", "takatsur5", "takatsur6", "takatsur7", "takatsur8", "wealthHadith", "foodBlessing"],
   },
 });
+
+// V10.6 — Kesalehan sosial, keteguhan tauhid, dan amanah kemenangan.
+Object.assign(historySources, {
+  maunInfo: ["Pengantar Al-Ma‘un · Ringkasan Tafsir Ibn ‘Asyur", "https://quran.com/al-maun/info"],
+  maunTafsir: ["Tafsir Ibn Katsir (ringkas) · Al-Ma‘un 107:1–7", "https://quran.com/107:1/tafsirs/en-tafisr-ibn-kathir"],
+  maunTabari: ["Tafsir ath-Thabari · Al-Ma‘un 107:7", "https://quran.com/107:7/tafsirs/ar-tafsir-al-tabari"],
+  widowPoor: ["Shahih al-Bukhari 5353 · Menanggung kebutuhan janda dan miskin", "https://sunnah.com/bukhari:5353"],
+  salamMadina: ["Jami‘ at-Tirmidzi 2485 · Pesan saat tiba di Madinah (dinilai sahih oleh at-Tirmidzi)", "https://sunnah.com/tirmidhi:2485"],
+  kafirunInfo: ["Pengantar Al-Kafirun · Ringkasan Tafsir Ibn ‘Asyur", "https://quran.com/id/orang-orang-kafir/info"],
+  kafirunTafsir: ["Tafsir Ibn Katsir (ringkas) · Al-Kafirun 109:1–6", "https://quran.com/109:1/tafsirs/en-tafisr-ibn-kathir"],
+  kafirunFajr: ["Shahih Muslim 726 · Al-Kafirun dan Al-Ikhlas dalam salat sunnah fajar", "https://sunnah.com/muslim:726"],
+  asmaMother: ["Shahih al-Bukhari 3183 · Asma menjaga silaturahmi dengan ibunya", "https://sunnah.com/bukhari:3183"],
+  filInfo: ["Pengantar Al-Fil · Ringkasan Tafsir Ibn ‘Asyur", "https://quran.com/al-fil/info"],
+  fil2: ["Tafsir ath-Thabari · Al-Fil 105:2", "https://quran.com/105:2/tafsirs/ar-tafsir-al-tabari"],
+  fil5: ["Tafsir ath-Thabari · Al-Fil 105:5", "https://quran.com/105:5/tafsirs/ar-tafsir-al-tabari"],
+  filTafsir: ["Tafsir Ibn Katsir (ringkas) · Al-Fil 105:1–5", "https://quran.com/105:1/tafsirs/en-tafisr-ibn-kathir"],
+  filHudaybiyyah: ["Shahih al-Bukhari 2731–2732 · Ingatan peristiwa gajah dalam Hudaibiyah", "https://sunnah.com/bukhari/54/19"],
+  filFath: ["Shahih Muslim 1355a · Khutbah Fathu Makkah dan kesucian tanah haram", "https://sunnah.com/muslim:1355a"],
+});
+
+historyPhases[3].events.unshift({
+  title: "Pesan awal Madinah: salam, makanan, dan salat malam",
+  kind: "Hadis sahih menurut at-Tirmidzi · Penerapan nilai, bukan sebab turun",
+  refs: [[107, "1-7"], [73, "1-10"]],
+  account: "Abdullah bin Salam meriwayatkan kedatangan Rasulullah di Madinah dan pesan beliau agar manusia menyebarkan salam, memberi makan, dan salat ketika orang lain tidur (at-Tirmidzi 2485, dinilai sahih oleh at-Tirmidzi). Hadis ini menghubungkan kehidupan ruhani dengan keamanan dan kepedulian sosial pada awal pembinaan Madinah, bukan riwayat sebab turun Al-Ma‘un ataupun Al-Muzzammil. Tidak dirinci tanggal dan jam kejadian.",
+  lesson: "Qiyamul lail yang menguatkan jiwa sejak Makkah berjalan bersama upaya menciptakan kedamaian dan membantu orang yang membutuhkan. Tarbiyah, ibadah, dan perjuangan sosial bertemu dalam satu arahan.",
+  sources: ["salamMadina"],
+});
+const hudaybiyyahV106 = historyPhases[4].events.find(e => e.title === "Perjanjian Hudaibiyah");
+hudaybiyyahV106.refs.push([105, "1-2"]);
+hudaybiyyahV106.account += " Dalam Bukhari 2731–2732, Nabi mengingat kuasa Allah yang dahulu menahan gajah dan menyatakan kesediaan menerima usulan yang menghormati kesucian Allah. Ini hubungan ingatan sejarah dengan sikap menjaga perdamaian, bukan sebab turun Al-Fil.";
+hudaybiyyahV106.sources.push("filHudaybiyyah");
+historyPhases[4].events.push({
+  title: "Asma menjaga hubungan dengan ibu yang berbeda keyakinan",
+  kind: "Riwayat sahih · Penerapan etika, bukan sebab turun Al-Kafirun",
+  refs: [[109, "6"], [60, "8"]],
+  account: "Dalam Bukhari 3183, Asma binti Abu Bakar menceritakan kunjungan ibunya yang masih berbeda keyakinan dalam masa perjanjian damai Quraisy dengan Rasulullah. Ia meminta petunjuk kepada Nabi; beliau mengizinkannya menjaga silaturahmi dengan sang ibu. Riwayat tidak menyatakan sebagai sebab turun Al-Kafirun, dan tanggal tertentu tidak ditetapkan.",
+  lesson: "Keteguhan akidah tidak memutus kewajiban akhlak dan kasih sayang keluarga. Kerja sama sosial yang baik dan penjagaan perjanjian berjalan tanpa mencampuradukkan ibadah.",
+  sources: ["asmaMother"],
+});
+const fathIndexV106 = historyPhases[5].events.findIndex(e => e.title === "Fathu Makkah");
+historyPhases[5].events.splice(fathIndexV106 + 1, 0, {
+  title: "Khutbah Fathu Makkah: kemenangan dan amanah kesucian",
+  kind: "Riwayat sahih · Ingatan sejarah, bukan sebab turun Al-Fil",
+  refs: [[105, "1-5"], [110, "1-3"]],
+  account: "Abu Hurairah meriwayatkan dalam Muslim 1355a bahwa saat Fathu Makkah Rasulullah memuji Allah, mengingat bahwa Allah telah menahan gajah dari Makkah, dan menegaskan kembali kesucian tanah haram. Beliau juga menerangkan batas perlakuan terhadap satwa, tumbuhan dan barang temuan di tanah haram. Ini penyebutan peristiwa lama dalam khutbah kemenangan, bukan waktu turunnya Al-Fil, dan bukan pemberian izin kekerasan bagi generasi berikutnya.",
+  lesson: "Kemenangan tidak menghapus tanggung jawab. Rangkaian dari ingatan pertolongan Allah di Makkah awal hingga Fath mengajarkan syukur, perlindungan kehidupan, kesucian tempat dan penghormatan terhadap hak.",
+  sources: ["filFath"],
+});
+
+historyFlow.find(step => step.mushaf === 107).bridge = "Al-Kafirun menegaskan bahwa salat, amal dan seluruh penghambaan tidak boleh dicampuradukkan dengan sesembahan lain (109:1–6); kemurnian ibadah berjalan bersama akhlak dan kebaikan sosial.";
+historyFlow.push(
+  { mushaf: 109, refs: "1-6", title: "Al-Kafirun — keteguhan tauhid tanpa merusak hubungan sosial", synthesis: "Kemurnian penghambaan kepada Allah tidak dapat ditukar dengan kompromi ibadah. Perbedaan keyakinan tidak menghapus tanggung jawab berbuat baik, bersikap adil dan memenuhi perjanjian.", bridge: "Al-Fil mengalihkan sandaran dari kekuatan manusia kepada Rabb yang menjaga Rumah-Nya (105:1–5), memperteguh tauhid tanpa menjadikan kekuasaan sebagai ukuran mutlak keberhasilan." },
+  { mushaf: 105, refs: "1-5", title: "Al-Fil — kekuasaan Allah dan amanah pertolongan", synthesis: "Ingatan tentang digagalkannya maksud merusak Ka‘bah mengajarkan keterbatasan kekuatan manusia. Pengingat sejarah menjadi dasar tawakal, rendah hati dan tanggung jawab menjaga kesucian serta kedamaian.", bridge: "Al-Falaq menuntun manusia berlindung kepada Rabb dari berbagai keburukan (113:1–5). Dari ingatan akan perlindungan Allah kepada Rumah-Nya, pembinaan bergerak menuju doa perlindungan dalam kehidupan. Hubungan ini tematik, bukan kesamaan konteks historis." },
+  { mushaf: 113, refs: "1-5", title: "Al-Falaq — perlindungan dan ketenangan dalam penghambaan", synthesis: "Permohonan perlindungan ditujukan kepada Rabb, mendorong kewaspadaan sekaligus tawakal tanpa prasangka atau tuduhan terhadap orang lain.", bridge: "Al-Nas mengarahkan perlindungan kepada Rabb, Raja dan Ilah manusia dari godaan yang membisikkan keburukan (114:1–6). Kajian sejarah mendalam Al-Falaq belum disusun." },
+);
+
+Object.assign(historyStudies, {
+  107: {
+    status: "Draf kajian mendalam · Sumber digital diperiksa",
+    whenWhere: "Katalog menggunakan urutan Makkiyah ke-17 dan penomoran mushaf 7 ayat. Klasifikasi Makkiyah–Madaniyah diperselisihkan; pengantar Ibn ‘Asyur mencatat pendapat ayat awal Makkiyah dan bagian akhir Madaniyah, terutama terkait pembahasan kemunafikan. Tidak ditetapkan tanggal masing-masing kelompok ayat.",
+    contextSummary: "Al-Ma‘un menautkan pengingkaran hari pembalasan dengan perlakuan kepada yatim dan miskin, lalu menegur kelalaian salat, riya, dan sikap menahan bantuan. Pengantar Ibn ‘Asyur mencatat konteks elite yang berlaku kasar kepada kaum lemah, tetapi atribusi tokoh dan penanggalan rinci tidak dipastikan tanpa pemeriksaan sanad. Hadis at-Tirmidzi 2485 yang dinilai sahih oleh at-Tirmidzi memberikan contoh pesan Nabi ketika tiba di Madinah: salam, memberi makan, dan salat ketika orang lain tidur. Ini praktik pembinaan, bukan sebab turun Al-Ma‘un.",
+    socialContext: "Kepedulian terhadap yatim dan miskin sudah menjadi pokok teguran pada Al-Fajr dan Adh-Dhuha. Al-Ma‘un memperlihatkan pertentangan antara pengabaian hak sesama dan pengakuan agama. Ajaran untuk memuliakan yatim, mencukupi janda serta miskin, dan memberi makan menghubungkan pembinaan Makkah dengan masyarakat Madinah, tanpa menetapkan seluruh masyarakat atau orang tertentu sebagai sasaran ayat secara mutlak.",
+    connection: "At-Takatsur mengingatkan bahwa kenikmatan akan dipertanggungjawabkan. Al-Ma‘un menunjukkan konsekuensi sosial dari pertanggungjawaban itu dan pentingnya salat yang ikhlas. Al-Kafirun selanjutnya menegaskan bahwa orientasi ibadah hanya untuk Allah, bukan untuk pujian ataupun kompromi sesembahan.",
+    units: [
+      {
+        refs: "1-3", title: "Iman kepada hari pembalasan dan perlindungan orang rentan",
+        kind: "Kandungan ayat · Contoh pengajaran Nabi",
+        account: "Ayat menyingkap pendustaan terhadap ad-din melalui sikap menghardik yatim dan tidak mendorong pemberian makanan bagi miskin. Bukhari 6005 memuat keutamaan pengasuhan yatim; Bukhari 5353 memuat tingginya kedudukan amal mengurus kebutuhan janda dan miskin. At-Tirmidzi 2485 mengaitkan memberi makan dengan salat malam pada kedatangan Nabi di Madinah.",
+        tafsir: "Ibn Katsir menafsirkan ad-din sebagai akhirat dan pembalasan. Menghardik yatim mencakup kezaliman terhadap haknya; tidak mendorong pemberian makanan mencerminkan pengabaian kebutuhan miskin. Ia menghubungkan ayat ini dengan Al-Fajr 89:17–18.",
+        language: "أَرَأَيْتَ merupakan pertanyaan yang menggugah perhatian; فَذَٰلِكَ menghubungkan jawaban dengan gejala sosial, يَدُعُّ menunjukkan perlakuan kasar, dan لَا يَحُضُّ mencakup pengabaian dorongan kepada orang lain untuk menolong.",
+        integration: "Tarbiyah: mendidik empati dan kesadaran hisab. Ibadah: menjalankan sedekah dan pelayanan dengan ikhlas. Perjuangan: melindungi hak yatim serta membantu memenuhi kebutuhan orang miskin; tidak hanya memberikan ceramah tentang kebaikan.",
+        caution: "Hadis pengasuhan yatim, pemeliharaan janda dan miskin, serta pesan awal Madinah adalah bukti ajaran, bukan sebab turun ayat ini. Tidak semua kekurangan sosial otomatis menetapkan seseorang pendusta agama; manusia tidak berwenang memastikan iman batin atau nasib akhirat orang lain.",
+        sources: ["maunTafsir", "yatim", "widowPoor", "salamMadina"],
+      },
+      {
+        refs: "4-5", title: "Salat yang tidak dilalaikan",
+        kind: "Kandungan ayat · Koreksi kualitas penghambaan",
+        account: "Ancaman ayat 4 diikuti keterangan khusus pada ayat 5: mereka yang lalai terhadap salatnya. Keduanya perlu dibaca bersama agar teguran tidak dianggap menyasar semua orang yang menunaikan salat.",
+        tafsir: "Ibn Katsir mencatat beragam penjelasan kelalaian, antara lain meninggalkan salat, menunda tanpa alasan hingga keluar waktu, tidak memenuhi ketentuan dan kurang memperhatikan makna serta kekhusyukan. Ia mengutip ‘Atha bin Dinar yang membedakan lalai terhadap salat dengan kelalaian sesaat di dalam salat.",
+        language: "فَوَيْلٌ لِلْمُصَلِّينَ diterangkan oleh الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ; penggunaan عَنْ menunjukkan perhatian pada kelalaian terhadap salat, bukan penyamaan semua kesalahan yang terjadi ketika salat.",
+        integration: "Tarbiyah: membentuk disiplin, kesadaran dan kesiapan memperbaiki diri. Ibadah: menjaga waktu, tata cara dan orientasi salat. Perjuangan: menegakkan amanah secara konsisten, bukan hanya menunjukkan identitas lahiriah.",
+        caution: "Ayat tidak digunakan untuk memvonis orang yang lupa secara tidak sengaja, mengalami gangguan konsentrasi atau memiliki uzur. Tafsir ini bukan pengganti pembahasan fikih tentang waktu salat, uzur dan sujud sahwi.",
+        sources: ["maunInfo", "maunTafsir"],
+      },
+      {
+        refs: "6", title: "Ikhlas dan koreksi riya",
+        kind: "Kandungan ayat · Tazkiyah niat",
+        account: "Teguran berlanjut kepada perbuatan yang dimaksudkan agar terlihat dan dipuji oleh manusia. Ini menguji orientasi pelaksanaan salat dan amal baik.",
+        tafsir: "Ibn Katsir membedakan amal yang ditujukan untuk mendapat perhatian manusia dari amal yang dilakukan karena Allah tetapi kemudian diketahui orang lain; yang terakhir tidak otomatis merupakan riya.",
+        language: "يُرَاءُونَ berasal dari pola mufā‘alah yang dalam konteks ini menggambarkan memperlihatkan amal kepada orang lain; keterangannya mengikuti dua ayat tentang kelalaian salat.",
+        integration: "Tarbiyah: muhasabah atas tujuan tindakan. Ibadah: menjaga keikhlasan meskipun amal diketahui orang. Perjuangan: membangun budaya amanah dan keterbukaan yang tidak menjadikan pujian sebagai tujuan pelayanan.",
+        caution: "Amal yang terlihat atau dipertanggungjawabkan secara publik tidak otomatis riya. Niat tidak dapat dipastikan melalui penampilan; ayat digunakan untuk mendidik diri, bukan melabeli masyarakat.",
+        sources: ["maunTafsir"],
+      },
+      {
+        refs: "7", title: "Al-Ma‘un: pertolongan yang dekat dengan kehidupan",
+        kind: "Kandungan ayat · Cakupan bantuan sosial",
+        account: "Penutup menegur tindakan menahan al-ma‘un. Tafsir memberi contoh bantuan sehari-hari yang dibutuhkan orang lain serta pembahasan kewajiban berbagi; ia menghubungkan amal sederhana dengan penghambaan.",
+        tafsir: "Ath-Thabari menghimpun sejumlah penafsiran al-ma‘un, termasuk zakat dan barang bermanfaat yang dipinjamkan dalam kehidupan sehari-hari. Ibn Katsir menjelaskan bahwa enggan memberi pertolongan yang sederhana memperlihatkan kekurangan tanggung jawab terhadap sesama.",
+        language: "وَيَمْنَعُونَ الْمَاعُونَ menyandingkan kata kerja menahan dengan objek bantuan yang bermanfaat. Rangkaian penutup menjadikan sikap sosial bagian tak terpisahkan dari koreksi ibadah.",
+        integration: "Tarbiyah: membentuk kemurahan hati dalam tindakan kecil. Ibadah: menunaikan kewajiban dan berbagi secara sukarela sesuai kemampuan. Perjuangan: memperkuat kerja sama, pelayanan masyarakat, dan ketersediaan bantuan yang menjaga martabat penerima.",
+        caution: "Berbagai penafsiran al-ma‘un tidak disamakan secara mutlak sebagai satu jenis kewajiban fikih. Ayat tidak memaksa peminjaman barang yang tidak aman, mengabaikan hak keluarga, atau pemberian di luar kemampuan.",
+        sources: ["maunTafsir", "maunTabari"],
+      },
+    ],
+    synthesis: "Al-Ma‘un merangkai iman kepada pembalasan, perlindungan orang rentan, salat yang sungguh-sungguh, keikhlasan, dan pertolongan sehari-hari. Ajaran Nabi ketika tiba di Madinah memperlihatkan pertemuan salat malam, memberi makan, dan salam dalam satu pembinaan. Kesalehan sosial bukan pengganti salat, dan salat bukan alasan untuk mengabaikan sesama; keduanya menuntut keikhlasan kepada Allah.",
+    next: { mushaf: 109, title: "Al-Kafirun", explanation: "Sesudah Al-Ma‘un mengoreksi kelalaian dan riya dalam salat (107:4–6), Al-Kafirun menerangkan kemurnian penghambaan kepada Allah yang tidak dicampuradukkan dengan sesembahan lain (109:1–6)." },
+    sources: ["maunInfo", "maunTafsir", "maunTabari", "yatim", "widowPoor", "salamMadina"],
+  },
+  109: {
+    status: "Draf kajian mendalam · Sumber digital diperiksa",
+    whenWhere: "Makkiyah menurut pengantar Ibn ‘Asyur; urutan ke-18 mengikuti katalog. Tafsir mencatat penawaran kompromi ibadah kepada Nabi dalam suasana dakwah Makkah. Tidak dipastikan tanggal, daftar tokoh, dan bentuk percakapan secara rinci.",
+    contextSummary: "Ibn Katsir dan pengantar Ibn ‘Asyur menghubungkan Al-Kafirun dengan tawaran sebagian Quraisy agar ibadah masing-masing dicampur melalui kompromi. Riwayat tafsir ini dipakai sebagai konteks yang dinukil, tanpa memastikan seluruh sanad, tokoh, kata-kata dan tanggal peristiwa. Hadis Muslim 726 merupakan bukti Nabi membaca Al-Kafirun dan Al-Ikhlas dalam dua rakaat sunnah sebelum Subuh, bukan sebab turunnya. Bukhari 3183 memperlihatkan Nabi mengarahkan Asma agar tetap berbuat baik kepada ibunya yang berbeda keyakinan pada masa perjanjian damai.",
+    socialContext: "Penolakan keimanan di Makkah disertai tekanan agar Rasulullah mengubah prinsip penghambaan. Surah meneguhkan batas akidah, bukan perintah memusuhi orang lain. Dalam kehidupan kemudian, hubungan keluarga dan perjanjian damai tetap menjadi amanah; QS Al-Mumtahanah 60:8 menjadi bandingan tentang kebajikan dan keadilan dalam hubungan dengan pihak yang tidak memerangi.",
+    connection: "Al-Ma‘un mengkritik ibadah yang lalai dan riya, serta mengingatkan kebutuhan sesama. Al-Kafirun mempertegas keikhlasan pada tingkat akidah: tidak mencampuradukkan penghambaan kepada Allah dengan sesembahan lain. Al-Fil lalu mengarahkan tawakal kepada kuasa Allah yang tidak dapat ditandingi kekuatan manusia.",
+    units: [
+      {
+        refs: "1-2", title: "Tauhid yang teguh ketika menghadapi tuntutan kompromi",
+        kind: "Konteks tafsir · Pernyataan prinsip penghambaan",
+        account: "Tafsir menukil tawaran kompromi ibadah oleh sebagian Quraisy. Pembuka memerintahkan Nabi menyatakan secara tegas bahwa beliau tidak menyembah apa yang mereka sembah.",
+        tafsir: "Ibn Katsir menjelaskan surah sebagai pembebasan diri dari kemusyrikan, dengan sapaan yang dalam konteksnya secara khusus mengarah kepada orang musyrik Quraisy. Penolakan berkaitan dengan objek dan penghambaan, bukan pengurangan nilai kemanusiaan.",
+        language: "قُلْ merupakan perintah menyampaikan; يَا أَيُّهَا الْكَافِرُونَ adalah bentuk panggilan. لَا أَعْبُدُ مَا تَعْبُدُونَ menyatakan penolakan praktik penyembahan tersebut.",
+        integration: "Tarbiyah: meneguhkan keyakinan sekaligus akhlak berbicara. Ibadah: tidak menyekutukan Allah. Perjuangan: memegang prinsip tanpa menukar kebenaran dengan penerimaan sosial atau keuntungan sementara.",
+        caution: "Konteks tafsir tidak dijadikan rekonstruksi dialog, daftar tokoh dan tanggal yang pasti. Sapaan ayat tidak dipakai sebagai makian kepada orang berbeda agama ataupun pembenaran persekusi.",
+        sources: ["kafirunInfo", "kafirunTafsir"],
+      },
+      {
+        refs: "3-5", title: "Keikhlasan yang dijaga melalui kesinambungan ibadah",
+        kind: "Kandungan ayat · Praktik pembacaan dalam hadis sahih",
+        account: "Ayat 3–5 mempertegas pemisahan penghambaan melalui pernyataan yang berulang. Abu Hurairah meriwayatkan Nabi membaca Al-Kafirun bersama Al-Ikhlas pada dua rakaat sunnah fajar (Muslim 726).",
+        tafsir: "Ibn Katsir mengaitkan rangkaian penegasan dengan kemurnian objek penyembahan dan cara penghambaan menurut petunjuk Allah. Pembacaan kedua surah dalam salat sunnah menunjukkan praktik penguatan tauhid dalam ibadah.",
+        language: "Pengulangan وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ menguatkan batas ibadah. Ayat 4 memakai isim fa‘il عَابِدٌ dan kata kerja عَبَدْتُمْ; perbedaan bentuk dan pengulangan dibaca sebagai penegasan, tanpa memaksakan satu pembagian waktu.",
+        integration: "Tarbiyah: membangun konsistensi antara keyakinan dan sikap. Ibadah: memelihara tauhid dalam salat, termasuk contoh sunnah fajar. Perjuangan: menjaga integritas prinsip secara berkelanjutan tanpa permusuhan terhadap orang yang berbeda.",
+        caution: "Muslim 726 adalah riwayat pembacaan surah, bukan sebab turun atau bukti kapan pertama kali Nabi membacanya. Pengulangan tidak digunakan untuk menebak nasib akhirat setiap orang berbeda keyakinan atau menyatakan mereka tidak mungkin berubah.",
+        sources: ["kafirunTafsir", "kafirunFajr"],
+      },
+      {
+        refs: "6", title: "Keteguhan akidah dan kebaikan dalam perbedaan",
+        kind: "Kandungan ayat · Contoh etika pada masa perjanjian",
+        account: "Penutup menegaskan perbedaan agama. Pada masa perjanjian damai, Asma binti Abu Bakar mendapat arahan Nabi untuk tetap menyambung silaturahmi dengan ibunya yang berbeda keyakinan (Bukhari 3183).",
+        tafsir: "Ibn Katsir membaca penutup sebagai penyataan pemisahan penghambaan, bukan pencampuran kepercayaan. Kaitan tematik dengan Al-Mumtahanah 60:8 dan riwayat Asma menunjukkan bahwa keteguhan akidah tidak menghapus tuntunan berbuat baik dan adil kepada orang berbeda keyakinan.",
+        language: "لَكُمْ دِينُكُمْ وَلِيَ دِينِ mendahulukan frasa kepemilikan pada dua sisi pernyataan; kesejajaran bentuk memperjelas batas penghambaan masing-masing.",
+        integration: "Tarbiyah: mengenali batas keyakinan dan adab menghadapi perbedaan. Ibadah: mengikhlaskan penghambaan kepada Allah. Perjuangan: menjaga silaturahmi, keadilan, hak orang lain dan perjanjian damai tanpa menyamakan ajaran yang berbeda.",
+        caution: "Riwayat Asma bukan sebab turun surah. Ayat tidak memerintahkan pemaksaan agama, diskriminasi, atau pemutusan otomatis hubungan keluarga. Perincian hukum interaksi tidak disimpulkan semata-mata dari satu jembatan tematik.",
+        sources: ["kafirunTafsir", "asmaMother"],
+      },
+    ],
+    synthesis: "Al-Kafirun menegaskan bahwa tauhid mengarahkan penghambaan hanya kepada Allah, bahkan ketika ada tekanan untuk berkompromi. Keteguhan tersebut dibina dalam salat dan tetap berjalan dengan kasih sayang sosial, seperti nasihat Nabi kepada Asma dalam kehidupan masa Madinah. Keberhasilan dakwah tidak dinilai dari pemaksaan keyakinan, melainkan dari amanah, keikhlasan, akhlak dan konsistensi pada petunjuk.",
+    next: { mushaf: 105, title: "Al-Fil", explanation: "Keteguhan penghambaan hanya kepada Allah (109:1–6) berlanjut pada ingatan bahwa kekuatan manusia terbatas dan Rabb mampu melindungi Rumah-Nya (105:1–5). Tawakal tidak berarti melepaskan tanggung jawab." },
+    sources: ["kafirunInfo", "kafirunTafsir", "kafirunFajr", "asmaMother"],
+  },
+  105: {
+    status: "Draf kajian mendalam · Sumber digital diperiksa",
+    whenWhere: "Makkiyah menurut pengantar Ibn ‘Asyur; urutan ke-19 mengikuti katalog. Kisah Ashhabul Fil adalah peristiwa yang diceritakan kembali, secara tradisional dikaitkan dengan masa kelahiran Nabi. Tahun Masehi peristiwa, rincian sejarah, dan waktu turunnya surah tidak dipastikan.",
+    contextSummary: "Surah mengingatkan perlindungan Allah terhadap Ka‘bah dari maksud merusaknya. Pengantar Ibn ‘Asyur dan Ibn Katsir menghubungkan kisah itu dengan Abrahah dan tradisi Tahun Gajah, namun tidak menyamakan tanggal peristiwa dengan tanggal turunnya wahyu dan tidak menetapkan rincian historis yang tidak ditegaskan ayat. Pada masa Hudaibiyah, Bukhari 2731–2732 memuat ingatan Nabi atas pertolongan Allah dalam kisah gajah dan kesediaan menghormati kesucian Allah; Muslim 1355a menyebut ingatan tersebut dalam khutbah Fathu Makkah. Dua riwayat ini merupakan penggunaan ingatan sejarah kemudian, bukan sebab turun Al-Fil.",
+    socialContext: "Kisah mengenai kesucian Ka‘bah dikenal dalam ingatan masyarakat Makkah. Al-Fil mengarahkan perhatian kepada Rabb yang menggagalkan maksud merusak Rumah-Nya, bukan kemampuan pengelola Ka‘bah atau sesembahan mereka. Dalam fase Hudaibiyah dan Fathu Makkah, Nabi mengingat kembali peristiwa tersebut bersama penghormatan ketetapan Allah. Ini menghasilkan hubungan lintas fase yang didukung riwayat, tidak mengarang kronologi peristiwa awal.",
+    connection: "Al-Kafirun menegaskan pemurnian penghambaan; Al-Fil mengingatkan alasan manusia tidak menjadikan kekuatan lahiriah sebagai sandaran mutlak. Al-Falaq berikutnya mengajarkan doa perlindungan kepada Rabb. Al-Fil juga berkaitan tematik dengan Quraisy 106:3–4 tentang menyembah Rabb Rumah ini yang memberi makanan dan keamanan; susunan mushaf tersebut bukan alasan menukar urutan katalog.",
+    units: [
+      {
+        refs: "1", title: "Ingatan sejarah tentang perlindungan Allah",
+        kind: "Ayat retrospektif · Konteks tafsir",
+        account: "Pertanyaan pembuka mengingatkan apa yang diperbuat Rabb kepada Ashhabul Fil. Tradisi tafsir menghubungkannya dengan peristiwa usaha merusak Ka‘bah sebelum masa kenabian. Surah Makkah menceritakan kembali peristiwa tersebut sebagai pengajaran.",
+        tafsir: "Pengantar Ibn ‘Asyur membaca peristiwa ini sebagai dalil tentang kuasa Allah dan kesucian Rumah-Nya, serta penguatan Rasulullah. Ibn Katsir menempatkannya dalam sejarah perlindungan Ka‘bah.",
+        language: "أَلَمْ تَرَ merupakan pertanyaan penegasan yang mengarahkan Nabi dan pendengar untuk memperhatikan kabar peristiwa. فَعَلَ رَبُّكَ menempatkan perbuatan Rabb sebagai pokok perhatian.",
+        integration: "Tarbiyah: belajar dari sejarah tanpa membanggakan kekuatan manusia. Ibadah: mengenal Rabb sebagai tempat bergantung. Perjuangan: menjaga amanah dan kesucian dengan kerendahan hati, menghindari anggapan bahwa kedudukan memberi hak bertindak sewenang-wenang.",
+        caution: "Al-Fil adalah ayat retrospektif, bukan laporan bahwa Nabi menyaksikan peristiwa secara langsung ketika wahyu turun. Tidak dipastikan tahun Masehi, jumlah pelaku, atau rincian yang tidak disebut ayat; tradisi Tahun Gajah tidak disamakan dengan tanggal nuzul.",
+        sources: ["filInfo", "filTafsir"],
+      },
+      {
+        refs: "2", title: "Kuasa manusia terbatas dan amanah menjaga perdamaian",
+        kind: "Kandungan ayat · Ingatan sejarah pada fase Hudaibiyah",
+        account: "Allah menggagalkan maksud Ashhabul Fil. Pada fase Hudaibiyah, Nabi mengingat kuasa Allah yang dahulu menahan gajah serta menegaskan kesediaan menerima hal yang menghormati kesucian Allah (Bukhari 2731–2732).",
+        tafsir: "Ath-Thabari menjelaskan bahwa usaha mereka merusak Ka‘bah tidak mencapai tujuan. Kisah itu menunjukkan keterbatasan kemampuan manusia terhadap ketetapan Allah, bukan dalil bahwa manusia boleh meninggalkan ikhtiar atau menilai semua peristiwa berdasarkan kemenangan lahiriah.",
+        language: "أَلَمْ يَجْعَلْ menyampaikan pertanyaan penegasan; كَيْدَهُمْ menunjuk maksud atau rencana mereka, dan فِي تَضْلِيلٍ menerangkan kegagalan mencapai tujuan itu.",
+        integration: "Tarbiyah: melatih tawakal dan rendah hati. Ibadah: mengingat kuasa Allah ketika menghadapi kesulitan. Perjuangan: memelihara perdamaian, menghormati perjanjian dan kesucian, serta bertindak berdasarkan amanah bukan kesombongan.",
+        caution: "Rujukan Hudaibiyah adalah ingatan sejarah kemudian, bukan sebab turun atau penempatan Al-Fil pada tahun Hudaibiyah. Ayat tidak menjamin setiap rencana kelompok yang dianggap benar pasti berhasil, dan tidak memberi izin tindakan kekerasan.",
+        sources: ["fil2", "filHudaybiyyah"],
+      },
+      {
+        refs: "3-5", title: "Pertolongan Allah dan amanah ketika kemenangan datang",
+        kind: "Kandungan ayat · Kaitan dengan khutbah Fathu Makkah",
+        account: "Tiga ayat menuturkan pertolongan Allah dan berakhirnya kekuatan Ashhabul Fil. Ketika Fathu Makkah, Rasulullah memuji Allah, mengingat perlindungan terhadap Makkah pada peristiwa gajah, dan menegaskan kesucian tanah haram (Muslim 1355a).",
+        tafsir: "Ibn Katsir memahami rangkaian ayat sebagai tanda pertolongan Allah terhadap Rumah-Nya. Ath-Thabari pada ayat 5 menerangkan perumpamaan demikian lemahnya kekuatan mereka melalui gambaran tumbuhan yang telah dimakan. Ini pengajaran tentang kuasa Allah, bukan pola untuk meniru kejadian tersebut.",
+        language: "وَأَرْسَلَ dan فَجَعَلَهُمْ mengarahkan perhatian pada tindakan dan ketetapan Allah. كَعَصْفٍ مَأْكُولٍ menggunakan kaf perumpamaan dan isim maf‘ul untuk menggambarkan keterbatasan mereka.",
+        integration: "Tarbiyah: memperdalam syukur dan kesadaran batas kekuatan sendiri. Ibadah: mengembalikan pertolongan kepada Allah. Perjuangan: memelihara keadilan, keselamatan manusia, kesucian dan amanah lingkungan, sebagaimana penegasan Nabi ketika Fathu Makkah; kemenangan bukan alasan untuk mengabaikan hak.",
+        caution: "Tidak ditetapkan jenis penyakit, angka korban, rincian serangan, atau teori alam yang tidak dijelaskan ayat. Khutbah Fathu Makkah merupakan pengingatan peristiwa terdahulu, bukan riwayat sebab turun Al-Fil. Tidak digunakan sebagai legitimasi kekerasan atau pembalasan.",
+        sources: ["filTafsir", "fil5", "filFath"],
+      },
+    ],
+    synthesis: "Al-Fil mempertemukan tauhid, ingatan sejarah dan tanggung jawab saat mendapat pertolongan. Surah yang dibaca dalam fase Makkah mengingatkan kuasa Allah; Nabi mengingat kembali peristiwa gajah pada Hudaibiyah dan Fathu Makkah sambil menjaga penghormatan kepada ketetapan Allah. Dengan demikian tawakal, ibadah, usaha menjaga perdamaian dan amanah kemenangan membentuk kesinambungan yang dapat ditelusuri melalui riwayat, tanpa menyamakan peristiwa dengan saat turunnya surah.",
+    next: { mushaf: 113, title: "Al-Falaq", explanation: "Ingatan akan perlindungan Allah dan keterbatasan kekuatan manusia (105:1–5) diteruskan ke permohonan perlindungan kepada Rabb dari keburukan (113:1–5). Hubungan ini merupakan alur tematik sesuai katalog, bukan penetapan sebab turun yang sama." },
+    sources: ["filInfo", "filTafsir", "fil2", "fil5", "filHudaybiyyah", "filFath"],
+  },
+});

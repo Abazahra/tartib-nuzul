@@ -27,7 +27,7 @@ Jalankan `node tests/catalog.cjs` dari akar repositori untuk menguji kelengkapan
 ## Nama, tema, dan kandungan
 Setelah tema berharakat, bagian kesembilan yang ditambahkan pada tiap kajian menjelaskan nama surah dan mengajak pembaca menelusuri hubungan tematiknya. notes.nameStudy memuat origin (kaitan nama), reflection (tadabur redaksi), dan refs (ayat terkait menurut nomor mushaf). Tadabur tidak menetapkan satu-satunya alasan penamaan. Sebanyak 1.171 ayat unik disertakan dalam berkas ayat-*.js untuk seluruh pembahasan. Rujukan baru memakai sumber dan lisensi yang sama. Nama dan harakat masih dapat ditinjau oleh ahli bahasa dan tafsir.
 
-## V10.5 (cabang pengembangan) — Jejak Wahyu
+## V10.6 (cabang pengembangan) — Jejak Wahyu
 
 Arah studi: tarbiyah (iman, ilmu, akhlak), ibadah (penghambaan, zikir, salat,
 tawakal), dan perjuangan (keteguhan, tanggung jawab, keadilan, rahmat dan
@@ -37,13 +37,14 @@ direduksi menjadi penguasaan wilayah; falah tidak baru muncul setelah Fathu
 Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan wahyu bertahap.
 
 - `history.js` menyimpan lapisan lokal menurut nomor mushaf: enam fase,
-  23 tonggak berbukti ayat/riwayat; tujuh belas jembatan tematik awal sesuai urutan
-  katalog; dan enam belas draf kajian mendalam, mencakup 302 ayat: Al-‘Alaq
+  26 tonggak berbukti ayat/riwayat; dua puluh jembatan tematik awal sesuai urutan
+  katalog; dan sembilan belas draf kajian mendalam, mencakup 320 ayat: Al-‘Alaq
   (96:1–19), Al-Qalam (68:1–52), Al-Muzzammil (73:1–20), Al-Muddatsir
   (74:1–56), Al-Fatihah (1:1–7), Al-Masad (111:1–5), At-Takwir (81:1–29),
   Al-A‘la (87:1–19), Al-Lail (92:1–21), Al-Fajr (89:1–30),
   Adh-Dhuha (93:1–11), Asy-Syarh (94:1–8), Al-‘Ashr (103:1–3),
-  Al-‘Adiyat (100:1–11), Al-Kautsar (108:1–3) dan At-Takatsur (102:1–8).
+  Al-‘Adiyat (100:1–11), Al-Kautsar (108:1–3), At-Takatsur (102:1–8),
+  Al-Ma‘un (107:1–7), Al-Kafirun (109:1–6) dan Al-Fil (105:1–5).
   Tonggak baru menghubungkan contoh amal Abu Bakar, pengajaran Al-A‘la
   sebelum kedatangan Nabi di Madinah, dan penggunaan Al-A‘la serta Al-Lail
   dalam pembinaan Madinah; semuanya dibedakan dari sebab turun.
@@ -53,18 +54,22 @@ Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan 
   dan pengajaran tentang nikmat pada jamuan Ansar (bukan sebab turun ketiga surah).
   Ketiga kajian menandai ikhtilaf Makkiyah–Madaniyah; riwayat turunnya
   Al-Kautsar (Muslim 400a) dibedakan dari praktik pembacaan At-Takatsur (2958a).
+  V10.6 menghubungkan pesan awal Madinah (at-Tirmidzi 2485), hubungan Asma
+  dengan ibunya (Bukhari 3183), serta ingatan peristiwa gajah pada Hudaibiyah
+  (Bukhari 2731–2732) dan Fathu Makkah (Muslim 1355a), bukan sebab turun.
+  Ikhtilaf Makkiyah–Madaniyah Al-Ma‘un dan sifat retrospektif Al-Fil dicatat.
 - `history-ui.js` menyediakan peta perjalanan dan alur tema yang terhubung
   ke kajian surah. Enam fase merupakan kerangka editorial, bukan urutan
   penanggalan mutlak. Tombol sejarah tidak mengubah pilihan filter pengguna.
-- Untuk enam belas surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
+- Untuk sembilan belas surah tersebut, lapisan baru menggantikan tampilan keterangan waktu, sebab
   turun, dan hubungan tematik yang terlalu umum; data asal tetap utuh.
   Tidak ada migrasi database; materi sejarah sama pada mode Supabase dan lokal.
 - Bagian kajian mendalam mencakup semua ayat secara kelompok, dengan rujukan
   langsung ke sumber digital dan tautan bacaan lengkap. Teks ayat yang telah
   ada dalam katalog tetap tersedia offline; tautan sumber eksternal perlu internet.
 - Status: draf redaksi dengan pengecekan sumber digital, bukan pengesahan ahli.
-  Al-Ma‘un masih berupa jembatan tema; 98 surah secara keseluruhan
-  belum memiliki kajian sejarah mendalam V10.5.
+  Al-Falaq masih berupa jembatan tema; 95 surah secara keseluruhan
+  belum memiliki kajian sejarah mendalam V10.6.
   Belum dilakukan pemeriksaan silang edisi cetak, halaman kitab, seluruh jalur
   periwayatan, maupun kronologi seluruh kelompok ayat.
 
@@ -85,7 +90,7 @@ Makkah (lihat 87:14–15, 23:1–11 dan 59:9). QS 25:32 menjadi dasar pembacaan 
    setelah diverifikasi langsung; jangan mengarang informasi bibliografis.
 5. Telaah ahli sebelum dianggap edisi ilmiah final. Jangan mengisi kekosongan
    sejarah dengan narasi otomatis atau spekulasi.
-6. Kembangkan fase awal berikutnya: Al-Ma‘un, Al-Kafirun, Al-Fil;
+6. Kembangkan fase awal berikutnya: Al-Falaq, An-Nas, Al-Ikhlas;
    kemudian lanjut per kelompok surah dan fase sejarah.
 
 ### Pengujian

@@ -43,9 +43,9 @@ for (const phase of historyPhases) {
     sources(event.sources);
   }
 }
-assert.equal(milestoneCount, 23);
-assert.equal(historyFlow.length, 17);
-assert.deepEqual(Object.keys(historyStudies).map(Number).sort((a,b)=>a-b), [1,68,73,74,81,87,89,92,93,94,96,100,102,103,108,111]);
+assert.equal(milestoneCount, 26);
+assert.equal(historyFlow.length, 20);
+assert.deepEqual(Object.keys(historyStudies).map(Number).sort((a,b)=>a-b), [1,68,73,74,81,87,89,92,93,94,96,100,102,103,105,107,108,109,111]);
 historyFlow.forEach((step, i) => {
   assert.equal(step.mushaf, catalog[i].mushaf);
   textFields(step, ["title", "synthesis", "bridge"]);
@@ -78,9 +78,17 @@ assert.ok(historyStudies[1].units[0].caution.includes("penomoran"));
 assert.ok(historyStudies[111].whenWhere.includes("26:214"));
 assert.ok(historyStudies[81].contextSummary.includes("hasan"));
 assert.ok(historyStudies[81].units[1].caution.includes("bukan data prevalensi"));
-assert.equal(Object.entries(historyStudies).reduce((n,[m,s])=>n+s.units.reduce((total,u)=>total+verseNumbers(m,u.refs).length,0),0),302);
-assert.ok(historyFlow.every((step,i)=>i >= 16 || Object.hasOwn(historyStudies,step.mushaf)));
-assert.ok(!Object.hasOwn(historyStudies,107), "Al-Ma‘un belum dikaji mendalam");
+assert.equal(Object.entries(historyStudies).reduce((n,[m,s])=>n+s.units.reduce((total,u)=>total+verseNumbers(m,u.refs).length,0),0),320);
+assert.ok(historyFlow.every((step,i)=>i >= 19 || Object.hasOwn(historyStudies,step.mushaf)));
+assert.ok(!Object.hasOwn(historyStudies,113), "Al-Falaq belum dikaji mendalam");
+assert.match(historyStudies[107].whenWhere, /Makkiyah–Madaniyah diperselisihkan/);
+assert.match(historyStudies[107].contextSummary, /bukan sebab turun Al-Ma‘un/);
+assert.match(historyStudies[107].units[1].language, /kelalaian terhadap salat/);
+assert.match(historyStudies[109].contextSummary, /Muslim 726/);
+assert.match(historyStudies[109].units[2].caution, /tidak memerintahkan pemaksaan agama/);
+assert.match(historyStudies[105].whenWhere, /diceritakan kembali/);
+assert.match(historyStudies[105].contextSummary, /bukan sebab turun Al-Fil/);
+assert.match(historyStudies[105].units[2].account, /Muslim 1355a/);
 for (const mushaf of [100, 108, 102]) assert.match(historyStudies[mushaf].whenWhere, /Madaniyah/);
 assert.match(historyStudies[100].contextSummary, /tidak ditetapkan satu ekspedisi/);
 assert.match(historyStudies[108].contextSummary, /Muslim 400a/);
@@ -99,16 +107,16 @@ assert.ok(historyStudies[92].contextSummary.includes("3754"));
 assert.ok(historyStudies[92].contextSummary.includes("4945"));
 assert.ok(historyStudies[89].units[0].caution.includes("bukan bukti tanggal turunnya"));
 assert.ok(historyStudies[89].units[2].caution.includes("bukan bukti penerimaan"));
-for (const id of ["alaMedina","alaPrayer","lailIkhtiar","bilal","adhanMadinah","salmanBalance","talhaGarden","kurbanSolidarity","foodBlessing"]) {
+for (const id of ["alaMedina","alaPrayer","lailIkhtiar","bilal","adhanMadinah","salmanBalance","talhaGarden","kurbanSolidarity","foodBlessing","salamMadina","asmaMother","filFath","filHudaybiyyah"]) {
   const milestone = historyPhases.flatMap(p=>p.events).find(e=>e.sources.includes(id));
   assert.ok(milestone, "Tonggak baru belum terhubung: "+id);
   assert.ok(!milestone.kind.startsWith("Asbabun nuzul"));
 }
 const html = fs.readFileSync("index.html", "utf8");
 const sw = fs.readFileSync("sw.js", "utf8");
-for (const script of ["history.js?v=10.5", "history-ui.js?v=10", "app.js?v=10"]) {
+for (const script of ["history.js?v=10.6", "history-ui.js?v=10", "app.js?v=10"]) {
   assert.ok(html.includes(script) && sw.includes(script), "Versi cache berbeda: " + script);
 }
-assert.ok(html.indexOf("history.js?v=10.5") < html.indexOf("history-ui.js?v=10"));
+assert.ok(html.indexOf("history.js?v=10.6") < html.indexOf("history-ui.js?v=10"));
 assert.ok(html.indexOf("history-ui.js?v=10") < html.indexOf("app.js?v=10"));
 console.log("Lulus:", historyPhases.length, "fase,", milestoneCount, "tonggak,", historyFlow.length, "jembatan tema,", Object.keys(historyStudies).length, "surah mendalam. Seluruh rujukan ayat valid secara struktur.");
