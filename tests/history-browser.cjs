@@ -50,7 +50,7 @@ async function test() {
       assert.match(await page.locator("#meta").innerText(), /Mushaf #96/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 4);
       assert.match(await page.locator(".history-panel").innerText(), /Tarbiyah.*Ibadah|Tarbiyah.*ibadah/s);
-      await page.locator(".history-panel .history-event").last().locator("summary").click();
+      await page.locator(".history-panel .history-event").last().locator(":scope > summary").click();
       assert.match(await page.locator(".history-panel .history-event").last().innerText(), /Batas kesimpulan/);
       await page.locator("#save").click();
       await page.locator("textarea").fill("Catatan pengujian");
