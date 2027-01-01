@@ -332,6 +332,46 @@
     #setup { margin-top: 14px; }
     #install { background: #08493e; color: white; margin-right: 10px; }
     #guide { padding: 4px 16px; background: white; border-radius: 14px; margin-top: 10px; }
+    #history-intro {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border: 1px solid #d6ded6;
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    #history-intro div { flex: 1; min-width: min(100%, 230px); }
+    #history-intro b { display: block; font-size: 18px; }
+    #history { background: #08493e; color: white; }
+    .history-panel { padding: 14px; border: 1px solid #b6cfc3; border-radius: 12px; background: #f3f7f1; margin: 14px 0; }
+    .history-panel h3, .history-block h3 { margin: 4px 0 8px; }
+    .history-panel h4, .history-event h4 { margin: 16px 0 3px; }
+    .history-notice { background: #fff3d5; border-left: 3px solid #bf9238; padding: 10px 12px; border-radius: 8px; }
+    .history-kind { display: block; color: #385e4d; margin: 8px 0; font-weight: 600; }
+    .history-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .history-tabs button { flex: 1 1 180px; }
+    .history-flow { list-style: none; margin: 18px 0; padding: 0 0 0 12px; border-left: 2px solid #b8cfc3; }
+    .history-block { position: relative; margin: 0 0 16px; border: 1px solid #dae4d9; border-radius: 12px; padding: 12px; background: #fff; }
+    .history-block::before { content: ""; position: absolute; left: -18px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: #08765d; border: 2px solid #fff; }
+    .history-event, .history-sources { background: #fff; border: 1px solid #d6e2d8; padding: 10px; margin: 10px 0; border-radius: 8px; }
+    .history-event summary, .history-sources summary { cursor: pointer; font-weight: 650; }
+    .history-event .history-bridge, .history-bridge { background: #eaf3e9; border-left: 3px solid #26785d; padding: 10px; border-radius: 6px; margin: 10px 0; }
+    .history-ayat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; border-top: 1px solid #e2eae0; padding: 8px 0 2px; }
+    .history-ayat b { flex-basis: 100%; font-size: 14px; }
+    .history-ayat button { padding: 5px 9px; font-size: 13px; }
+    .history-sources ul { padding-left: 22px; margin: 8px 0 0; }
+    dialog .row { z-index: 2; }
+    @media (max-width: 650px) {
+      #history { width: 100%; }
+      .history-panel { padding: 10px; }
+      .history-flow { padding-left: 10px; }
+      .history-block { padding: 10px; }
+      .history-block::before { left: -16px; }
+    }
     @media (display-mode: standalone) { #install, #guide { display: none; } }
   </style>
   <header>
@@ -344,9 +384,16 @@
       <p>114 surah　·　86 Makkiyah　·　28 Madaniyah</p>
       <div class="credits">
         <span>Created by : <b>Q-Yuz</b> Tahun 2026</span>
-        <span>Versi 9</span>
+        <span>Versi 10 · Pengembangan</span>
       </div>
     </section>
+    <div id="history-intro">
+      <div>
+        <b>Jejak Wahyu — Tarbiyah, Ibadah & Perjuangan</b>
+        <small>Rangkaian tema dan perjalanan risalah Makkah–Madinah hingga fath dan falah.</small>
+      </div>
+      <button id="history">Buka Jejak Wahyu</button>
+    </div>
     <div id="setup">
       <button id="install" aria-controls="guide" aria-expanded="false">Instal aplikasi</button>
       <small id="offline" role="status"></small>
@@ -389,6 +436,13 @@
   </dialog>
   <template id="refs"
     ><h2 id="heading">Metode & rujukan</h2>
+    <p>
+      Jejak Wahyu V10 menambahkan alur tarbiyah, ibadah, dan perjuangan serta
+      peta peristiwa. Pendalaman disusun menurut kelompok ayat dan membedakan
+      riwayat sebab turun, konteks tafsir, ayat retrospektif, praktik membaca,
+      dan hubungan tematik. Sumber digital telah diperiksa untuk kajian awal
+      Al-‘Alaq, tetapi belum ditelaah ahli. Katalog dan urutan sebelumnya tidak diubah.
+    </p>
     <p>
       Bagian kaitan nama menjelaskan kata, kisah, atau gagasan yang menandai
       surah. Tadabur menghubungkannya dengan ayat lain sebagai bahan renungan.
@@ -483,5 +537,7 @@
   <script src="ayat-78.js?v=4"></script>
   <script src="riwayat.js?v=4"></script>
   <script src="themes.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="history.js?v=10"></script>
+  <script src="history-ui.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </html>
