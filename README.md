@@ -186,3 +186,21 @@ dan service worker di browser nyata.
   227 ringkasan rujukan. Katalog 114 surah tetap utuh.
 - Cadangan V10.11; regresi pembaruan V9, V10.9, V10.10, V10.11,
   catatan, penanda, mode offline. Materi masih memerlukan telaah ahli.
+
+## V10.13 — Al-Qari’ah: hisab, amal, akhlak dan rahmat
+
+- Pendalaman 11 ayat dalam empat kelompok: pembukaan hari akhir,
+  rapuhnya kekuatan dunia, berat timbangan, serta pertanggungjawaban dan
+  tobat. Ukuran falah bukan angka pahala atau keberhasilan dunia saja.
+- 23 rujukan baru, termasuk tafsir, Muslim 223 dan 1017a, Tirmidzi 2002,
+  Bukhari 6406 dan 6463, Muslim 2581 serta 1218a. Terjemahan Indonesia
+  ditautkan jika tersedia; seluruh rujukan disertai ringkasan Indonesia.
+- Dua tonggak baru: kepedulian kepada kaum Mudhar dan amanah perlindungan
+  hak pada Haji Wada; riwayat tersebut merupakan jembatan tematik,
+  bukan sebab turun atau bukti pembacaan Al-Qari’ah. Tetap menekankan
+  rahmat Allah, tobat, akhlak dan penghormatan hak sesama.
+- Total 30 kajian mendalam (504 ayat), 31 jembatan termasuk Al-Qiyamah
+  sebagai calon kajian berikutnya, 6 fase, 43 tonggak, 250 rujukan.
+- Cadangan V10.12, katalog 114 surah, pembaruan dari V9, V10.9,
+  V10.10, V10.11, V10.12, catatan/penanda dan mode offline.
+  Draf kajian masih memerlukan telaah ahli.

@@ -19,6 +19,7 @@ for (const [version,ref,dir,files] of [
   ["10.9",process.env.V109_REF,process.env.V109_FIXTURE_DIR,["index.html","app.js","sw.js","install.js","history.js","history-ui.js","perbarui.html"]],
   ["10.10",process.env.V1010_REF,process.env.V1010_FIXTURE_DIR,["index.html","app.js","sw.js","install.js","history.js","history-ui.js","perbarui.html"]],
   ["10.11",process.env.V1011_REF,process.env.V1011_FIXTURE_DIR,["index.html","app.js","sw.js","install.js","history.js","history-ui.js","perbarui.html"]],
+  ["10.12",process.env.V1012_REF,process.env.V1012_FIXTURE_DIR,["index.html","app.js","sw.js","install.js","history.js","history-ui.js","perbarui.html"]],
 ]) {
   if (!ref && !dir) continue;
   const oldFiles = new Map();
@@ -62,8 +63,8 @@ async function test() {
       assert.equal(await page.locator("#grid .card").count(), 28);
       await page.locator("#history").click();
       await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
-      assert.equal(await page.locator(".history-flow > li").count(), 30);
-      assert.match(await page.locator("#content").innerText(), /29 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 31);
+      assert.match(await page.locator("#content").innerText(), /30 dari 114/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
       await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
@@ -315,11 +316,27 @@ async function test() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.getByRole("button", {name:"Lanjut ke Al-Qari'ah"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #101/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 4);
+      const qariahAmal=page.locator(".history-panel .history-event").nth(2);
+      await qariahAmal.locator(":scope > summary").click();
+      await qariahAmal.locator(".history-sources > summary").click();
+      for(const url of ["https://sunnah.com/bukhari:6406","https://sunnah.com/tirmidhi:2002","https://sunnah.com/muslim:1017","https://sunnah.com/bukhari:6463","https://hadeethenc.com/id/browse/hadith/5371"])
+        assert.equal(await qariahAmal.locator('a[href="'+url+'"]').isVisible(),true);
+      assert.match(await qariahAmal.innerText(),/bukan amal semata/);
+      const qariahHak=page.locator(".history-panel .history-event").last();
+      await qariahHak.locator(":scope > summary").click();
+      await qariahHak.locator(".history-sources > summary").click();
+      for(const url of ["https://sunnah.com/muslim:2581","https://sunnah.com/bukhari:2449","https://sunnah.com/muslim:1218a","https://hadeethenc.com/id/browse/hadith/6454"])
+        assert.equal(await qariahHak.locator('a[href="'+url+'"]').isVisible(),true);
+      assert.match(await qariahHak.innerText(),/Tidak menghakimi individu/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.getByRole("button", {name:"Lanjut ke Al-Qiyamah"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #75/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
       await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
       await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
       assert.equal(await page.locator(".history-flow > li").count(), 6);
-      assert.equal(await page.locator(".history-event").count(), 41);
+      assert.equal(await page.locator(".history-event").count(), 43);
       for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
         const event = page.locator(".history-event").filter({hasText:title});
         await event.locator(":scope > summary").click();
@@ -362,10 +379,10 @@ async function test() {
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
       await page.locator("#history").click();
-      assert.equal(await page.locator(".history-flow > li").count(), 30);
-      assert.match(await page.locator("#content").innerText(), /29 dari 114/);
-      await page.locator(".history-flow > li").nth(28).getByRole("button", {name:"Buka kajian surah"}).click();
-      assert.match(await page.locator("#meta").innerText(), /Mushaf #106/);
+      assert.equal(await page.locator(".history-flow > li").count(), 31);
+      assert.match(await page.locator("#content").innerText(), /30 dari 114/);
+      await page.locator(".history-flow > li").nth(29).getByRole("button", {name:"Buka kajian surah"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #101/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 4);
       await ctx.close();
       console.log("Lulus:", mode, viewport.width + "px", "filter lama, alur tema, navigasi, catatan, penanda, dan offline.");
@@ -404,11 +421,11 @@ async function test() {
       await ctx.setOffline(false);
       await fresh.waitForFunction(()=>navigator.onLine);
       await fresh.getByRole("button",{name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.12 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.13 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.12/);
-      await fresh.waitForFunction(async oldCache=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.12") && !(await caches.keys()).includes(oldCache),oldCache);
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.13/);
+      await fresh.waitForFunction(async oldCache=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.13") && !(await caches.keys()).includes(oldCache),oldCache);
       assert.ok((await old.locator(".credits").innerText()).includes("Versi "+version));
       assert.equal(await old.locator("textarea").inputValue(),note);
       await old.close();
@@ -421,17 +438,17 @@ async function test() {
       // Checking an already updated device is idempotent.
       await fresh.locator("#update-app").click();
       await fresh.getByRole("button", {name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.12 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.13 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
       await ctx.setOffline(true);
       await fresh.reload();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.12/);
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.13/);
       await fresh.locator("#history").click();
-      assert.match(await fresh.locator("#content").innerText(),/29 dari 114/);
+      assert.match(await fresh.locator("#content").innerText(),/30 dari 114/);
       await ctx.close();
-      console.log("Lulus: pembaruan manual V"+version+" → V10.12 dengan jendela lama terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
+      console.log("Lulus: pembaruan manual V"+version+" → V10.13 dengan jendela lama terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
     }
     assert.deepEqual(errors, []);
   } finally {
