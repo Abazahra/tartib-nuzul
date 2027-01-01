@@ -42,8 +42,8 @@ async function test() {
       assert.equal(await page.locator("#grid .card").count(), 28);
       await page.locator("#history").click();
       await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
-      assert.equal(await page.locator(".history-flow > li").count(), 11);
-      assert.match(await page.locator("#content").innerText(), /10 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 14);
+      assert.match(await page.locator("#content").innerText(), /13 dari 114/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
       await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
@@ -93,11 +93,33 @@ async function test() {
       assert.equal(await page.locator(".history-panel .history-event").count(), 6);
       await page.getByRole("button", {name:"Lanjut ke Adh-Dhuha"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #93/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 4);
+      await page.locator(".history-panel .history-event").first().locator(":scope > summary").click();
+      assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4950/);
+      assert.match(await page.locator(".history-panel .history-event").first().innerText(), /4951/);
+      await page.getByRole("button", {name:"Lanjut ke Asy-Syarh"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #94/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 4);
+      await page.getByRole("button", {name:"Lanjut ke Al-‘Ashr"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #103/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 3);
+      await page.locator(".history-panel .history-event").last().locator(":scope > summary").click();
+      assert.match(await page.locator(".history-panel .history-event").last().innerText(), /timbal balik/);
+      assert.match(await page.locator(".history-panel .history-event").last().innerText(), /1968/);
+      await page.getByRole("button", {name:"Lanjut ke Al-‘Adiyat"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #100/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
       await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
       await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
       assert.equal(await page.locator(".history-flow > li").count(), 6);
-      assert.equal(await page.locator(".history-event").count(), 18);
+      assert.equal(await page.locator(".history-event").count(), 20);
+      for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
+        const event = page.locator(".history-event").filter({hasText:title});
+        await event.locator(":scope > summary").click();
+        assert.ok((await event.innerText()).includes(number));
+        assert.match(await event.innerText(), /bukan sebab turun/);
+        await event.locator(":scope > summary").click();
+      }
       const preHijrah = page.locator(".history-event").filter({hasText:"Wahyu dipelajari di Madinah sebelum kedatangan Nabi"});
       await preHijrah.locator(":scope > summary").click();
       assert.match(await preHijrah.innerText(), /3925/);
@@ -120,11 +142,11 @@ async function test() {
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
       await page.locator("#history").click();
-      assert.equal(await page.locator(".history-flow > li").count(), 11);
-      assert.match(await page.locator("#content").innerText(), /10 dari 114/);
-      await page.locator(".history-flow > li").nth(9).getByRole("button", {name:"Buka kajian surah"}).click();
-      assert.match(await page.locator("#meta").innerText(), /Mushaf #89/);
-      assert.equal(await page.locator(".history-panel .history-event").count(), 6);
+      assert.equal(await page.locator(".history-flow > li").count(), 14);
+      assert.match(await page.locator("#content").innerText(), /13 dari 114/);
+      await page.locator(".history-flow > li").nth(12).getByRole("button", {name:"Buka kajian surah"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #103/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 3);
       await ctx.close();
       console.log("Lulus:", mode, viewport.width + "px", "filter lama, alur tema, navigasi, catatan, penanda, dan offline.");
     }
