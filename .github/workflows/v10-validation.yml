@@ -29,4 +29,5 @@ jobs:
       - name: Uji browser, penanda, filter, dan mode offline
         env:
           V9_REF: f9171aae84f0f4de1d9341f54a2fd18344c7dd1c
+          V109_REF: 57506b296a70ad17b2359f3cc0a924c350a5def1
         run: node tests/history-browser.cjs

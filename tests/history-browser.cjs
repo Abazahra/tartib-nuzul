@@ -12,24 +12,29 @@ const mime = {
   ".js": "text/javascript; charset=utf-8", ".html": "text/html; charset=utf-8",
   ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml", ".png": "image/png",
 };
-// V9 upgrade uses its exact versioned shell/app/worker from git, with unchanged assets.
-const oldFiles = new Map();
-if (process.env.V9_REF || process.env.V9_FIXTURE_DIR) {
-  for (const file of ["index.html","app.js","sw.js","install.js"]) {
-    const contents = process.env.V9_FIXTURE_DIR
-      ? fs.readFileSync(path.join(process.env.V9_FIXTURE_DIR,file))
-      : execFileSync("git",["show",process.env.V9_REF+":"+file],{cwd:root});
+// Upgrade uses exact versioned shell/app/worker (and prior study scripts) from git.
+const upgradeFixtures = [];
+for (const [version,ref,dir,files] of [
+  ["9",process.env.V9_REF,process.env.V9_FIXTURE_DIR,["index.html","app.js","sw.js","install.js"]],
+  ["10.9",process.env.V109_REF,process.env.V109_FIXTURE_DIR,["index.html","app.js","sw.js","install.js","history.js","history-ui.js","perbarui.html"]],
+]) {
+  if (!ref && !dir) continue;
+  const oldFiles = new Map();
+  for (const file of files) {
+    const contents = dir ? fs.readFileSync(path.join(dir,file))
+      : execFileSync("git",["show",ref+":"+file],{cwd:root});
     oldFiles.set(path.join(root,file),contents);
   }
+  upgradeFixtures.push({version,oldFiles});
 }
-let serveV9 = false;
+let servedOldFiles = null;
 const server = http.createServer((req, res) => {
   const file = path.resolve(root, "." + new URL(req.url, "http://localhost").pathname.replace(/\/$/, "/index.html"));
   if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
     res.writeHead(404); res.end(); return;
   }
   res.writeHead(200, {"Content-Type": mime[path.extname(file)] || "text/plain; charset=utf-8", "Cache-Control": "no-store"});
-  if (serveV9 && oldFiles.has(file)) res.end(oldFiles.get(file));
+  if (servedOldFiles?.has(file)) res.end(servedOldFiles.get(file));
   else fs.createReadStream(file).pipe(res);
 });
 async function test() {
@@ -55,8 +60,8 @@ async function test() {
       assert.equal(await page.locator("#grid .card").count(), 28);
       await page.locator("#history").click();
       await page.getByRole("heading", {name: "Jejak Wahyu", exact: true}).waitFor();
-      assert.equal(await page.locator(".history-flow > li").count(), 27);
-      assert.match(await page.locator("#content").innerText(), /26 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 28);
+      assert.match(await page.locator("#content").innerText(), /27 dari 114/);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       if (process.env.HISTORY_SHOTS) await page.screenshot({path: path.join(process.env.HISTORY_SHOTS, mode + "-flow.png")});
       await page.locator(".history-flow > li").first().getByRole("button", {name:"Buka kajian surah"}).click();
@@ -250,11 +255,30 @@ async function test() {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.getByRole("button", {name:"Lanjut ke Al-Buruj"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #85/);
+      assert.equal(await page.locator(".history-panel .history-event").count(), 6);
+      const burujTrial = page.locator(".history-panel .history-event").nth(1);
+      await burujTrial.locator(":scope > summary").click();
+      await burujTrial.locator(".history-sources > summary").click();
+      assert.match(await burujTrial.innerText(), /QS 16:106/);
+      assert.equal(await burujTrial.locator('a[href="https://sunnah.com/muslim:3005"]').isVisible(), true);
+      assert.equal(await burujTrial.locator('a[href="https://sunnah.com/bukhari:3612"]').isVisible(), true);
+      const burujJustice = page.locator(".history-panel .history-event").nth(2);
+      await burujJustice.locator(":scope > summary").click();
+      await burujJustice.locator(".history-sources > summary").click();
+      assert.match(await burujJustice.locator(".history-sources").innerText(), /mencegah saudara|mencegahnya dari perbuatan|mencegahnya dari tindakannya/);
+      assert.equal(await burujJustice.locator('a[href="https://hadeethenc.com/id/browse/hadith/4236"]').isVisible(), true);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      const burujLast = page.locator(".history-panel .history-event").last();
+      await burujLast.locator(":scope > summary").click();
+      await burujLast.locator(".history-sources > summary").click();
+      assert.equal(await burujLast.locator('a[href="https://sunnah.com/tirmidhi:307"]').isVisible(), true);
+      await page.getByRole("button", {name:"Lanjut ke At-Tin"}).click();
+      assert.match(await page.locator("#meta").innerText(), /Mushaf #95/);
       assert.match(await page.locator(".history-panel").innerText(), /belum tersedia/);
       await page.getByRole("button", {name:"Jejak Wahyu · Alur tema"}).click();
       await page.getByRole("button", {name:"Perjalanan Makkah–Madinah"}).click();
       assert.equal(await page.locator(".history-flow > li").count(), 6);
-      assert.equal(await page.locator(".history-event").count(), 35);
+      assert.equal(await page.locator(".history-event").count(), 37);
       for (const [title, number] of [["Adzan dan panggilan ibadah bersama di Madinah", "604"], ["Salman dan Abu Darda", "1968"]]) {
         const event = page.locator(".history-event").filter({hasText:title});
         await event.locator(":scope > summary").click();
@@ -297,36 +321,38 @@ async function test() {
       await page.reload();
       await page.waitForFunction(() => document.querySelectorAll("#grid .card").length === 114);
       await page.locator("#history").click();
-      assert.equal(await page.locator(".history-flow > li").count(), 27);
-      assert.match(await page.locator("#content").innerText(), /26 dari 114/);
+      assert.equal(await page.locator(".history-flow > li").count(), 28);
+      assert.match(await page.locator("#content").innerText(), /27 dari 114/);
       await page.locator(".history-flow > li").nth(24).getByRole("button", {name:"Buka kajian surah"}).click();
       assert.match(await page.locator("#meta").innerText(), /Mushaf #97/);
       assert.equal(await page.locator(".history-panel .history-event").count(), 3);
       await ctx.close();
       console.log("Lulus:", mode, viewport.width + "px", "filter lama, alur tema, navigasi, catatan, penanda, dan offline.");
     }
-    if (oldFiles.size) {
-      serveV9 = true;
+    for (const {version,oldFiles} of upgradeFixtures) {
+      servedOldFiles = oldFiles;
+      const note = "Catatan dari V"+version;
+      const oldCache = "tartib-nuzul-"+version;
       const ctx = await browser.newContext({viewport:{width:360,height:780}});
       await ctx.route("**/rest/v1/tartib_surah?**", route=>route.abort());
       const old = await ctx.newPage();
       old.on("pageerror",e=>errors.push(e.message));
       await old.goto(url);
       await old.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await old.locator(".credits").innerText(), /Versi 9/);
+      assert.ok((await old.locator(".credits").innerText()).includes("Versi "+version));
       await old.waitForFunction(()=>!!navigator.serviceWorker.controller);
-      // Save a favorite and note under V9 using the existing UI, not direct storage injection.
+      // Save a favorite and note under the old release using the existing UI, not direct storage injection.
       await old.locator("#grid .card").first().click();
       assert.match(await old.locator("#meta").innerText(), /Mushaf #96/);
       await old.locator("#save").click();
-      await old.locator("textarea").fill("Catatan dari V9");
-      assert.equal(await old.evaluate(()=>localStorage.getItem("tartib.note.mushaf.96")), "Catatan dari V9");
+      await old.locator("textarea").fill(note);
+      assert.equal(await old.evaluate(()=>localStorage.getItem("tartib.note.mushaf.96")), note);
       assert.deepEqual(await old.evaluate(()=>JSON.parse(localStorage.getItem("tartib.saved"))),[96]);
-      // Simulate rollout with V9 still open (including installed PWA windows).
-      serveV9 = false;
+      // Simulate rollout with the old version still open (including installed PWA windows).
+      servedOldFiles = null;
       // Let the update page itself request the fresh worker; do not prime the
       // update with internal browser APIs. The previous cache must be present.
-      assert.ok((await old.evaluate(()=>caches.keys())).includes("tartib-nuzul-9"));
+      assert.ok((await old.evaluate(()=>caches.keys())).includes(oldCache));
       const fresh = await ctx.newPage();
       fresh.on("pageerror",e=>errors.push(e.message));
       await fresh.goto(url+"perbarui.html");
@@ -337,34 +363,34 @@ async function test() {
       await ctx.setOffline(false);
       await fresh.waitForFunction(()=>navigator.onLine);
       await fresh.getByRole("button",{name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.9 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.10 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.9/);
-      await fresh.waitForFunction(async()=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.9") && !(await caches.keys()).includes("tartib-nuzul-9"));
-      assert.match(await old.locator(".credits").innerText(),/Versi 9/);
-      assert.equal(await old.locator("textarea").inputValue(),"Catatan dari V9");
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10\.10/);
+      await fresh.waitForFunction(async oldCache=>!!navigator.serviceWorker.controller && (await caches.keys()).includes("tartib-nuzul-10.10") && !(await caches.keys()).includes(oldCache),oldCache);
+      assert.ok((await old.locator(".credits").innerText()).includes("Versi "+version));
+      assert.equal(await old.locator("textarea").inputValue(),note);
       await old.close();
       await fresh.locator("#fav").click();
       assert.equal(await fresh.locator("#grid .card").count(),1);
       await fresh.locator("#grid .card").first().click();
-      assert.equal(await fresh.locator("textarea").inputValue(),"Catatan dari V9");
+      assert.equal(await fresh.locator("textarea").inputValue(),note);
       assert.match(await fresh.locator("#save").innerText(),/Hapus penanda/);
       await fresh.locator("#close").click();
       // Checking an already updated device is idempotent.
       await fresh.locator("#update-app").click();
       await fresh.getByRole("button", {name:"Perbarui sekarang"}).click();
-      await fresh.getByText("Berhasil — versi 10.9 aktif.",{exact:false}).waitFor({timeout:65000});
+      await fresh.getByText("Berhasil — versi 10.10 aktif.",{exact:false}).waitFor({timeout:65000});
       await fresh.getByRole("link",{name:"Buka Tartib Nuzul"}).click();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
       await ctx.setOffline(true);
       await fresh.reload();
       await fresh.waitForFunction(()=>document.querySelectorAll("#grid .card").length===114);
-      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.9/);
+      assert.match(await fresh.locator(".credits").innerText(),/Versi 10.10/);
       await fresh.locator("#history").click();
-      assert.match(await fresh.locator("#content").innerText(),/26 dari 114/);
+      assert.match(await fresh.locator("#content").innerText(),/27 dari 114/);
       await ctx.close();
-      console.log("Lulus: pembaruan manual V9 → V10.9 dengan jendela V9 terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
+      console.log("Lulus: pembaruan manual V"+version+" → V10.10 dengan jendela lama terbuka, pemeriksaan ulang, data pribadi utuh, cache dan offline.");
     }
     assert.deepEqual(errors, []);
   } finally {

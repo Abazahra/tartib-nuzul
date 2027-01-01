@@ -2284,3 +2284,141 @@ const historySourceId = {
   shamsSermon:"Abdullah bin Zam‘ah meriwayatkan khutbah Nabi mengenai pelaku dalam kisah Tsamud dan teguran terhadap kekerasan kepada istri.",
   shamsHijr:"Ibn Umar meriwayatkan peringatan Nabi di Al-Hijr pada perjalanan Tabuk agar mengambil pelajaran dengan tangis dan rasa takut kepada Allah.",
 };
+
+// V10.10 · Al-Buruj: keteguhan iman, perlindungan manusia dan kemenangan sejati.
+Object.assign(historySources,{
+  burujInfo:["Pengantar Al-Buruj · Adaptasi Tafsir Ibn ‘Asyur","https://quran.com/al-buruj/info"],
+  burujQuran:["Al-Qur’an, Al-Buruj 1–22 · Terjemahan Indonesia","https://quran.com/id/gugusan-bintang/translation/quran.id"],
+  buruj1:["Tafsir Ibn Katsir (ringkas) · Al-Buruj 1–10","https://quran.com/al-buruj/10/tafsirs/en-tafisr-ibn-kathir"],
+  buruj11:["Tafsir Ibn Katsir (ringkas) · Al-Buruj 11–22","https://quran.com/al-buruj/11/tafsirs/en-tafisr-ibn-kathir"],
+  buruj10Id:["Qur’an NU Online · Al-Buruj ayat 10, tafsir Indonesia","https://quran.nu.or.id/al-buruj/10"],
+  burujHadith:["Shahih Muslim 3005 · Kisah Ashabul Ukhdud dan pemuda","https://sunnah.com/muslim:3005"],
+  burujKhabbab:["Shahih al-Bukhari 3612 · Khabbab memohon pertolongan","https://sunnah.com/bukhari:3612"],
+  burujCoercion:["Qur’an NU Online · An-Nahl ayat 106, tafsir Indonesia","https://quran.nu.or.id/an-nahl/106"],
+  burujBrotherhood:["Shahih al-Bukhari 3780 · Persaudaraan Muhajirin dan Ansar","https://sunnah.com/bukhari:3780"],
+  burujJustice:["Shahih al-Bukhari 6952 · Menolong dengan mencegah kezaliman","https://sunnah.com/bukhari:6952"],
+  burujJusticeId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia Bukhari 6952","https://hadeethenc.com/id/browse/hadith/4236"],
+  burujPrayer:["Jami‘ at-Tirmidzi 307 · Bacaan Zuhur dan Asar (hasan)","https://sunnah.com/tirmidhi:307"],
+});
+Object.assign(historySourceId,{
+  burujInfo:"Pengantar menerangkan Makkiyah, urutan nuzul ke-27, konteks penganiayaan kaum beriman serta penguatan Nabi melalui janji Allah dan kemuliaan wahyu.",
+  burujQuran:"Teks Arab seluruh 22 ayat dan terjemahan Indonesia Kementerian Agama RI, dengan pilihan membaca dan mempelajari ayat per ayat.",
+  buruj1:"Penjelasan gugusan bintang, hari pembalasan, ragam makna kesaksian, kecaman terhadap penindasan kaum beriman, dan pintu tobat bagi pelaku.",
+  buruj11:"Ganjaran bagi orang beriman dan beramal saleh, kekuasaan dan ampunan Allah, peringatan dari kaum terdahulu dan pemeliharaan Al-Qur’an.",
+  buruj10Id:"Tafsir Indonesia tentang pertanggungjawaban orang yang menganiaya mukmin laki-laki dan perempuan serta makna tobat dari kezaliman.",
+  burujHadith:"Shuhaib meriwayatkan kisah seorang pemuda yang menerima bimbingan iman dan ujian berat yang dialami kaum beriman pada masa terdahulu. Riwayat menjadi penjelas tema Ashabul Ukhdud, tanpa memastikan tanggal turunnya Al-Buruj.",
+  burujKhabbab:"Khabbab bin Al-Aratt mengingat pengaduan para sahabat atas penindasan di Makkah dan permintaan doa. Nabi menguatkan kesabaran melalui teladan umat terdahulu dan harapan kehidupan yang aman; tidak dinyatakan sebagai sebab turun Al-Buruj.",
+  burujCoercion:"Al-Qur’an membedakan orang yang dipaksa mengucapkan kekufuran sementara hatinya tetap beriman dengan orang yang memilihnya secara sukarela. Ayat ini merupakan rujukan lintas surah.",
+  burujBrotherhood:"Rasulullah mempersaudarakan ‘Abdurrahman bin ‘Auf dengan Sa‘d bin Ar-Rabi‘ setelah hijrah. Tawaran bantuan harta dan upaya mandiri ‘Abdurrahman memperlihatkan solidaritas nyata.",
+  burujJustice:"Anas meriwayatkan tuntunan Rasulullah: menolong orang yang dizalimi dan menghentikan orang yang berbuat zalim dari tindakannya, termasuk apabila ia saudara sendiri.",
+  burujJusticeId:"Terjemahan serta penjelasan bahasa Indonesia atas hadis Bukhari 6952 mengenai pembelaan terhadap korban dan pencegahan kezaliman.",
+  burujPrayer:"Jabir bin Samurah meriwayatkan pembacaan Al-Buruj, Ath-Thariq dan surah sejenis dalam salat Zuhur dan Asar. At-Tirmidzi menilai hadis ini hasan; Darussalam juga mencantumkan hasan.",
+});
+
+// Catatan peristiwa ditempatkan pada fase yang didukung sumber, bukan tanggal nuzul baru.
+historyPhases[1].events.push({
+  title:"Khabbab mengadu kepada Rasulullah tentang penindasan",
+  kind:"Riwayat sahih · Dakwah Makkah, bukan sebab turun Al-Buruj",
+  refs:[[85,"4-11"]],
+  account:"Khabbab bin Al-Aratt (Bukhari 3612) mengenang permintaan para sahabat agar Nabi mendoakan dan memohon pertolongan bagi mereka ketika mengalami penindasan. Rasulullah menguatkan mereka melalui pelajaran keteguhan umat terdahulu dan memberi harapan bahwa keadaan akan berubah menuju keamanan. Tidak ditentukan tanggal pengaduan atau keterkaitannya sebagai sebab turun Al-Buruj.",
+  lesson:"Kesabaran tidak meniadakan permintaan pertolongan. Dakwah Makkah menumbuhkan iman, keteguhan, saling menguatkan, dan harapan akan kehidupan aman. Tidak membenarkan penindasan atau menyuruh korban tetap dalam bahaya.",
+  sources:["burujKhabbab","burujInfo","burujCoercion"],
+});
+const burujBrotherhoodEvent=historyPhases[3].events.find(e=>e.title==="Persaudaraan Muhajirin dan Ansar");
+Object.assign(burujBrotherhoodEvent,{
+  kind:"Riwayat sahih dan gambaran ayat · Sesudah hijrah, bukan sebab turun Al-Buruj",
+  refs:[[59,"8-9"],[85,"8-11"]],
+  account:burujBrotherhoodEvent.account+" Bukhari 3780 meriwayatkan persaudaraan ‘Abdurrahman bin ‘Auf dan Sa‘d bin Ar-Rabi‘ setelah kaum Muhajirin tiba. Sa‘d menawarkan bantuan harta; ‘Abdurrahman mendoakannya dan memilih menjalankan usaha. Riwayat menunjukkan langkah nyata persaudaraan dan kemandirian sesudah hijrah, bukan sebab turun Al-Buruj.",
+  lesson:burujBrotherhoodEvent.lesson+" Keteguhan menghadapi penindasan pada fase Makkah berkembang menjadi perlindungan dan penguatan kehidupan di Madinah, melalui bantuan sukarela, akses penghidupan, dan penghormatan terhadap martabat orang yang dibantu.",
+  sources:["burujBrotherhood","burujJustice","burujJusticeId"],
+});
+historyPhases[3].events.push({
+  title:"Al-Buruj dan Ath-Thariq dibaca dalam ibadah harian",
+  kind:"Riwayat hasan · Praktik bacaan; tempat dan tanggal tidak ditentukan, bukan sebab turun",
+  refs:[[85,"1-22"],[86,"1-17"]],
+  account:"Jabir bin Samurah meriwayatkan dalam Tirmidzi 307 bahwa Rasulullah membaca Al-Buruj, Ath-Thariq dan surah sejenis dalam salat Zuhur dan Asar. At-Tirmidzi menilainya hasan, demikian pula penilaian Darussalam yang tercantum. Riwayat tidak menentukan tempat atau tanggal praktik tersebut; ditampilkan pada fase pembinaan ibadah sebagai hubungan tematik, bukan sebab turun.",
+  lesson:"Peringatan tentang keadilan Allah, kesabaran dan pemeliharaan wahyu tidak hanya dibaca saat ada ujian. Ia menjadi pendidikan iman melalui ibadah rutin, tanpa menganggap dua surah ini wajib menjadi bacaan setiap Zuhur atau Asar.",
+  sources:["burujPrayer","burujQuran"],
+});
+Object.assign(historyFlow.find(step=>step.mushaf===85),{
+  synthesis:"Al-Buruj menguatkan keteguhan orang yang dizalimi dan mengecam penindasan. Doa, salat dan iman mendukung kesabaran; hijrah, persaudaraan dan penghentian kezaliman memperlihatkan tanggung jawab sosial. Al-fawz al-kabir (85:11) menempatkan iman, amal saleh dan ganjaran akhirat sebagai ukuran keberhasilan tertinggi.",
+  bridge:"At-Tin (95:4–8) meneruskan kaitan iman, amal saleh dan pertanggungjawaban. Setelah Al-Buruj menolak perendahan manusia karena iman, At-Tin mengarahkan pembinaan kepada kemuliaan penciptaan manusia, tanggung jawab moral dan keadilan Allah."
+});
+historyFlow.push({
+  mushaf:95,refs:"1-8",title:"At-Tin — kemuliaan manusia, iman dan tanggung jawab",
+  synthesis:"Penciptaan manusia yang sebaik-baiknya, kemungkinan jatuh, iman dan amal saleh meneguhkan tanggung jawab akhlak di hadapan Allah.",
+  bridge:"Quraisy (106:3–4) menghubungkan karunia pangan dan keamanan dengan ibadah kepada Rabb. Kajian sejarah mendalam At-Tin belum disusun."
+});
+
+historyStudies[85]={
+  status:"Draf kajian mendalam · Sumber digital diperiksa",
+  whenWhere:"Makkiyah menurut pengantar Ibn ‘Asyur, urutan ke-27 di antara Asy-Syams dan At-Tin dengan 22 ayat. Pengantar menempatkannya dalam konteks penganiayaan terhadap kaum beriman di Makkah. Kisah Ashabul Ukhdud merupakan peristiwa umat terdahulu; bukan peristiwa yang terjadi saat ayat diturunkan. Tidak ditetapkan tanggal pasti, satu pemicu khusus untuk seluruh surah, ataupun identitas setiap tokoh kisah.",
+  contextSummary:"Al-Buruj menguatkan keteguhan orang beriman yang mengalami tekanan dan mengingatkan pertanggungjawaban para pelaku kezaliman. Muslim 3005 memuat riwayat Shuhaib tentang pemuda dan kisah Ashabul Ukhdud; tradisi tafsir mengaitkannya dengan ayat 4–10. Bukhari 3612 meriwayatkan pengaduan Khabbab atas penindasan di Makkah dan penguatan Nabi tentang kesabaran serta harapan keamanan. Dalam fase sesudah hijrah, Bukhari 3780 mencatat persaudaraan Muhajirin dan Ansar. Bukhari 6952 menegaskan perlunya menolong korban sekaligus mencegah saudara melakukan kezaliman. Tirmidzi 307 (hasan) meriwayatkan bacaan Al-Buruj dan Ath-Thariq pada Zuhur dan Asar. Ini kesinambungan pendidikan dan praktik, bukan penetapan sebab atau tanggal nuzul. QS 16:106 menunjukkan keringanan bagi orang yang dipaksa, dengan hati tetap beriman.",
+  socialContext:"Makkah awal memperlihatkan bahwa keimanan dapat menimbulkan tekanan di lingkungan yang menolak risalah. Al-Buruj membina keteguhan tanpa menghilangkan martabat korban: penindasan bukan kesalahan orang yang beriman. Harapan pertolongan tidak hanya dinyatakan melalui ketabahan pribadi. Hijrah dan persaudaraan di Madinah memberi contoh pembangunan kehidupan yang lebih aman, saling membantu dan mandiri. Ketika Fath datang, kemenangan harus tetap dipahami sebagai amanah untuk menjaga manusia dan tidak mengulangi kezaliman; contoh kesucian serta batas perlakuan di Makkah terdapat dalam Muslim 1355a. Hubungan ayat dengan peristiwa kemudian adalah jembatan tarbiyah, bukan rekonstruksi yang menentukan seluruh waktunya.",
+  connection:"Asy-Syams menegaskan falah melalui tazkiyah dan menolak pelampauan batas. Al-Buruj memperdalam penerapan ketika orang beriman menghadapi kezaliman: keteguhan, amal saleh, perlindungan korban, tobat pelaku dan keadilan Allah. QS 85:11 menyebut al-fawz al-kabir sebagai ganjaran besar bagi iman dan amal saleh, sehingga kemenangan lahiriah (Fath) tidak menggantikan orientasi falah dan fawz akhirat. At-Tin kemudian mengembangkan nilai kemanusiaan dan tanggung jawab amal.",
+  units:[
+    {
+      refs:"1-3",title:"Langit, hari yang dijanjikan dan kepastian hisab",
+      kind:"Kandungan ayat · Sumpah dan dasar pengharapan",
+      account:"Surah dibuka dengan tanda alam, hari yang dijanjikan serta kesaksian. Di tengah kesulitan yang dialami kaum beriman, rangkaian ini memperluas orientasi dari keadaan sesaat menuju pertanggungjawaban di hadapan Allah.",
+      tafsir:"Ibn Katsir menguraikan beberapa penafsiran al-buruj, termasuk bintang dan posisi benda langit. Hari yang dijanjikan dipahami sebagai kiamat. Makna yang menyaksikan dan disaksikan memiliki riwayat dan penafsiran beragam; di antaranya hari Jumat dan Arafah. Tidak ditetapkan hanya satu pemaknaan atau status seluruh jalur riwayat di sini.",
+      language:"وَالسَّمَاءِ ذَاتِ الْبُرُوجِ dan وَالْيَوْمِ الْمَوْعُودِ merupakan sumpah. شَاهِدٍ dan مَشْهُودٍ menempatkan pelaku kesaksian dan yang disaksikan dalam bentuk isim fa‘il dan isim maf‘ul; keduanya menguatkan perhatian terhadap kesaksian dan pertanggungjawaban.",
+      integration:"Tarbiyah: menumbuhkan perspektif akhirat dan kesadaran bahwa peristiwa dunia tidak menentukan seluruh nilai manusia. Ibadah: tafakur, membaca Al-Qur’an dan berdoa memohon keadilan. Perjuangan: membangun kejujuran, melindungi martabat orang yang mengalami penindasan, dan tidak mengukur kebenaran dari siapa yang sedang menguasai keadaan.",
+      caution:"Tidak menjadikan gugusan bintang sebagai alat meramal nasib. Ragam penafsiran kesaksian tidak dipakai menetapkan tanggal nuzul surah, atau mengetahui waktu datangnya pertolongan dan kiamat.",
+      sources:["burujInfo","burujQuran","buruj1"],
+    },
+    {
+      refs:"4-9",title:"Ashabul Ukhdud: keteguhan orang beriman dan kecaman atas penindasan",
+      kind:"Kandungan ayat · Kisah terdahulu serta kesaksian sahih tentang Makkah",
+      account:"Al-Qur’an mengecam pihak yang menganiaya kaum beriman karena keyakinan mereka. Muslim 3005 meriwayatkan kisah pemuda dan ujian berat umat terdahulu, yang ditautkan oleh tafsir dengan Ashabul Ukhdud. Penindasan orang beriman juga menjadi konteks nyata dakwah Makkah: dalam Bukhari 3612, Khabbab bersama para sahabat mengajukan keluhan dan memohon doa serta pertolongan kepada Rasulullah. Nabi mengingatkan keteguhan umat terdahulu dan menguatkan harapan menuju keamanan.",
+      tafsir:"Ibn Katsir menerangkan bahwa ayat mengutuk penindas, bukan orang yang menderita karena mempertahankan iman. Ayat 8–9 menyebut Allah Yang Mahaperkasa dan Maha Terpuji, Pemilik langit dan bumi, yang mengetahui segala sesuatu. Tafsir dan riwayat sejarah memuat aneka keterangan tentang identitas kaum terdahulu; kajian tidak memastikan setiap rincian itu sebagai pernyataan langsung Al-Qur’an.",
+      language:"قُتِلَ أَصْحَابُ الْأُخْدُودِ dipahami sebagai kecaman terhadap para pelaku. وَمَا نَقَمُوا مِنْهُمْ إِلَّا أَنْ يُؤْمِنُوا membatasi alasan permusuhan yang dikecam, yakni iman mereka. وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ menegaskan kesaksian Allah.",
+      integration:"Tarbiyah: membina keyakinan di tengah tekanan, mengakui penderitaan dan menolak rasa bersalah yang ditimpakan kepada korban. Ibadah: doa, tawakal dan saling menguatkan. Perjuangan: menjaga keselamatan, memberi dukungan kepada orang teraniaya, secara aman mencegah penindasan dan tidak meniru kekerasan. Pengaduan sahabat menunjukkan bahwa meminta bantuan tidak bertentangan dengan kesabaran.",
+      caution:"Kisah umat terdahulu bukan peristiwa nuzul di Makkah; pengaduan Khabbab juga tidak dinyatakan sebagai sebab turun ayat. QS 16:106 membedakan paksaan dari pilihan sukarela. Keteguhan tidak berarti korban wajib menghadapi bahaya tanpa perlindungan. Tidak menyamakan agama atau kelompok masa kini dengan pelaku dalam kisah, dan tidak mengambil rincian tindakan lampau sebagai panduan tindakan.",
+      sources:["burujQuran","buruj1","burujHadith","burujKhabbab","burujCoercion"],
+    },
+    {
+      refs:"10",title:"Menghentikan kezaliman dan membuka pintu tobat",
+      kind:"Kandungan ayat · Tanggung jawab pelaku dan tuntunan Nabi",
+      account:"Ayat menegaskan pertanggungjawaban pihak yang menganiaya mukmin laki-laki dan perempuan jika tidak bertobat. Anas meriwayatkan dalam Bukhari 6952 bahwa Rasulullah memerintahkan menolong yang dizalimi; menolong orang yang berbuat zalim berarti mencegahnya dari perbuatan tersebut. Terjemahan Indonesia hadis ini tersedia di Ensiklopedia Hadis Nabi.",
+      tafsir:"Ibn Katsir menjelaskan frasa tentang tidak bertobat sebagai tidak berhenti dari kejahatan dan tidak menyesalinya. Ia menukil renungan Hasan al-Bashri mengenai keluasan pintu tobat meskipun pelanggaran sangat berat. Karena itu ancaman ilahi dan kemungkinan tobat tidak bertentangan; pertanggungjawaban tetap nyata.",
+      language:"إِنَّ الَّذِينَ فَتَنُوا الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ menegaskan pihak yang menganiaya, mencakup korban laki-laki dan perempuan. ثُمَّ لَمْ يَتُوبُوا menghubungkan ancaman dengan keadaan tidak bertobat; struktur فَلَهُمْ menegaskan konsekuensi yang diberitakan.",
+      integration:"Tarbiyah: melatih keberanian mengoreksi kesalahan diri dan kelompok sendiri. Ibadah: tobat, penyesalan dan perbaikan amal. Perjuangan: melindungi korban, menghentikan penindasan melalui cara aman dan bertanggung jawab, serta membuka ruang pemulihan dan keadilan, bukan pembalasan membabi buta.",
+      caution:"Ampunan Allah bukan alasan membiarkan kezaliman atau mengabaikan hak korban. Ayat tidak memberi hak melakukan hukuman sendiri, menentukan nasib akhir seseorang atau memaksa korban memaafkan. Hadis Bukhari 6952 adalah rujukan prinsip, bukan sebab turun atau bukti tanggal tertentu.",
+      sources:["burujQuran","buruj1","buruj10Id","burujJustice","burujJusticeId"],
+    },
+    {
+      refs:"11",title:"Al-fawz al-kabir: iman dan amal saleh sebagai ukuran kemenangan",
+      kind:"Kandungan ayat · Ganjaran akhirat dan teladan perlindungan sosial",
+      account:"Ayat 11 menjanjikan surga bagi orang beriman dan beramal saleh, disebut al-fawz al-kabir. Setelah fase tekanan Makkah, riwayat hijrah (Bukhari 3905) dan persaudaraan ‘Abdurrahman bin ‘Auf dengan Sa‘d bin Ar-Rabi‘ (Bukhari 3780) memperlihatkan wujud perjuangan yang menolong dan membangun penghidupan. Sa‘d menawarkan bantuan harta, dan ‘Abdurrahman memilih berusaha. Ini contoh amal dan solidaritas di Madinah, bukan sebab turun Al-Buruj.",
+      tafsir:"Ibn Katsir mengontraskan ganjaran orang beriman pada ayat 11 dengan pertanggungjawaban penindasan pada ayat 10. Al-fawz al-kabir secara langsung menunjuk kebahagiaan akhirat yang dijanjikan. Harapan perbaikan kondisi di dunia dan tanggung jawab membangun masyarakat merupakan hubungan tematik dengan sejarah Nabi, bukan pengganti makna akhirat.",
+      language:"إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ menyatukan iman dan tindakan baik. ذَٰلِكَ الْفَوْزُ الْكَبِيرُ menegaskan keberhasilan besar yang disebut dalam janji ayat. Berbeda konteks penggunaan dengan أَفْلَحَ dalam 91:9 dan kata فَتْح pada Al-Fath; ketiganya saling terhubung sebagai orientasi kajian tanpa disamakan seluruh maknanya.",
+      integration:"Tarbiyah: mendidik tujuan, tekad dan kemandirian dengan solidaritas. Ibadah: mengikhlaskan amal untuk Allah dan mengharapkan ganjaran-Nya. Perjuangan: dari menjaga iman pada tekanan Makkah menuju persaudaraan, akses ekonomi, keamanan dan pelayanan nyata di Madinah, tanpa menuhankan kekuasaan atau mengabaikan akhirat.",
+      caution:"Tidak menganggap setiap orang beriman pasti segera menang secara politik, kaya, atau bebas dari ujian. Peristiwa hijrah dan persaudaraan bukan sebab turun ayat 11. Tidak menjanjikan hasil hidup tertentu dan tidak menganggap pertolongan hanya diberikan kepada orang seagama.",
+      sources:["burujQuran","buruj11","hijrah","burujBrotherhood","burujJustice"],
+    },
+    {
+      refs:"12-16",title:"Kekuasaan, ampunan dan kasih Allah: harapan tanpa kesewenangan",
+      kind:"Kandungan ayat · Tauhid, kebangkitan dan keseimbangan harap–takut",
+      account:"Ayat menegaskan kekuasaan Allah, penciptaan dan pengulangan penciptaan, sifat Maha Pengampun dan Maha Pengasih, serta kemuliaan ‘Arsy. Inilah fondasi pengharapan dan tanggung jawab ketika manusia mengalami tekanan atau memperoleh kekuatan.",
+      tafsir:"Ibn Katsir menerangkan kekuasaan Allah untuk memulai dan mengulang penciptaan, serta ampunan bagi yang bertobat. Pada al-Majid terdapat ragam qiraat yang mengaitkan sifat kemuliaan dengan Allah atau ‘Arsy; keduanya dicatat tanpa memilih bacaan baru.",
+      language:"إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ memakai penegasan inna dan lam; وَهُوَ الْغَفُورُ الْوَدُودُ menghadirkan ampunan dan kasih bersama penegasan kekuasaan; فَعَّالٌ لِمَا يُرِيدُ menyatakan kesempurnaan kehendak Allah, bukan kewenangan manusia.",
+      integration:"Tarbiyah: menjaga harap, takut dan kerendahan hati. Ibadah: istigfar, doa serta tawakal tanpa meninggalkan ikhtiar yang dibenarkan. Perjuangan: tidak menjadi putus asa saat lemah dan tidak sewenang-wenang saat berkuasa. Kekuatan sosial harus dirawat dengan keadilan dan kasih sayang.",
+      caution:"Sifat kekuasaan Allah tidak dipindahkan kepada pemimpin manusia. Tidak menjadikan ampunan sebagai dalih mengulangi pelanggaran. Tidak menyimpulkan bahwa setiap musibah adalah hukuman atau setiap perolehan kuasa adalah tanda keridaan Allah.",
+      sources:["burujQuran","buruj11","buruj10Id"],
+    },
+    {
+      refs:"17-22",title:"Pelajaran Fir‘aun dan Tsamud; wahyu memelihara orientasi hingga Fath",
+      kind:"Kandungan ayat · Sejarah terdahulu dan kesinambungan ibadah",
+      account:"Ayat mengingatkan penolakan kaum Fir‘aun serta Tsamud, kemudian menegaskan kemuliaan Al-Qur’an dalam Lauh Mahfuz. Kisah Tsamud menghubungkan kembali tema Asy-Syams. Jabir bin Samurah meriwayatkan pembacaan Al-Buruj dan Ath-Thariq dalam salat Zuhur dan Asar (Tirmidzi 307, hasan). Pada Fathu Makkah, Muslim 1355a mencatat penegasan Nabi terhadap kesucian tanah haram dan batas perlakuan yang harus dijaga; kemenangan tidak menghapus tuntunan wahyu.",
+      tafsir:"Ibn Katsir menempatkan Fir‘aun dan Tsamud sebagai pelajaran tentang keterbatasan kekuatan manusia di hadapan Allah. Penutup meneguhkan bahwa Al-Qur’an adalah wahyu mulia yang terpelihara dari penambahan, pengurangan dan perubahan. Hubungan dengan ibadah harian dan Fath adalah tadabur berdasarkan riwayat praktik Nabi.",
+      language:"هَلْ أَتَاكَ حَدِيثُ الْجُنُودِ memiliki bentuk pertanyaan pengingat. Dua penggunaan بَلْ pada ayat 19 dan 21 mengalihkan perhatian dari pendustaan kepada penegasan hakikat wahyu; قُرْآنٌ مَجِيدٌ menegaskan kemuliaan Al-Qur’an.",
+      integration:"Tarbiyah: menjadikan wahyu tolok ukur evaluasi sejarah dan perilaku diri. Ibadah: membaca, mempelajari dan mengamalkan Al-Qur’an secara berkelanjutan. Perjuangan: melanjutkan pembinaan setelah memperoleh keamanan atau kemenangan; menjaga kehidupan, hak manusia, amanah dan keadilan. Keberhasilan tidak boleh menjadikan umat mengulangi penindasan yang mereka sendiri pernah alami.",
+      caution:"Kisah-kisah terdahulu bukan penetapan identitas musuh masa kini. Hadis Tirmidzi 307 tidak menentukan tempat dan tanggal bacaan, tidak menjadikan surah ini wajib pada setiap Zuhur dan Asar, dan bukan sebab turun. Khutbah Fathu Makkah bukan sebab turun Al-Buruj. Penjagaan wahyu tidak menjadikan suatu produk digital bebas kekeliruan; teks, terjemahan dan edisi tetap perlu diverifikasi.",
+      sources:["burujQuran","buruj11","shams11","burujPrayer","filFath"],
+    },
+  ],
+  synthesis:"Asy-Syams membina manusia dari dalam melalui tazkiyah. Al-Buruj mendidik keteguhan itu dalam lingkungan yang tidak selalu adil: pengaduan sahabat di Makkah, harapan ketenangan, dan peringatan terhadap pelaku zalim. Hijrah mempertemukan iman dan ikhtiar mencari keamanan; persaudaraan Madinah mewujudkan kepedulian, bantuan dan kemandirian. Pembacaan wahyu dalam salat memelihara orientasi ini, bahkan ketika masyarakat berkembang menuju Fath. Al-fawz al-kabir mengingatkan bahwa kemenangan paling besar tidak dipisahkan dari iman, amal saleh dan pertanggungjawaban akhirat, serta bahwa kemenangan duniawi membawa kewajiban menegakkan keadilan, bukan hak untuk menindas.",
+  next:{mushaf:95,title:"At-Tin",explanation:"Al-Buruj (85:8–11) mengecam kezaliman terhadap manusia karena iman dan menegaskan ganjaran iman serta amal saleh. At-Tin (95:4–8) memperdalam kemuliaan penciptaan manusia, tanggung jawab amal dan keadilan Allah. Ini hubungan tematik dalam urutan nuzul yang dipakai katalog, bukan bukti dua surah turun pada peristiwa yang sama."},
+  sources:["burujInfo","burujQuran","buruj1","buruj11","buruj10Id","burujHadith","burujKhabbab","burujCoercion","burujBrotherhood","burujJustice","burujJusticeId","burujPrayer","hijrah","shams11","filFath"],
+};

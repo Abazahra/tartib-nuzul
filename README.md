@@ -136,3 +136,21 @@ CHROMIUM_PATH=/path/to/chromium node tests/history-browser.cjs
 Uji browser memakai server lokal dan menyimulasikan respons Supabase; tidak
 menyentuh basis data asli. Uji simulasi DOM bukan pengganti uji tata letak
 dan service worker di browser nyata.
+
+## V10.9 dan V10.10 — lanjutan Jejak Wahyu
+
+- V10.9: Asy-Syams (15 ayat), penyucian jiwa dan amanah sosial; 183
+  ringkasan rujukan berbahasa Indonesia, dengan tautan sumber masing-masing.
+- V10.10: Al-Buruj (22 ayat) lengkap secara kelompok kajian, hubungan
+  keteguhan iman dengan perlindungan korban, solidaritas sesudah hijrah,
+  bacaan dalam ibadah rutin dan tanggung jawab setelah Fath. Riwayat Khabbab
+  (Bukhari 3612), persaudaraan (Bukhari 3780), pencegahan kezaliman
+  (Bukhari 6952) dan bacaan salat (Tirmidzi 307, hasan) tidak dijadikan
+  penetapan sebab turun. Ayat 16:106 menjadi pengingat batas paksaan.
+- Total: 27 draf kajian mendalam (481 ayat), 28 jembatan tema termasuk
+  At-Tin sebagai calon kajian berikutnya, 6 fase, 37 tonggak, 195 rujukan
+  dengan ringkasan makna Indonesia (bukan terjemahan lengkap).
+- Katalog 114 surah dan data pribadi lokal dipertahankan. Uji otomatis
+  meliputi pembaruan V9 dan V10.9 ke V10.10, termasuk saat jendela lama
+  masih terbuka, penanda, catatan, pengecekan ulang dan pembacaan offline.
+  Materi kajian masih memerlukan telaah ahli.
