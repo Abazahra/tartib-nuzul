@@ -210,3 +210,9 @@ dan service worker di browser nyata.
 - Bukhari 5, 4929 dan Muslim 448a adalah riwayat konteks khusus QS 75:16–19; bukan asbabun nuzul seluruh surah. Murajaah Ramadan, kejujuran Ka‘b bin Malik, dan penjagaan wahyu hingga akhir hayat dijelaskan sebagai kesinambungan tematik, bukan sebab turun.
 - 286 rujukan dengan ringkasan Indonesia (36 baru); 46 tonggak dalam enam fase, 32 jembatan tematik hingga Al-Humazah. Sumber digital baru diperiksa; belum ditelaah ahli. Ringkasan bukan terjemahan lengkap.
 - Katalog, catatan dan penanda dipertahankan. Cache rilis 10.14; validasi browser mencakup peralihan dari V9, V10.9–V10.13 termasuk offline dan jendela lama yang masih terbuka. Cadangan: `backup/v10.13-sebelum-v10.14`.
+
+### V10.15 — Al-Humazah dan Al-Mursalat (nuzul ke-32 dan ke-33)
+- Dua surah dengan 59 ayat (11 kelompok), total 33 dari 114 surah dan 603 ayat; 326 rujukan dengan ringkasan Indonesia (40 baru), 51 tonggak dalam 6 fase, 34 jembatan tema hingga Qaf.
+- Al-Humazah: konteks celaan di Makkah, tak ada penetapan tunggal asbabun nuzul; adab lisan, harta, kehormatan dan pemenuhan hak. Al-Mursalat: riwayat penerimaan wahyu di Mina (Bukhari 1830, 4934), perbedaan tafsir awal dan ayat 48, pemanfaatan nikmat, hari keputusan, serta bacaan Magrib akhir risalah (Bukhari 763, 4429).
+- Sumber baru diperiksa; ringkasan Indonesia bukan terjemahan lengkap seluruh kitab. Kajian belum ditelaah ahli. Hubungan sejarah kemudian dibedakan dari konteks turunnya wahyu.
+- Katalog, penyimpanan catatan/penanda, dan mode offline tidak diubah; cache 10.15. Cadangan `backup/v10.14-sebelum-v10.15`. Validasi migrasi versi V9, V10.9–V10.14.

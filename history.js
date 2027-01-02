@@ -3007,3 +3007,235 @@ historyStudies[75]={
   next:{mushaf:104,title:"Al-Humazah",explanation:"Al-Qiyamah membimbing manusia menilai dirinya sebelum mempertanggungjawabkan amal. Al-Humazah (104:1–9) menguji kesadaran tersebut melalui sikap lisan, kehormatan sesama, pemanfaatan harta dan penolakan kesombongan. Kesinambungan tematik ini bukan penetapan tanggal turun ayat."},
   sources:["qiyInfo","qiyAshur","qiyQuran","qiyTafsir1","qiyTafsir16","qiyTafsir26","qiy2Id","qiy5Id","qiy14Id","qiy16Id","qiy20Id","qiy23Id","qiy30Id","qiy31Id","qiy36Id","qiyTawba","qiyTawbaId","qiyKaab","qiyKaabAyat","qiyRevelation5","qiyRevelation4929","qiyRevelation448","qiyReview","qiyGenerosity","qiyLearn","qiyLearnId","qiyVision","qiyNoLikeness","qiyTraveler","qiyTravelerId","qiyLegacy","qiyLegacyId","qiyPrayer","qiyPrayerId","qiyBalance","qiyPurpose","qariahSelf","qariahHope","qariahJustice","qariahRedress","quraisyQuran","qariahMercy","qariahMercyId","qariahBankrupt","tinPrayer","qariahHajj","qariahHajjHonor","tinQuran"],
 };
+
+// V10.15 · Al-Humazah dan Al-Mursalat: akhlak sosial, amanah harta, hari keputusan.
+const v1015Sources = {
+  humInfo:["Ibn ‘Asyur · At-Tahrir wa at-Tanwir, pengantar Al-Humazah","https://quran.com/ar/al-humazah/info","Ibn ‘Asyur mencatat kesepakatan Makkiyah, sembilan ayat, urutan ke-32; menyebut berbagai nama tokoh dalam laporan tafsir dan konteks tekanan melalui celaan. Tidak satu identitas atau tanggal yang pasti berdasarkan pengantar itu."],
+  humQuran:["Qur’an NU Online · Al-Humazah 1–9, teks dan terjemahan Indonesia","https://quran.nu.or.id/al-humazah","Terjemahan Indonesia seluruh sembilan ayat tentang celaan, penumpukan harta, ilusi kekekalan dan ancaman Hutamah."],
+  humTafsir:["Tafsir Ibn Katsir (ringkas) · Al-Humazah 1–9","https://quran.com/en/al-humazah/1/tafsirs","Ibn Katsir menghimpun penjelasan kata humazah dan lumazah, penumpukan harta, ilusi hidup abadi, serta Hutamah dan peringatan akhirat. Tidak semua keterangan salaf adalah hadis marfu‘."],
+  hum1Id:["Qur’an NU Online · Al-Humazah 1, tafsir Indonesia","https://quran.nu.or.id/al-humazah/1","Larangan mencela dan mengumpat melindungi kehormatan serta kepercayaan dalam pergaulan."],
+  hum2Id:["Qur’an NU Online · Al-Humazah 2, tafsir Indonesia","https://quran.nu.or.id/al-humazah/2","Penumpukan harta yang melalaikan hak Allah dan melahirkan rasa aman palsu dicela, bukan kepemilikan harta halal semata."],
+  hum4Id:["Qur’an NU Online · Al-Humazah 4, tafsir Indonesia","https://quran.nu.or.id/al-humazah/4","Menjelaskan ancaman hisab atas perbuatan buruk dan Hutamah; pertanggungjawaban berada di sisi Allah."],
+  humHuj11:["Qur’an NU Online · Al-Hujurat 11, tafsir Indonesia","https://quran.nu.or.id/al-hujurat/11","Larangan saling mengolok, mencela dan memberi julukan buruk; bukan sebab turun Al-Humazah, melainkan tuntunan masyarakat beriman."],
+  humHuj12:["Qur’an NU Online · Al-Hujurat 12, tafsir Indonesia","https://quran.nu.or.id/al-hujurat/12","Larangan prasangka buruk, memata-matai dan menggunjing, disertai ajakan bertakwa dan kembali kepada Allah."],
+  humComplaint:["Qur’an NU Online · An-Nisa’ 148, tafsir Indonesia","https://quran.nu.or.id/an-nisa/148","Ayat memberi pengecualian kepada pihak yang dizalimi untuk mengungkapkan kezaliman dalam batas yang benar; menjaga lisan tidak berarti membungkam korban."],
+  humGhibah:["Shahih Muslim 2589 · Perbedaan gibah dan tuduhan dusta","https://sunnah.com/muslim:2589","Abu Hurairah meriwayatkan definisi gibah sebagai menyebut hal yang tidak disukai seseorang; jika hal itu tidak benar, merupakan tuduhan dusta."],
+  humGhibahId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia Muslim 2589","https://hadeethenc.com/id/browse/hadith/5326?note=1","Terjemahan dan uraian Indonesia tentang gibah, kehormatan dan batas pengecualian untuk melaporkan kezaliman atau keperluan yang benar."],
+  humSpeech:["Shahih al-Bukhari 6018 · Iman hari akhir dan adab berbicara","https://sunnah.com/bukhari:6018","Nabi mengaitkan iman kepada Allah dan hari akhir dengan tidak menyakiti tetangga, memuliakan tamu dan memilih perkataan baik atau diam."],
+  humSafiya:["Sunan Abi Dawud 4875 · Koreksi atas penghinaan fisik","https://sunnah.com/abudawud:4875","Aisyah meriwayatkan koreksi Nabi atas ucapan merendahkan Safiyyah dan peniruan yang menghina. Dinilai sahih oleh Al-Albani pada sumber. Tidak disebut tanggal tertentu."],
+  humWealth:["Shahih al-Bukhari 6446 · Kekayaan jiwa","https://sunnah.com/bukhari:6446","Abu Hurairah meriwayatkan bahwa kekayaan hakiki bukan ukuran jumlah barang, melainkan kecukupan jiwa."],
+  humWealthId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia Bukhari 6446","https://hadeethenc.com/id/browse/hadith/3852","Terjemahan Indonesia dan penjelasan qanaah terhadap rezeki Allah; bukan larangan mencari nafkah dengan halal."],
+  humCharity:["Shahih al-Bukhari 1419 · Tidak menunda sedekah hingga akhir hayat","https://sunnah.com/bukhari:1419","Nabi mengajarkan keutamaan bersedekah ketika masih hidup sehat meskipun ada rasa takut kekurangan, bukan menunda hingga harta menjadi hak ahli waris."],
+  murInfo:["Ibn ‘Asyur · At-Tahrir wa at-Tanwir, pengantar Al-Mursalat","https://quran.com/ar/al-mursalat/info","Mayoritas salaf menilai Makkiyah, urutan ke-33, 50 ayat. Ada pendapat ayat 48 Madaniyah dan laporan tentang delegasi Tsaqif, tetapi Ibn ‘Asyur mengkritik dasar pengecualian tersebut."],
+  murQuran:["Qur’an NU Online · Al-Mursalat 1–50, teks dan terjemahan Indonesia","https://quran.nu.or.id/al-mursalat","Terjemahan 50 ayat: sumpah, kepastian kebangkitan, pelajaran umat terdahulu, penciptaan, hari keputusan, ganjaran orang bertakwa dan teguran penolakan wahyu."],
+  murTafsir1:["Tafsir Ibn Katsir (ringkas) · Al-Mursalat 1–15","https://quran.com/al-mursalat/1/tafsirs/en-tafisr-ibn-kathir","Memuat riwayat turunnya Al-Mursalat dan pembacaannya dalam Magrib, serta variasi penafsiran ayat 1–3 tentang angin atau malaikat; ayat 4–6 dikaitkan dengan malaikat pembawa wahyu dan peringatan."],
+  murTafsir16:["Tafsir Ibn Katsir (ringkas) · Al-Mursalat 16–28","https://quran.com/al-mursalat/16/tafsirs/en-tafisr-ibn-kathir","Menjelaskan pelajaran umat dahulu, asal penciptaan manusia, dan bumi sebagai tempat yang menaungi kehidupan serta tempat penguburan."],
+  murTafsir29:["Tafsir Ibn Katsir (ringkas) · Al-Mursalat 29–40","https://quran.com/al-mursalat/29/tafsirs/en-tafisr-ibn-kathir","Gambaran akhirat, ketiadaan alasan yang dapat membebaskan pendusta dan tahapan hari pengadilan; tidak boleh dialihkan menjadi prosedur penghukuman manusia."],
+  murTafsir41:["Tafsir Ibn Katsir (ringkas) · Al-Mursalat 41–50","https://quran.com/al-mursalat/41/tafsirs/en-tafisr-ibn-kathir","Menjelaskan kenikmatan bagi orang bertakwa, balasan bagi muhsinin, peringatan atas kesenangan sementara dan penolakan rukuk, serta pertanyaan penutup tentang penerimaan wahyu."],
+  mur1Id:["Qur’an NU Online · Al-Mursalat 1, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/1","Tafsir Indonesia menafsirkan pembuka sebagai malaikat yang diutus; kajian mempertahankan variasi pendapat angin atau malaikat dalam sumber klasik."],
+  mur7Id:["Qur’an NU Online · Al-Mursalat 7, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/7","Jawaban sumpah menegaskan kepastian kebangkitan dan janji Allah; tidak menetapkan tanggal kiamat."],
+  mur15Id:["Qur’an NU Online · Al-Mursalat 15, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/15","Peringatan yang berulang bagi mereka yang mendustakan kebenaran pada hari keputusan."],
+  mur16Id:["Qur’an NU Online · Al-Mursalat 16, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/16","Pelajaran tentang generasi terdahulu yang menolak risalah sebagai peringatan bagi manusia; bukan izin memastikan sebab ilahi dari musibah kontemporer."],
+  mur25Id:["Qur’an NU Online · Al-Mursalat 25, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/25","Menjelaskan bumi sebagai tempat manusia hidup dan tempat penguburan; ayat 27 melengkapinya dengan karunia gunung dan air."],
+  mur35Id:["Qur’an NU Online · Al-Mursalat 35, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/35","Ayat 35–37 menggambarkan tahap pengadilan akhirat ketika pendusta tidak bisa mengajukan alasan; tidak menafikan ayat tentang kesaksian pada tahap lain."],
+  mur41Id:["Qur’an NU Online · Al-Mursalat 41, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/41","Gambaran naungan, sumber air dan kenikmatan surga bagi orang bertakwa, sebagai penyeimbang penjelasan ancaman sebelumnya."],
+  mur48Id:["Qur’an NU Online · Al-Mursalat 48, tafsir Indonesia","https://quran.nu.or.id/al-mursalat/48","Menafsirkan seruan rukuk sebagai salat dan ketaatan; bukan alasan untuk menghukum orang yang sulit atau berhalangan beribadah."],
+  murMina:["Shahih al-Bukhari 1830 · Ibn Mas‘ud menerima bacaan Al-Mursalat di Mina","https://sunnah.com/bukhari:1830","Riwayat sahih mencatat Nabi menerima Al-Mursalat ketika bersama sahabat di sebuah gua di Mina dan Ibn Mas‘ud menyimak langsung. Tidak menyatakan tahun atau rentang ayat yang turun saat itu."],
+  murMina2:["Shahih al-Bukhari 4934 · Riwayat turunnya Al-Mursalat","https://sunnah.com/bukhari:4934","Jalur riwayat Ibn Mas‘ud tentang turunnya Al-Mursalat dan pembacaan Rasulullah kepada sahabat. Nomor ini terletak dalam bab tafsir ayat 35, tetapi matan tidak menetapkan asbabun nuzul eksklusif ayat 35."],
+  murMaghrib:["Shahih al-Bukhari 763 · Ummu al-Fadhl mendengar Al-Mursalat dalam Magrib","https://sunnah.com/bukhari:763","Ibn Abbas membaca surah ini; ibunya Ummu al-Fadhl mengingatkan bahwa itulah bacaan terakhir beliau dengar dari Nabi dalam salat Magrib."],
+  murFinal:["Shahih al-Bukhari 4429 · Pembacaan Al-Mursalat pada akhir kehidupan Rasulullah","https://sunnah.com/bukhari:4429","Riwayat Ummu al-Fadhl menyebut pembacaan Al-Mursalat dalam Magrib dan tidak lagi diimami Nabi sesudahnya hingga beliau wafat; sesuai kesaksian perawi, bukan penetapan bacaan semua salat terakhir."],
+  murTruth:["Shahih al-Bukhari 6094 · Kejujuran menuntun kepada kebajikan","https://sunnah.com/bukhari:6094","Ibn Mas‘ud meriwayatkan bahwa kejujuran mengarah pada kebajikan dan surga; kebiasaan berdusta mengarah pada keburukan. Pendidikan kejujuran adalah proses berulang."],
+  murWell:["Shahih al-Bukhari 2778 · Utsman dan sumur Rumah","https://sunnah.com/bukhari:2778","Riwayat retrospektif Utsman tentang anjuran Nabi dan kontribusinya dalam menyediakan sumur Rumah; mendukung teladan pengelolaan harta untuk kepentingan bersama."],
+  murWellMore:["Jami‘ at-Tirmidzi 3703 · Pengadaan sumur Rumah di Madinah","https://sunnah.com/tirmidhi:3703","Riwayat hasan (penilaian Darussalam) tentang kebutuhan air saat kedatangan Nabi di Madinah dan Utsman yang membeli sumur untuk dimanfaatkan bersama. Tidak menetapkan tanggal pembelian."],
+  murPlant:["Shahih al-Bukhari 2320 · Menanam yang bermanfaat sebagai sedekah","https://sunnah.com/bukhari:2320","Anas meriwayatkan keutamaan tanaman yang memberi makan manusia, burung atau hewan; manfaat bagi makhluk dinilai sebagai sedekah."],
+  murPlantId:["Ensiklopedia Hadis Nabi · Terjemahan Indonesia riwayat Muslim tentang tanaman","https://hadeethenc.com/id/browse/hadith/3911","Terjemahan dan uraian riwayat Jabir tentang pahala tanaman yang bermanfaat; jalurnya berbeda dari Bukhari 2320, tetapi memperkuat tema yang sama."],
+  murJustice:["Qur’an NU Online · Al-Ma’idah 8, tafsir Indonesia","https://quran.nu.or.id/al-maidah/8","Perintah berlaku adil meskipun terhadap pihak yang dibenci; hari keputusan bukan lisensi manusia bertindak zalim."]
+};
+for (const [key, [label,url,meaning]] of Object.entries(v1015Sources)) {
+  if (Object.hasOwn(historySources,key)) throw new Error("Rujukan duplikat "+key);
+  historySources[key]=[label,url]; historySourceId[key]=meaning;
+}
+
+historyPhases[1].events.push({
+  title:"Celaan sebagai tekanan sosial dalam dakwah Makkah",
+  kind:"Keterangan tafsir · Latar umum Al-Humazah, bukan tanggal atau asbabun nuzul sahih yang eksklusif",
+  refs:[[104,"1-3"],[68,"10-12"]],
+  account:"Ibn ‘Asyur pada pengantar Al-Humazah menggambarkan celaan dan berita buruk terhadap kaum muslimin sebagai bagian tekanan sosial pada masa Makkah, serta mencatat beberapa nama yang dikaitkan oleh tradisi tafsir. Tidak dipilih satu tokoh atau tanggal sebagai kepastian; ayat berbentuk peringatan umum.",
+  lesson:"Keteguhan iman tidak menjadikan penghinaan sebagai metode dakwah. Bertahan menghadapi tekanan, melindungi martabat, dan menyampaikan kebenaran tanpa meniru kezaliman adalah tarbiyah yang terus dikenakan kepada diri sendiri.",
+  sources:["humInfo","humTafsir","hum1Id"],
+});
+historyPhases[1].events.push({
+  title:"Ibn Mas‘ud menyimak Al-Mursalat ketika wahyu diterima di Mina",
+  kind:"Riwayat sahih · Konteks penerimaan wahyu, bukan penetapan tahun atau sebab setiap ayat",
+  refs:[[77,"1-50"]],
+  account:"Bukhari 1830 menyebut Mina sebagai tempat Nabi menerima Al-Mursalat di hadapan sebagian sahabat; Ibn Mas‘ud menyimak bacaan secara langsung. Bukhari 4934 mengulang inti riwayat dalam kitab tafsir. Mina berada di sekitar Makkah; riwayat tidak merinci tahun, bulan, sebab khusus, atau jumlah ayat yang disampaikan saat itu. Ibn ‘Asyur menggunakannya sebagai pendukung klasifikasi Makkiyah.",
+  lesson:"Tarbiyah wahyu berlangsung di tengah perjalanan dakwah, bukan hanya di ruang formal. Sahabat belajar langsung, memelihara ilmu dengan teliti, dan membawa ajaran itu ke ibadah serta masyarakat.",
+  sources:["murMina","murMina2","murInfo","murTafsir1"],
+});
+historyPhases[3].events.push({
+  title:"Rasulullah mengoreksi penghinaan terhadap Safiyyah",
+  kind:"Riwayat dinilai sahih oleh Al-Albani · Adab keluarga Madinah, bukan sebab turun",
+  refs:[[104,"1"],[49,"11-12"]],
+  account:"Aisyah menuturkan pada Abu Dawud 4875 bahwa Nabi menegurnya saat ia menyampaikan ucapan merendahkan fisik Safiyyah; Nabi juga tidak menyukai peniruan yang merendahkan seseorang. Riwayat merupakan pelajaran dalam kehidupan keluarga, tidak menetapkan hari atau tempat tertentu, dan bukan asbabun nuzul Al-Humazah.",
+  lesson:"Pendidikan akhlak berlaku pula dalam rumah tangga dan di antara orang yang dekat. Nasihat tidak membenarkan ejekan atas fisik, keturunan atau kemampuan. Kesalahan dapat dikoreksi tanpa merendahkan pelaku.",
+  sources:["humSafiya","humGhibah","humGhibahId","humHuj11"],
+});
+historyPhases[3].events.push({
+  title:"Utsman bin Affan menyediakan sumur Rumah untuk kemaslahatan",
+  kind:"Riwayat sahih dan hasan · Pembinaan akses air di Madinah, bukan sebab turun",
+  refs:[[104,"2-3"],[77,"25-28"]],
+  account:"Riwayat Bukhari 2778 tentang sumur Rumah dan Tirmidzi 3703 (hasan menurut Darussalam) memuat kesaksian retrospektif Utsman tentang anjuran Nabi ketika masyarakat Madinah membutuhkan air; Utsman menyatakan ia membeli sumur itu agar dimanfaatkan bersama. Riwayat yang dikutip tidak menetapkan tanggal pengadaan. Ini penerapan amanah harta dan nikmat air, bukan sebab turun kedua surah.",
+  lesson:"Perjuangan membangun masyarakat mencakup pengadaan kebutuhan dasar. Harta yang halal dapat menjadi sarana ibadah dan perbaikan akses publik; pengelolaan manfaat harus dijaga secara amanah.",
+  sources:["murWell","murWellMore","mur25Id","humWealth","humCharity"],
+});
+historyPhases[5].events.push({
+  title:"Al-Mursalat dibaca dalam Magrib hingga akhir risalah",
+  kind:"Riwayat sahih · Kesinambungan ibadah di akhir hayat, bukan sebab turun",
+  refs:[[77,"1-50"]],
+  account:"Ummu al-Fadhl, ibu Ibn Abbas, mengingat bacaan Al-Mursalat dalam salat Magrib Nabi ketika mendengar anaknya membaca surah tersebut (Bukhari 763). Bukhari 4429 menyebutnya sebagai salat terakhir yang beliau dengar Nabi mengimami mereka hingga wafat. Kesaksian perawi tidak digeneralisasi sebagai daftar setiap ibadah Nabi yang terakhir. Riwayat menghubungkan surah Makkiyah dengan ibadah di akhir masa Madinah.",
+  lesson:"Kemenangan tidak mengubah orientasi penghambaan. Wahyu awal yang mengajarkan hisab terus dibaca dalam salat hingga penghujung kehidupan Rasulullah dan diwariskan melalui ingatan keluarga dan sahabat.",
+  sources:["murMaghrib","murFinal","murMina","murInfo"],
+});
+Object.assign(historyFlow.find(step=>step.mushaf===104),{
+  synthesis:"Al-Humazah menguji muhasabah melalui penjagaan lisan dan martabat manusia, serta pengelolaan harta tanpa kesombongan atau ilusi kekekalan. Tuntunan Al-Hujurat dan teladan sedekah Madinah memperlihatkan buah sosial dari iman.",
+  bridge:"Al-Mursalat (77:1–50) memperluas peringatan Al-Humazah ke kepastian hari keputusan, kuasa penciptaan, pelajaran sejarah umat, balasan takwa, dan konsistensi rukuk."
+});
+historyFlow.push(
+  {mushaf:77,refs:"1-50",title:"Al-Mursalat — kepastian hari keputusan dan kesetiaan pada wahyu",synthesis:"Peringatan berulang menyambungkan kebenaran wahyu, sejarah umat, penciptaan manusia, nikmat bumi, hari keputusan, takwa dan ibadah. Riwayat Mina dan Magrib pada akhir kehidupan Nabi memperlihatkan kesinambungan pelajaran.",bridge:"Qaf (50:1–45) akan memperdalam kemampuan menyadari kebangkitan, pengetahuan Allah, pencatatan amal, kematian dan pertanggungjawaban pribadi."},
+  {mushaf:50,refs:"1-45",title:"Qaf — kedekatan ilmu Allah dan kesadaran pertanggungjawaban",synthesis:"Tadabbur penciptaan, perjalanan hidup menuju kematian dan kebangkitan, serta catatan amal menajamkan kesadaran Allah mengetahui keadaan manusia.",bridge:"Al-Balad (90:1–20) selanjutnya menguji kesadaran itu melalui perjuangan menghadapi kesukaran, pembebasan, makanan, kesabaran dan kasih sayang. Kajian sejarah mendalam Qaf belum disusun."}
+);
+historyStudies[104]={
+  status:"Draf kajian mendalam · Sumber digital diperiksa",
+  whenWhere:"Makkiyah menurut kesepakatan yang dicatat Ibn ‘Asyur; sembilan ayat, urutan nuzul ke-32 sesudah Al-Qiyamah dan sebelum Al-Mursalat. Pengantar tafsir menghimpun beberapa nama tokoh yang dikaitkan dengan celaan terhadap muslimin; versi laporan berbeda. Tidak ditetapkan satu orang, tanggal, atau peristiwa tunggal sebagai asbabun nuzul sahih.",
+  contextSummary:"Dalam masyarakat Makkah, kehormatan dan kedudukan dapat menjadi alat tekanan terhadap pengikut dakwah. Ibn ‘Asyur melihat Al-Humazah sebagai teguran terhadap praktik celaan, berita buruk dan kesombongan yang disokong harta. Nilai ini kemudian dipertegas dalam Al-Hujurat 11–12, hadis Muslim 2589, Bukhari 6018 dan teladan koreksi Nabi dalam keluarga (Abu Dawud 4875). Praktik pengelolaan harta untuk maslahat di Madinah, termasuk kebun Abu Talha dan sumur Rumah Utsman, serta pesan penjagaan hak pada Haji Wada merupakan hubungan tematik lintas masa, bukan sebab turun.",
+  socialContext:"Al-Humazah menerjemahkan muhasabah ke relasi sosial: setiap manusia harus dijaga martabatnya dan harta tidak boleh menjadi alat merendahkan orang. Celaan dapat memecah hubungan, merusak kepercayaan dan menghambat orang belajar. Penolakan terhadap penghinaan harus disertai ruang bagi korban menyampaikan kezaliman (4:148). Harta menjadi amanah bila diperoleh halal, haknya dipenuhi, dan dimanfaatkan untuk kesejahteraan.",
+  connection:"Al-Qiyamah mengarahkan manusia untuk jujur terhadap dirinya, tunduk pada wahyu dan mengutamakan akhirat. Al-Humazah menguji apakah kesadaran itu tampak dalam perkataan dan penggunaan harta. Al-Hujurat 11–12 memperluas adab itu dalam masyarakat Madinah. Al-Mursalat berikutnya mempertegas kepastian pertanggungjawaban yang tidak dapat dibeli.",
+  units:[
+    {
+      refs:"1",title:"Humazah dan lumazah: menjaga lisan serta kehormatan manusia",
+      kind:"Kandungan ayat · Latar dakwah Makkah dan penguatan adab di Madinah",
+      account:"Ayat pertama mencela kebiasaan mengumpat dan mencela. Ibn ‘Asyur menyebut tekanan melalui ucapan buruk terhadap umat pada masa Makkah, dengan beberapa nama dalam tradisi tafsir. Di Madinah, Al-Hujurat 11–12 menguatkan larangan ejekan dan gibah. Muslim 2589 membedakan gibah dari tuduhan dusta; Bukhari 6018 mengaitkan iman hari akhir dengan ucapan baik, tetangga dan tamu. Abu Dawud 4875, dinilai sahih Al-Albani, memuat teguran Nabi atas ucapan merendahkan Safiyyah.",
+      tafsir:"Ibn Katsir menukil Ibn Abbas tentang orang yang gemar mencela dan merendahkan, serta Mujahid yang membedakan cara penghinaan melalui tangan dan mata dari lisan. Ragam penjelasan menunjukkan luasnya perilaku tercela. Kata لكل menyampaikan cakupan umum, tidak terbatas kepada tokoh yang dilaporkan dalam tafsir.",
+      language:"هُمَزَةٌ berasal dari ه-م-ز dan لُمَزَةٌ dari ل-م-ز; bentuk فُعَلَة menunjukkan pelaku yang terbiasa atau banyak melakukan sesuatu. وَيْلٌ adalah peringatan berat. Ejekan dapat terjadi dalam ucapan, isyarat dan tulisan; aplikasi pada media sosial adalah perluasan pelajaran, bukan penyebutan langsung oleh ayat.",
+      integration:"Tarbiyah: memeriksa motivasi bicara, tidak merasa lebih tinggi, belajar menahan reaksi buruk. Ibadah: istigfar dan menjaga lisan, menggunakan perkataan yang bermanfaat sebagai wujud iman. Perjuangan: melawan penghinaan tanpa membalas dengan fitnah, melindungi korban perundungan, membangun budaya koreksi adil dan komunikasi beradab, termasuk media digital.",
+      caution:"Tidak menganggap setiap kritik sebagai gibah atau pembangkangan. Kesaksian yang benar, pengaduan korban dan nasihat yang diperlukan memiliki konteks tersendiri (4:148). Jangan menetapkan identitas pencela dari laporan tafsir sebagai kepastian historis, ataupun menjadikan ayat untuk membungkam kritik. Hadis dan Al-Hujurat adalah perkembangan tematik setelahnya, bukan sebab turun Al-Humazah.",
+      sources:["humInfo","humQuran","humTafsir","hum1Id","humGhibah","humGhibahId","humSpeech","humSafiya","humHuj11","humHuj12","humComplaint","murJustice"],
+    },
+    {
+      refs:"2-3",title:"Harta sebagai amanah: menolak rasa aman palsu dan kesombongan",
+      kind:"Kandungan ayat · Koreksi orientasi ekonomi dan amal sosial",
+      account:"Ayat 2–3 menghubungkan pencela dengan pengumpulan serta penghitungan harta dan anggapan bahwa harta mengekalkannya. Bukhari 6446 menunjukkan kekayaan jiwa, Bukhari 1419 mendorong sedekah yang tidak ditunda. Dalam pembinaan Madinah, kebun Abu Talha yang disedekahkan (Bukhari 1461) dan sumur Rumah Utsman (Bukhari 2778; Tirmidzi 3703, hasan) menunjukkan harta dapat dialihkan dari kepentingan ego menjadi pelayanan masyarakat.",
+      tafsir:"Ibn Katsir menerangkan penimbunan dan penghitungan harta yang disertai keliru menyangka kehidupan akan kekal karenanya. Tafsir Indonesia ayat 2 menyoroti kelalaian terhadap hak Allah. Pokok kritik ialah kecintaan yang membuat lalai dan merendahkan, bukan aktivitas menghitung atau memiliki harta secara bertanggung jawab.",
+      language:"جَمَعَ مَالًا adalah mengumpulkan harta; عَدَّدَهُ mengandung makna menghitungnya berulang atau memperbanyak; يَحْسَبُ menunjukkan persangkaan, أَخْلَدَهُ ialah menjadikannya kekal. Ayat 3 membongkar ilusi bahwa harta menguasai umur dan akhir kehidupan.",
+      integration:"Tarbiyah: mengembangkan qanaah tanpa mematikan ikhtiar, membedakan kebutuhan dari kesombongan. Ibadah: mencari nafkah halal, memenuhi kewajiban, sedekah sesuai kemampuan dan tidak menunda kebaikan. Perjuangan: pengelolaan harta transparan, dukungan untuk kebutuhan masyarakat, kesempatan kerja serta pendidikan, air dan pelayanan yang dapat dinikmati bersama.",
+      caution:"Tabungan, pembukuan, investasi halal dan bekerja keras tidak otomatis tercela; jangan mengabaikan nafkah keluarga, utang atau kebutuhan dasar atas nama sedekah. Kisah Abu Talha dan Utsman tidak menetapkan sebab turun atau tanggal Al-Humazah; tidak semua pemberian mendapat status pahala yang sama.",
+      sources:["humQuran","humTafsir","hum2Id","humWealth","humWealthId","humCharity","talhaGarden","murWell","murWellMore","qiyBalance","qiyLegacy"],
+    },
+    {
+      refs:"4-9",title:"Hutamah dan hisab: martabat serta harta dipertanggungjawabkan",
+      kind:"Kandungan ayat · Peringatan akhirat dan pemulihan hak",
+      account:"Ayat 4 menolak persangkaan bahwa harta melindungi dari pertanggungjawaban, lalu menerangkan Hutamah dan tertutupnya azab bagi yang dimaksud ayat. Muslim 2581 mengingatkan orang yang membawa ibadah tetapi melanggar hak orang lain; Bukhari 2449 mengarahkan penyelesaian kezaliman sebelum hisab. Pada Haji Wada, Nabi meneguhkan penjagaan jiwa, harta dan kehormatan. QS 39:53 tetap membuka jalan tobat.",
+      tafsir:"Ibn Katsir menafsirkan Hutamah sebagai salah satu nama neraka yang menghancurkan. Api yang mencapai af’idah menerangkan beratnya azab; mu’shadah memberi gambaran tertutup. Ia menukil beberapa tafsiran ‘amad pada ayat 9. Kandungan ini tidak sebatas kiasan psikologis tentang rasa bersalah, tetapi peringatan akhirat.",
+      language:"الْحُطَمَةُ dari ح-ط-م bermakna yang menghancurkan; وَمَا أَدْرَاكَ adalah ungkapan yang mengagungkan dahsyatnya perkara. الْأَفْئِدَةِ ialah hati, مُؤْصَدَةٌ tertutup rapat, dan عَمَدٍ مُمَدَّدَةٍ adalah tiang yang memanjang; rincian hakikatnya tidak ditetapkan melampaui dalil.",
+      integration:"Tarbiyah: memahami akibat perilaku dan segera mengoreksi diri tanpa putus asa. Ibadah: tobat, istigfar dan amal saleh disertai pemulihan hak. Perjuangan: menjaga martabat dan harta orang lain, meminta maaf, menghentikan penyalahgunaan kekuasaan, menolak perundungan dan memakai mekanisme keadilan yang sah.",
+      caution:"Azab akhirat bukan perintah meniru hukuman fisik kepada orang lain; tidak menunjuk seseorang atau kelompok sebagai penghuni neraka. Jangan mewajibkan korban berdamai saat masih terancam, dan jangan menggunakan nasihat tobat untuk menghapus pertanggungjawaban pelaku. Peristiwa Haji Wada adalah kesinambungan prinsip, bukan sebab turun surah.",
+      sources:["humQuran","humTafsir","hum4Id","qariahBankrupt","qariahRedress","qariahHajj","qariahHajjHonor","qariahHope","humComplaint","murJustice"],
+    }
+  ],
+  synthesis:"Kesadaran kebangkitan dalam Al-Qiyamah menjadi etika nyata dalam Al-Humazah: menolak penghinaan, kesombongan harta dan ilusi kekekalan. Pada Makkah, umat menghadapi tekanan sosial; pada Madinah, wahyu dan Sunnah membentuk penghormatan, persaudaraan, sedekah dan pemenuhan kebutuhan dasar. Pesan perlindungan hak hingga Haji Wada menunjukkan Fath tidak menjadi alasan membalas penghinaan. Falah diarahkan oleh iman, amanah, perbaikan diri, keadilan dan manfaat bagi sesama.",
+  next:{mushaf:77,title:"Al-Mursalat",explanation:"Al-Humazah memperlihatkan akibat penyimpangan lisan dan harta. Al-Mursalat meneguhkan kepastian hari keputusan, menyusun bukti kebangkitan berdasarkan wahyu, sejarah, penciptaan dan nikmat alam, serta membimbing takwa dan rukuk. Hubungan ini adalah kesinambungan tematik."},
+};
+historyStudies[104].sources=Array.from(new Set(historyStudies[104].units.flatMap(u=>u.sources)));
+
+historyStudies[77]={
+  status:"Draf kajian mendalam · Sumber digital diperiksa",
+  whenWhere:"Makkiyah menurut mayoritas mufasir salaf; urutan nuzul ke-33 dalam daftar yang digunakan, 50 ayat menurut kesepakatan ahli hitung yang dinukil Ibn ‘Asyur. Bukhari 1830 menyebut turunnya Al-Mursalat di Mina dan Ibn Mas‘ud menyimak langsung; 4934 meriwayatkan inti kisah. Tidak disebut tahun atau jumlah ayat yang turun pada kesempatan itu. Sebagian riwayat tafsir mengecualikan ayat 48 sebagai Madaniyah, tetapi Ibn ‘Asyur mengkritiknya; laporan tentang delegasi Tsaqif menurutnya lebih lemah dan mungkin pembacaan ulang jika benar.",
+  contextSummary:"Dakwah Makkah meneguhkan kemungkinan dan kepastian kebangkitan melalui sumpah, perubahan alam, pelajaran umat terdahulu, penciptaan manusia dan bumi. Sepuluh pengulangan peringatan membentuk struktur surah, diimbangi kenikmatan bagi orang bertakwa. Riwayat sahih Mina dan kesaksian Ummu al-Fadhl tentang pembacaan Al-Mursalat dalam Magrib (Bukhari 763, 4429) menghubungkan pendidikan awal dengan kontinuitas salat hingga akhir hayat Nabi. Ketika masyarakat Madinah dibina, teladan Utsman mengadakan sumur Rumah dan ajaran sedekah tanaman mencerminkan pemanfaatan nikmat bumi; ini hubungan tematik, bukan sebab turun ayat.",
+  socialContext:"Hari keputusan menuntut manusia hidup jujur ketika pilihan masih terbuka. Pada fase tekanan Makkah, pesan kepastian akhirat menguatkan keteguhan tanpa pembalasan sewenang-wenang. Pada fase Madinah, pelajaran nikmat air, bumi, takwa dan amal dibawa ke pelayanan nyata. Sampai akhir risalah, bacaan Makkiyah dalam Magrib memperlihatkan kemenangan tidak menyingkirkan pendidikan jiwa atau ibadah.",
+  connection:"Al-Humazah menolak rasa aman yang semu dari harta. Al-Mursalat menegaskan seluruh manusia kembali kepada keputusan Allah, sehingga harus memilih jalan takwa, kejujuran serta manfaat sebelum kesempatan berakhir. Qaf berikutnya menajamkan pengawasan Allah, catatan amal, kematian dan pertanggungjawaban individual.",
+  units:[
+    {
+      refs:"1-7",title:"Sumpah dan kepastian janji: menerima wahyu tanpa keraguan atau ketergesa-gesaan",
+      kind:"Kandungan ayat · Riwayat sahih penerimaan Al-Mursalat di Mina",
+      account:"Ayat 1–6 diawali rangkaian sumpah, diikuti penegasan kepastian hal yang dijanjikan pada ayat 7. Ibn Mas‘ud dalam Bukhari 1830 dan 4934 menyaksikan turunnya Al-Mursalat dan menyimak bacaan Nabi; riwayat pertama menyebut Mina. Ini melanjutkan pelajaran Al-Qiyamah 16–19 tentang ketelitian menyimak wahyu.",
+      tafsir:"Ibn Katsir mencatat variasi makna ayat 1–3: sebagian salaf memahami angin, sebagian malaikat; Ibn Jarir menegaskan ‘ashifat sebagai angin dan tidak memastikan nasyirat. Ayat 4–6 dijelaskan sebagai malaikat yang menyampaikan wahyu, membedakan kebenaran dan memberi peringatan. Tafsir Indonesia menerjemahkan pembuka sebagai malaikat. Tujuan sumpah pada ayat 7 ialah kepastian janji Allah.",
+      language:"الْمُرْسَلَاتِ ialah yang diutus atau dikirim, عُرْفًا dapat dipahami terkait urutan atau kebaikan menurut tafsir, الْعَاصِفَاتِ yang bertiup atau bergerak kencang, الْفَارِقَاتِ yang membedakan, الْمُلْقِيَاتِ ذِكْرًا penyampai peringatan; إِنَّ dan lam pada لَوَاقِعٌ memperkuat kepastian.",
+      integration:"Tarbiyah: menyimak wahyu, belajar perbedaan tafsir secara rendah hati, memeriksa rujukan sebelum menyebarkan. Ibadah: membaca Al-Qur’an dan menguatkan iman akhirat. Perjuangan: membina kader pembelajar yang jujur dan amanah, menyampaikan nasihat dengan ilmu dan tidak melebihkan klaim.",
+      caution:"Riwayat Mina menetapkan konteks turunnya surah, bukan tanggal, jumlah ayat atau sebab khusus ayat 1–7 maupun 35. Tidak menjadikan perbedaan makna angin dan malaikat sebagai konflik akidah, dan tidak memaksakan ayat menjadi teori meteorologi.",
+      sources:["murInfo","murQuran","murTafsir1","mur1Id","mur7Id","murMina","murMina2","qiyRevelation5","qiyLearn"],
+    },
+    {
+      refs:"8-15",title:"Yaum al-fashl: keputusan Allah melampaui kekuatan dan status manusia",
+      kind:"Kandungan ayat · Hari keputusan dan keteguhan dakwah",
+      account:"Bintang-bintang kehilangan cahaya, langit terbelah, gunung berubah, dan para rasul mendapat waktu yang ditetapkan. Ayat 13 menyebut yaum al-fashl; ayat 15 menjadi pengulangan pertama peringatan. Pada fase Makkah, ini menolak anggapan bahwa kekuatan dan status dunia adalah jaminan akhir. Dari perspektif tarbiyah, seseorang tetap bertanggung jawab walaupun haknya di dunia belum dipulihkan.",
+      tafsir:"Ibn Katsir menjelaskan perubahan besar tatanan alam pada hari kiamat dan penetapan waktu bagi rasul-rasul untuk perkara pengadilan. Pertanyaan ayat 14 mengagungkan kedahsyatan hari pemisahan dan keputusan. Tafsir Indonesia ayat 15 menegaskan ancaman bagi pendusta kebenaran, bukan kesempatan manusia menghukum mereka.",
+      language:"طُمِسَتْ dari ط-م-س berarti dihapus, فُرِجَتْ terbelah, نُسِفَتْ dihancurkan atau dihamburkan, أُقِّتَتْ ditetapkan waktunya; الْفَصْلُ berarti pemisahan atau keputusan.",
+      integration:"Tarbiyah: teguh menghadapi tekanan, menilai tindakan dari amanah dan kebenaran, bukan popularitas. Ibadah: menjaga keyakinan akan hisab dan berdoa memohon keadilan serta rahmat. Perjuangan: menegakkan keadilan dengan proses yang benar, tidak menyerah pada kesombongan kekuasaan dan tidak membalas kecurangan dengan kezaliman.",
+      caution:"Ayat bukan kalkulator tanggal kiamat, tafsiran pasti untuk peristiwa astronomis modern, atau dasar mengalihkan pengadilan akhirat ke tangan individu. Janji hisab tidak meniadakan kewajiban mengupayakan keadilan di dunia.",
+      sources:["murQuran","murTafsir1","mur7Id","mur15Id","murJustice","qariahJustice"],
+    },
+    {
+      refs:"16-19",title:"Pelajaran umat terdahulu: sejarah sebagai sarana koreksi, bukan kesombongan",
+      kind:"Kandungan ayat · Peringatan melalui sejarah umat",
+      account:"Allah mengingatkan keadaan generasi yang menolak risalah terdahulu; pelajaran itu diterapkan kepada yang mengulangi kedurhakaan. Pada dakwah Makkah, ayat memberi peringatan bagi penolak sekaligus keteguhan bagi orang beriman. Pada perjalanan Tabuk, riwayat tentang Al-Hijr yang telah dikaji di Asy-Syams menunjukkan Nabi mendidik sahabat mengambil pelajaran, bukan menjadikan sejarah hiburan atau ajang merasa lebih unggul.",
+      tafsir:"Ibn Katsir menjelaskan bahwa umat yang dibinasakan ialah mereka yang menentang rasul dan risalah, dengan peringatan bagi generasi yang serupa. Ayat 18 menggambarkan akibat bagi orang durhaka, bukan atribusi otomatis seluruh bencana kontemporer.",
+      language:"نُهْلِكِ الْأَوَّلِينَ berarti membinasakan orang terdahulu; نُتْبِعُهُمُ الْآخِرِينَ menyusulkan golongan kemudian; الْمُجْرِمِينَ menandai pelaku kedurhakaan. Pengulangan ayat 19 menegaskan beratnya peringatan.",
+      integration:"Tarbiyah: belajar dari kesalahan sejarah dan bersedia mengoreksi diri serta kelompok sendiri. Ibadah: membaca kisah Al-Qur’an dengan takut dan harap, tidak bangga diri. Perjuangan: membangun tata kelola yang belajar dari kesalahan, melindungi korban ketidakadilan, dan menghindari perulangan penyalahgunaan kekuatan.",
+      caution:"Tidak menyimpulkan bencana tertentu sebagai hukuman Allah tanpa wahyu, menuduh korbannya berdosa, atau memandang sejarah sebagai izin melakukan kekerasan. Peristiwa Al-Hijr terjadi kemudian dan bukan sebab turun Al-Mursalat.",
+      sources:["murQuran","murTafsir16","mur16Id","shamsHijr","murJustice","qariahHope"],
+    },
+    {
+      refs:"20-24",title:"Asal penciptaan manusia: rendah hati dan percaya bahwa kebangkitan mungkin",
+      kind:"Kandungan ayat · Bukti kekuasaan Allah menciptakan",
+      account:"Ayat 20–24 mengingatkan manusia berasal dari cairan yang lemah, ditempatkan dalam tempat yang terjaga sampai ketentuan yang diketahui Allah, lalu diciptakan dengan ukuran. Al-Qiyamah 36–40 telah menegaskan keterkaitan penciptaan dan kebangkitan. Dasar ini meruntuhkan kebanggaan manusia yang merasa berkuasa tanpa batas.",
+      tafsir:"Ibn Katsir menerangkan asal penciptaan, tempat yang kokoh sebagai rahim, waktu yang ditentukan dan kuasa Allah. Fokus dalil ialah kemungkinan penciptaan ulang dan kuasa Sang Pencipta, tidak menyusun ukuran atau waktu medis baru.",
+      language:"مَاءٍ مَهِينٍ berarti cairan yang rendah atau lemah; قَرَارٍ مَكِينٍ adalah tempat menetap yang kokoh; قَدَرٍ مَعْلُومٍ ukuran atau batas waktu yang diketahui; الْقَادِرُونَ menegaskan kemampuan menentukan dan menciptakan.",
+      integration:"Tarbiyah: membangun kerendahan hati, menghargai kelemahan manusia sejak awal kehidupan. Ibadah: syukur atas penciptaan dan doa. Perjuangan: merawat ibu, anak dan orang rentan, memberi akses kesehatan dan pendidikan, menjaga martabat setiap manusia tanpa membedakan kondisi fisik atau asal.",
+      caution:"Tidak mengklaim pengetahuan biologi atau masa kehamilan tertentu dari ayat, tidak menggantikan ilmu kedokteran, dan tidak merendahkan orang karena kondisi fisik. Penerapan kepedulian adalah ijtihad tematik, bukan sebab turun ayat.",
+      sources:["murQuran","murTafsir16","qiyQuran","qiyTafsir26","qiyPurpose"],
+    },
+    {
+      refs:"25-28",title:"Bumi dan air: nikmat yang menjadi tanggung jawab sosial",
+      kind:"Kandungan ayat · Teladan pemanfaatan sumber daya di Madinah",
+      account:"Bumi menampung yang hidup dan yang meninggal; Allah menjadikan gunung dan menyediakan air tawar. Madinah mengajarkan pemanfaatan karunia untuk kepentingan bersama: Utsman menyediakan sumur Rumah (Bukhari 2778; Tirmidzi 3703, hasan). Bukhari 2320 menilai hasil tanaman yang dimanfaatkan manusia dan hewan sebagai sedekah; riwayat Jabir dalam Muslim memiliki pesan sejalan. Kesinambungan ini menerjemahkan kesadaran nikmat ke pelayanan.",
+      tafsir:"Ibn Katsir menukil Ibn Abbas tentang kifat sebagai tempat menaungi; Mujahid dan Asy-Sya‘bi menjelaskan permukaan bagi yang hidup dan bagian dalam bagi yang mati. Ayat 27 mengingatkan gunung serta air yang menyegarkan. Tafsir Indonesia ayat 25–26 menekankan bumi sebagai tempat kediaman dan penguburan.",
+      language:"كِفَاتًا dari ك-ف-ت berarti menghimpun atau memuat; أَحْيَاءً وَأَمْوَاتًا yang hidup dan mati, رَوَاسِيَ شَامِخَاتٍ gunung yang kokoh dan tinggi, مَاءً فُرَاتًا air tawar yang menyegarkan.",
+      integration:"Tarbiyah: syukur melalui penggunaan sumber daya yang tidak merusak dan tidak boros. Ibadah: menjaga manfaat sedekah serta menumbuhkan kebaikan lewat pertanian dan pelayanan. Perjuangan: membangun akses air bersih, lingkungan sehat, layanan yang terjangkau, serta mengelola manfaat secara amanah dan adil.",
+      caution:"Tidak menjadikan tafsir gunung sebagai klaim ilmiah pasti tentang geologi atau mencegah gempa; ayat tidak menentukan model ekonomi atau aturan teknis air. Sumur Rumah dan hadis tanaman adalah teladan kemudian, bukan sebab turun atau jaminan bahwa seluruh proyek pasti diterima.",
+      sources:["murQuran","murTafsir16","mur25Id","murWell","murWellMore","murPlant","murPlantId","humWealth","qiyLegacy"],
+    },
+    {
+      refs:"29-40",title:"Pertanggungjawaban tanpa dalih: hari keputusan memiliki tahapan",
+      kind:"Kandungan ayat · Gambaran pengadilan akhirat",
+      account:"Ayat 29–34 menggambarkan akibat pendustaan, tempat yang tidak melindungi dan peringatan. Ayat 35–37 menyebut saat tidak dapat berbicara atau mengajukan alasan; 38–40 menggambarkan berkumpulnya generasi dan tidak bergunanya tipu daya. Al-Qiyamah 13–15 menerangkan kesaksian diri; kejujuran Ka‘b dalam Bukhari 4418 memberikan pelajaran bahwa manusia harus memperbaiki diri selagi masih mendapat kesempatan.",
+      tafsir:"Ibn Katsir menyampaikan bahwa tidak adanya izin berbicara dan mengajukan dalih berada pada tahap hari keputusan tertentu. Tahapan ini menjelaskan perbedaan dengan ayat-ayat yang menggambarkan manusia berbicara atau bersaksi. Gambaran azab bukan penggambaran realistis prosedur hukuman dunia.",
+      language:"ظِلٍّ ذِي ثَلَاثِ شُعَبٍ menyebut naungan bercabang yang tidak menyejukkan; لَا يَنْطِقُونَ tidak berbicara, فَيَعْتَذِرُونَ mengemukakan alasan, كَيْدٌ tipu daya atau siasat; jawaban retoris ayat 39 menunjukkan ketidakberdayaan manusia terhadap keputusan Allah.",
+      integration:"Tarbiyah: menolak pembelaan palsu, mengakui kesalahan, memulihkan hak sebelum hisab. Ibadah: tobat dan istigfar selagi hidup. Perjuangan: budaya transparansi, laporan jujur, tata kelola yang melindungi hak dan meminimalkan manipulasi.",
+      caution:"Tidak menggunakan ayat untuk menolak hak manusia membela diri dalam proses hukum, mengancam orang dengan azab, atau melakukan penghukuman sendiri. Pengadilan Allah berbeda dari pengadilan manusia; ayat 35 tidak menafikan kesaksian pada tahap lain. Kisah Ka‘b bukan asbabun nuzul.",
+      sources:["murQuran","murTafsir29","mur35Id","qiyKaab","qiy14Id","qariahRedress","murJustice","qariahHope"],
+    },
+    {
+      refs:"41-45",title:"Takwa dan ihsan: harapan yang berbuah amal berkelanjutan",
+      kind:"Kandungan ayat · Keseimbangan takut dan harap",
+      account:"Ayat 41–44 menggambarkan naungan dan mata air, aneka kenikmatan bagi orang bertakwa dan balasan bagi muhsinin; ayat 45 mengulang peringatan bagi pendusta. Bukhari 6094 menjelaskan bahwa kebiasaan berkata benar menuntun kepada kebajikan dan surga. Falah tidak cukup dengan mengaku beriman: sikap jujur, ibadah, amal dan harapan terhadap rahmat harus dipelihara.",
+      tafsir:"Ibn Katsir menjelaskan kenikmatan bagi orang bertakwa sebagai kontras dengan keadaan pendusta sebelumnya dan balasan orang berbuat ihsan. Ayat memberikan kabar gembira tanpa menghapus kesadaran hisab. Hadis tentang masuk surga dengan rahmat Allah (Bukhari 6463) menjaga keseimbangan agar amal tidak dipandang sebagai harga yang otomatis membeli surga.",
+      language:"الْمُتَّقِينَ orang yang menjaga diri dengan ketakwaan; ظِلَالٍ وَعُيُونٍ naungan dan sumber air; الْمُحْسِنِينَ orang yang berbuat ihsan, yaitu kebaikan yang dilakukan sebaik-baiknya.",
+      integration:"Tarbiyah: menjaga harapan, kejujuran, dan kebiasaan kebaikan sekecil apa pun. Ibadah: syukur, doa dan amal dengan ikhlas. Perjuangan: membangun lingkungan yang membuat kebaikan lebih mudah dan memberi manfaat terus-menerus, bukan hanya mengejar pengakuan.",
+      caution:"Tidak menyamakan kenikmatan surga dengan janji kekayaan dunia atau keberhasilan politik tertentu; tidak memberikan kepastian nasib akhirat individu. Hadis merupakan penguatan prinsip, bukan sebab turun kelompok ayat.",
+      sources:["murQuran","murTafsir41","mur41Id","murTruth","qariahMercy","qiyLegacy","qariahHope"],
+    },
+    {
+      refs:"46-50",title:"Rukuk, ketaatan dan keberlanjutan ibadah hingga akhir perjuangan",
+      kind:"Kandungan ayat · Ikhtilaf ayat 48 dan riwayat salat Magrib",
+      account:"Ayat 46–47 mengingatkan kesenangan dunia yang singkat; 48–49 menegur penolakan rukuk; ayat 50 menanyakan perkataan apa lagi yang akan mereka imani setelah wahyu. Sebagian riwayat tafsir menempatkan ayat 48 di Madinah atau mengaitkannya dengan delegasi Tsaqif, tetapi Ibn ‘Asyur mengkritik dasar laporan tersebut dan menjelaskan kemungkinan pembacaan ulang jika memang benar. Dalam Bukhari 763 dan 4429, Ummu al-Fadhl mengingat bacaan Al-Mursalat oleh Nabi dalam Magrib hingga akhir hayat.",
+      tafsir:"Ibn Katsir memahami seruan menikmati dunia sebentar sebagai ancaman retoris, bukan perintah bermaksiat, serta penolakan rukuk sebagai ketidakmauan orang-orang yang ditegur untuk taat. Ibn ‘Asyur menunjukkan hubungan pronomina dengan para pendusta dalam ayat sebelumnya. Penutup menegaskan keutamaan wahyu sebagai petunjuk, bukan penolakan terhadap seluruh ilmu manusia.",
+      language:"تَمَتَّعُوا قَلِيلًا kesenangan yang singkat, ارْكَعُوا adalah perintah rukuk yang dalam tafsir menunjuk salat dan ketaatan, فَبِأَيِّ حَدِيثٍ pertanyaan retoris tentang perkataan apakah yang dipercaya setelah Al-Qur’an.",
+      integration:"Tarbiyah: disiplin menjalankan ilmu yang dipahami, konsisten tanpa pamer. Ibadah: melaksanakan salat sesuai kemampuan, membaca serta memahami Al-Qur’an. Perjuangan: setelah keberhasilan tetap menjaga penghambaan, keadilan, pendidikan dan manfaat; menyiapkan generasi yang meneruskan wahyu dengan ilmu serta kelembutan.",
+      caution:"Ikhtilaf ayat 48 diberi label, tidak ditetapkan sebagai Madaniyah secara pasti atau sebab turun sahih. Tidak menuduh orang sakit, penyandang disabilitas atau orang yang memiliki uzur sebagai pendusta. Bacaan Magrib akhir hayat bukan sebab turun dan tidak menetapkan kewajiban membaca Al-Mursalat pada Magrib setiap hari.",
+      sources:["murInfo","murQuran","murTafsir41","mur48Id","murMaghrib","murFinal","qiyPrayer","qiyReview","tinPrayer","shamsMuadh"],
+    }
+  ],
+  synthesis:"Al-Mursalat meneguhkan Al-Humazah: nilai manusia tidak didasarkan pada uang atau status, melainkan ketaatan kepada Allah, kejujuran dan pertanggungjawaban. Pada Makkah, riwayat Mina memperlihatkan pembelajaran wahyu langsung, sementara ayat menguatkan iman dalam tekanan dakwah. Pada Madinah, amanah terhadap bumi, air dan harta berbuah pelayanan masyarakat; ibadah dan keadilan saling menopang. Pada penghujung risalah, kesaksian Ummu al-Fadhl tentang Magrib menggarisbawahi bahwa perjalanan dari wahyu awal hingga Fath tetap berada dalam penghambaan. Falah adalah keberhasilan iman dan amal dengan rahmat Allah, bukan dominasi atau kemakmuran semata.",
+  next:{mushaf:50,title:"Qaf",explanation:"Al-Mursalat menegaskan hari keputusan pada skala umat dan alam; Qaf memperdalam kebangkitan, kedekatan pengetahuan Allah, pencatatan setiap ucapan, kematian, pertanggungjawaban dan daya ingat wahyu. Tema yang berurutan ini bukan kepastian tanggal setiap ayat."},
+};
+historyStudies[77].sources=Array.from(new Set(historyStudies[77].units.flatMap(u=>u.sources)));
